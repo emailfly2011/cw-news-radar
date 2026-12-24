@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "天下新聞雷達 · CommonWealth News Radar",
-  "short_name": "天下新聞雷達",
-  "description": "天下雜誌同仁專用護眼暗色跨平台新聞雷達（PWA）：即時追蹤重點媒體、關鍵字群組與記者名冊。",
+  "name": "新聞雷達 · News Radar",
+  "short_name": "新聞雷達",
+  "description": "護眼暗色跨平台新聞雷達（PWA）：即時追蹤重點網站、關鍵字群組與記者名冊。",
   "lang": "zh-Hant",
   "dir": "ltr",
   "start_url": "./",

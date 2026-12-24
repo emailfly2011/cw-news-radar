@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>天下新聞雷達 · CommonWealth News Radar</title>
-  <meta name="description" content="天下雜誌同仁專用跨平台護眼新聞雷達（PWA）：追蹤 33 個財經與餐飲食品重點媒體、關鍵字群組與記者名冊，每 30 分鐘自動更新，支援 iOS／Android 加到桌面全螢幕開啟。" />
+  <title>新聞雷達 · News Radar</title>
+  <meta name="description" content="跨平台護眼新聞雷達（PWA）：追蹤 33 個財經與餐飲食品重點網站、關鍵字群組與記者名冊，每 30 分鐘自動更新，支援 iOS／Android 加到桌面全螢幕開啟。" />
 
   <!-- Open Graph / LINE & Messenger Share Preview Card -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:site_name" content="天下新聞雷達" />
-  <meta property="og:title" content="天下新聞雷達 · CommonWealth News Radar" />
-  <meta property="og:description" content="追蹤 33 個財經與餐飲食品重點媒體、主體＋限定議題精準過濾與記者名冊，每 30 分鐘自動更新，支援手機加到主畫面。" />
+  <meta property="og:site_name" content="新聞雷達" />
+  <meta property="og:title" content="新聞雷達 · News Radar" />
+  <meta property="og:description" content="追蹤 33 個財經與餐飲食品重點網站、主體＋議題精準過濾與記者名冊，每 30 分鐘自動更新，支援手機加到主畫面。" />
   <meta property="og:url" content="https://cw-news-radar.vercel.app/" />
   <meta property="og:image" content="https://cw-news-radar.vercel.app/icons/og-share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="天下新聞雷達 · CommonWealth News Radar" />
+  <meta property="og:image:alt" content="新聞雷達 · News Radar" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="天下新聞雷達 · CommonWealth News Radar" />
-  <meta name="twitter:description" content="追蹤 33 個財經與餐飲食品重點媒體、主體＋限定議題精準過濾與記者名冊，每 30 分鐘自動更新。" />
+  <meta name="twitter:title" content="新聞雷達 · News Radar" />
+  <meta name="twitter:description" content="追蹤 33 個財經與餐飲食品重點網站、主體＋議題精準過濾與記者名冊，每 30 分鐘自動更新。" />
   <meta name="twitter:image" content="https://cw-news-radar.vercel.app/icons/og-share.png" />
 
   <!-- Cross-Platform PWA (Android Chrome + iOS Safari Full-Screen Home Screen App) -->
@@ -28,7 +28,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="天下新聞雷達" />
+  <meta name="apple-mobile-web-app-title" content="新聞雷達" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
@@ -129,13 +129,86 @@
     .cw-border { border-color: var(--border-subtle); }
     .cw-muted { color: var(--text-muted); }
     .cw-subtle { color: var(--text-subtle); }
-    .cw-btn-primary {
-      background-color: var(--cw-red-active);
+    .cw-red-glass,
+    .cw-btn-primary,
+    .nav-btn.is-active {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(225, 45, 68, 0.68) 0%, rgba(182, 18, 46, 0.48) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid rgba(255, 214, 220, 0.34);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
+        0 6px 18px -4px rgba(200, 16, 46, 0.48);
       color: #fff5f6;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
     }
-    .cw-btn-primary:hover { background-color: var(--cw-red-hover); }
+    .cw-red-glass::after,
+    .cw-btn-primary::after,
+    .nav-btn.is-active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0) 60%);
+      pointer-events: none;
+    }
+    .cw-btn-primary:hover {
+      background: linear-gradient(135deg, rgba(235, 58, 82, 0.78) 0%, rgba(196, 24, 54, 0.58) 100%);
+      border-color: rgba(255, 224, 230, 0.46);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.44),
+        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
+        0 8px 22px -4px rgba(200, 16, 46, 0.58);
+    }
     .cw-btn-primary:active { transform: scale(0.98); }
+    .cw-sync-cooldown-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .cw-sync-cooldown-btn.is-cooldown {
+      background: #2b303b !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow: none !important;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .cw-sync-cooldown-btn.is-cooldown::after {
+      opacity: 0;
+    }
+    .cw-sync-base {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      transition: opacity 0.22s ease, filter 0.22s ease;
+    }
+    .cw-sync-cooldown-btn.is-cooldown .cw-sync-base {
+      opacity: 0.34;
+      filter: grayscale(0.4);
+    }
+    .cw-sync-veil {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(72, 79, 94, 0.56);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+      color: #ff3b4f;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 6px rgba(10, 12, 18, 0.9), 0 0 2px rgba(10, 12, 18, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .cw-sync-cooldown-btn.is-cooldown .cw-sync-veil {
+      opacity: 1;
+    }
     .cw-btn-secondary {
       background-color: var(--bg-elevated);
       color: var(--text-main);
@@ -178,25 +251,50 @@
       cursor: pointer;
       inset: 0;
       background-color: var(--border-strong);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 999px;
-      transition: background-color 0.2s;
+      overflow: hidden;
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .cw-slider::before {
       content: "";
       position: absolute;
       height: 16px;
       width: 16px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #f3f4f6;
+      left: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #f8fafc;
       border-radius: 50%;
-      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+      z-index: 2;
+    }
+    .cw-slider::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0) 60%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
     .cw-switch input:checked + .cw-slider {
-      background-color: var(--cw-red-active);
+      background: linear-gradient(135deg, rgba(225, 45, 68, 0.68) 0%, rgba(182, 18, 46, 0.48) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+      border-color: rgba(255, 214, 220, 0.34);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
+        0 4px 14px -2px rgba(200, 16, 46, 0.48);
+    }
+    .cw-switch input:checked + .cw-slider::after {
+      opacity: 1;
     }
     .cw-switch input:checked + .cw-slider::before {
-      transform: translateX(18px);
+      transform: translate(18px, -50%);
     }
 
     /* Subtle scrollbar */
@@ -492,18 +590,17 @@
 </head>
 <body class="antialiased">
   <div id="app-root" data-theme="dark" class="flex flex-col min-h-screen">
-    <!-- Top Navigation Header (with iOS notch safe-area + CommonWealth #D60C17 masthead trim) -->
+    <!-- Top Navigation Header (with iOS notch safe-area + #D60C17 masthead trim) -->
     <header class="cw-surface pwa-header-safe border-b cw-border sticky top-0 z-30">
       <div style="height: 3px; background-color: #d60c17;" class="w-full shrink-0"></div>
       <div class="max-w-6xl mx-auto px-3.5 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3">
-        <!-- Official CommonWealth Magazine Logo + Title -->
+        <!-- Pure Red Square Logo + Title -->
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <img
-            src="data:image/webp;base64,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"
-            alt="天下雜誌 CommonWealth Magazine"
-            class="h-8 sm:h-9 w-auto rounded-md shrink-0 shadow-sm"
-            style="border: 1px solid rgba(255,255,255,0.14);"
-          />
+          <div
+            class="cw-red-glass w-8 h-8 sm:w-9 sm:h-9 rounded-lg shrink-0"
+            role="img"
+            aria-label="新聞雷達"
+          ></div>
           <div class="hidden sm:block w-px h-7 shrink-0" style="background-color: var(--border-strong);"></div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -513,7 +610,7 @@
               </span>
             </div>
             <p id="header-status" class="text-xs cw-muted truncate">
-              CommonWealth 新聞追蹤 · 載入中...
+              新聞追蹤 · 載入中...
             </p>
           </div>
         </div>
@@ -534,11 +631,14 @@
             <span id="header-user-name" class="truncate">預設使用者</span>
             <span id="header-cloud-dot" class="hidden w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--ok-text);" title="已連結 Google 雲端同步"></span>
           </button>
-          <button id="btn-sync-now" type="button" class="cw-btn-primary px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5" title="立即抓取最新新聞">
-            <svg id="sync-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
-            </svg>
-            <span class="hidden sm:inline">立即更新</span>
+          <button id="btn-sync-now" type="button" class="cw-btn-primary cw-sync-cooldown-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center min-w-[40px] sm:min-w-[104px] cursor-pointer" title="立即抓取最新新聞">
+            <span class="cw-sync-base">
+              <svg id="sync-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+              </svg>
+              <span class="hidden sm:inline">立即更新</span>
+            </span>
+            <span id="sync-cooldown-veil" class="cw-sync-veil text-xs sm:text-sm tabular-nums" aria-hidden="true">15s</span>
           </button>
         </div>
       </div>
@@ -608,9 +708,9 @@
           <!-- Plain-Language Matching Rule Strip -->
           <div class="rounded-xl px-3.5 py-2.5 border cw-border cw-elevated flex flex-wrap items-center gap-2 text-xs">
             <span class="font-bold">命中規則：</span>
-            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">1. 追蹤主體（單獨即命中）</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">主體（單獨即命中）</span>
             <span class="cw-muted font-bold">＋</span>
-            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">2. 限定議題（需搭配主體）</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">議題（需搭配主體）</span>
             <span class="cw-muted">· 僅命中議題但未提到主體的新聞將自動過濾</span>
           </div>
 
@@ -714,15 +814,15 @@
           <!-- Reporter Capture Rules Explanation Banner -->
           <div class="rounded-xl px-3.5 py-2.5 border cw-border cw-elevated space-y-2 text-xs">
             <div class="flex flex-wrap items-start gap-2 leading-relaxed">
-              <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">全抓文章（全抓獨家）</span>
+              <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">全抓文章</span>
               <span class="cw-muted flex-1 min-w-[200px]">
-                <strong style="color: var(--text-main);">不受關鍵字限制</strong>，只要符合「指定媒體 ＋ 記者署名」即顯示；若未命中關鍵字，新聞卡片會標示「全抓獨家」。
+                <strong style="color: var(--text-main);">不受關鍵字限制</strong>，只要符合「追蹤網站 ＋ 記者名冊」即顯示；若未命中關鍵字，新聞卡片會標示「全抓文章」。
               </span>
             </div>
             <div class="flex flex-wrap items-start gap-2 leading-relaxed">
               <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">僅抓命中關鍵字</span>
               <span class="cw-muted flex-1 min-w-[200px]">
-                必須符合「指定媒體 ＋ 記者署名」<strong style="color: var(--text-main);">且同時符合關鍵字規則</strong>（條件 1 主體，或條件 1＋2 雙命中）才顯示；純議題不計入。
+                必須符合「追蹤網站 ＋ 記者名冊」<strong style="color: var(--text-main);">且同時符合關鍵字規則</strong>（命中主體，或主體＋議題雙命中）才顯示；純議題不計入。
               </span>
             </div>
             <div class="pt-1.5 border-t cw-border text-xs cw-muted">
@@ -730,7 +830,7 @@
             </div>
           </div>
 
-          <input id="rep-search-input" type="search" placeholder="搜尋記者姓名、指定媒體、主跑路線或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
+          <input id="rep-search-input" type="search" placeholder="搜尋記者姓名、追蹤網站、主跑路線或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
               <div id="rep-time-range-bar" role="tablist" aria-label="記者文章時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
@@ -826,7 +926,7 @@
         <div class="pt-2 space-y-4">
           <div class="cw-card glass-filter-wrap rounded-2xl p-4 space-y-3">
             <div id="lab-section-header" class="flex items-center justify-between gap-2.5 cursor-pointer select-none">
-              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide shrink-0" style="background-color: var(--cw-red-active); color: #fff5f6;">
+              <span class="cw-red-glass px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide shrink-0">
                 LAB
               </span>
               <p id="lab-summary-label" class="flex-1 text-center text-xs sm:text-sm font-semibold truncate px-1" style="color: var(--text-main);">
@@ -1048,12 +1148,12 @@
     <div id="auth-gate-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, rgba(200, 16, 46, 0.16), #11141b 60%);">
       <div id="auth-gate-card" class="cw-card rounded-3xl w-full max-w-sm p-6 sm:p-7 space-y-5 shadow-2xl" style="border-color: rgba(255,255,255,0.12);">
         <div class="flex flex-col items-center text-center space-y-3">
-          <img id="auth-gate-logo" alt="天下雜誌 CommonWealth Magazine" class="h-10 w-auto rounded-md shadow-sm hidden" style="border: 1px solid rgba(255,255,255,0.14);" />
+          <div id="auth-gate-logo" role="img" aria-label="新聞雷達" class="cw-red-glass w-11 h-11 rounded-xl"></div>
           <div class="space-y-1">
             <div id="auth-gate-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
               🔒 會員限定・請登入使用
             </div>
-            <h2 id="auth-gate-title" class="text-lg font-bold tracking-tight">天下新聞雷達</h2>
+            <h2 id="auth-gate-title" class="text-lg font-bold tracking-tight">新聞雷達</h2>
             <p id="auth-gate-desc" class="text-xs cw-muted leading-relaxed">
               請使用您的 Google 帳號登入，系統將自動載入您的個人專屬追蹤設定。
             </p>
@@ -2817,12 +2917,6 @@
       function setAuthGateState(mode, errorMsg) {
         const overlay = document.getElementById('auth-gate-overlay');
         if (!overlay) return;
-        const gateLogo = document.getElementById('auth-gate-logo');
-        const headerLogo = document.querySelector('header img');
-        if (gateLogo && !gateLogo.src && headerLogo && headerLogo.src) {
-          gateLogo.src = headerLogo.src;
-          gateLogo.classList.remove('hidden');
-        }
 
         const pill = document.getElementById('auth-gate-pill');
         const title = document.getElementById('auth-gate-title');
@@ -2854,12 +2948,12 @@
 
         if (mode === 'loading') {
           if (pill) pill.textContent = '🔒 身分驗證中';
-          if (title) title.textContent = '天下新聞雷達';
+          if (title) title.textContent = '新聞雷達';
           if (desc) desc.textContent = '正在連線驗證您的 Google 帳號與使用權限...';
           if (loadingView) loadingView.classList.remove('hidden');
         } else if (mode === 'disabled') {
           if (pill) pill.textContent = '🚫 帳號已停用';
-          if (title) title.textContent = '無法存取天下新聞雷達';
+          if (title) title.textContent = '無法存取新聞雷達';
           if (desc) desc.textContent = '網站管理者已停用此帳號的使用權限。';
           if (disabledView) disabledView.classList.remove('hidden');
           const box = document.getElementById('auth-gate-disabled-user');
@@ -2881,7 +2975,7 @@
           }
         } else {
           if (pill) pill.textContent = '🔒 會員限定・請登入使用';
-          if (title) title.textContent = '天下新聞雷達';
+          if (title) title.textContent = '新聞雷達';
           if (desc) desc.textContent = '請使用您的 Google 帳號登入，系統將自動載入您的個人專屬追蹤設定。';
           if (loginView) loginView.classList.remove('hidden');
         }
@@ -3595,7 +3689,7 @@
           state.articles = demo;
           state.dataMode = 'demo';
           state.lastSyncAt = Date.now();
-          state.syncMessage = '目前顯示內建天下雜誌與財經媒體範例新聞（部署並執行方案 A 排程後將自動切換為每 30 分鐘即時新聞）。';
+          state.syncMessage = '目前顯示內建財經與媒體範例新聞（部署並執行排程後將自動切換為即時新聞）。';
           state.sources.forEach(s => {
             s.lastCount = demo.filter(a => a.sourceName === s.name || extractDomain(s.urlOrDomain) === a.sourceDomain).length;
             s.lastError = null;
@@ -3814,7 +3908,8 @@
         // Nav highlighting
         document.querySelectorAll('.nav-btn').forEach(btn => {
           const active = btn.dataset.nav === state.activeTab;
-          btn.style.backgroundColor = active ? 'var(--cw-red-active)' : 'transparent';
+          btn.classList.toggle('is-active', active);
+          btn.style.backgroundColor = '';
           btn.style.color = active ? '#fff5f6' : 'var(--text-muted)';
         });
         document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
@@ -4030,7 +4125,7 @@
           ).join('') + (article.matchedTerms.length > 5
             ? `<span class="text-xs cw-muted px-1">+${article.matchedTerms.length - 5}</span>` : '');
           const exclusiveTagHtml = article.isReporterExclusive
-            ? `<span class="px-2 py-0.5 rounded-md text-xs font-medium" style="background-color: var(--warn-bg); color: var(--warn-text);">全抓獨家</span>`
+            ? `<span class="px-2 py-0.5 rounded-md text-xs font-medium" style="background-color: var(--warn-bg); color: var(--warn-text);">全抓文章</span>`
             : '';
           const tagsHtml = kwTagsHtml + exclusiveTagHtml;
 
@@ -4199,8 +4294,8 @@
             const nextRole = getKeywordGroupRole(draggedName);
             if (nextRole !== prevRole) {
               showToast(nextRole === 'topic'
-                ? `已將「${draggedName}」移至 2. 限定議題群組（需搭配主體）`
-                : `已將「${draggedName}」移至 1. 追蹤主體群組（單獨即命中）`);
+                ? `已將「${draggedName}」移至「議題」（需搭配主體）`
+                : `已將「${draggedName}」移至「主體」（單獨即命中）`);
             } else {
               showToast('已更新關鍵字群組排序');
             }
@@ -4283,10 +4378,10 @@
               <input id="m-rename-kw-group-input" type="text" maxlength="20" value="${escapeHtml(oldGroupName)}" placeholder="輸入新的關鍵字群組名稱" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
             </div>
             <div class="space-y-1.5">
-              <label class="text-xs cw-muted block">命中條件類型</label>
+              <label class="text-xs cw-muted block">群組類型（主體／議題）</label>
               <select id="m-rename-kw-group-role" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
-                <option value="subject" ${curRole === 'subject' ? 'selected' : ''}>1. 追蹤主體群組（單獨命中即顯示）</option>
-                <option value="topic" ${curRole === 'topic' ? 'selected' : ''}>2. 限定議題群組（需搭配任一主體才顯示）</option>
+                <option value="subject" ${curRole === 'subject' ? 'selected' : ''}>主體（單獨命中即顯示）</option>
+                <option value="topic" ${curRole === 'topic' ? 'selected' : ''}>議題（需搭配任一主體才顯示）</option>
               </select>
             </div>
           </div>
@@ -4882,8 +4977,8 @@
             : 'background-color: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border-subtle);';
 
           const roleBadgeHtml = isSubject
-            ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">條件 1 · 主體</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">條件 2 · 需搭配主體</span>`;
+            ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">主體</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">議題 · 需搭配主體</span>`;
 
           const filteredPillHtml = (!isSubject && anyOn && filteredPureCount > 0)
             ? `<span class="px-2 py-0.5 rounded-full text-xs cw-muted shrink-0" style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle);">已濾除 ${filteredPureCount} 則純議題</span>`
@@ -4900,7 +4995,7 @@
                       <button type="button" data-kw-group-rename="${escapeHtml(groupName)}"
                         class="kw-group-rename-btn cw-muted hover:opacity-100 px-1.5 py-0.5 rounded text-xs shrink-0 transition"
                         style="background-color: rgba(255,255,255,0.06);"
-                        title="編輯群組名稱與條件類型" aria-label="編輯群組名稱與條件類型">✎</button>
+                        title="編輯群組名稱與類型" aria-label="編輯群組名稱與類型">✎</button>
                       ${roleBadgeHtml}
                       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shrink-0" style="${groupNewsPillStyle}">
                         ● ${isSubject ? `已抓到 ${groupNewsCount} 則新聞` : `雙命中 ${groupNewsCount} 則新聞`}
@@ -4936,7 +5031,7 @@
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">1. 追蹤主體群組</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">主體</span>
                 <span class="text-xs cw-muted">只要命中下列任一群組即會顯示（單獨命中 ✓）</span>
               </div>
               <span class="text-xs cw-muted">${subjectEntries.length} 組</span>
@@ -4944,7 +5039,7 @@
             <div id="kw-zone-subject" data-drop-role="subject" class="space-y-3 min-h-[56px] transition">
               ${subjectEntries.length
                 ? subjectEntries.map(buildGroupCardHtml).join('')
-                : `<div class="text-xs cw-muted px-4 py-4 rounded-2xl border border-dashed cw-border text-center">將群組拖拉到此處，或點「✎」切換為「1. 追蹤主體群組」</div>`}
+                : `<div class="text-xs cw-muted px-4 py-4 rounded-2xl border border-dashed cw-border text-center">將群組拖拉到此處，或點「✎」切換為「主體」</div>`}
             </div>
           </div>
 
@@ -4960,7 +5055,7 @@
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">2. 限定議題群組（需搭配條件 1）</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">議題</span>
                 <span class="text-xs cw-muted">僅計算「同時命中上方任一主體」的新聞，自動濾除無關雜訊</span>
               </div>
               <span class="text-xs cw-muted">${topicEntries.length} 組</span>
@@ -4968,7 +5063,7 @@
             <div id="kw-zone-topic" data-drop-role="topic" class="space-y-3 min-h-[56px] transition">
               ${topicEntries.length
                 ? topicEntries.map(buildGroupCardHtml).join('')
-                : `<div class="text-xs cw-muted px-4 py-4 rounded-2xl border border-dashed cw-border text-center">將群組拖拉到此處，或點「✎」切換為「2. 限定議題群組」</div>`}
+                : `<div class="text-xs cw-muted px-4 py-4 rounded-2xl border border-dashed cw-border text-center">將群組拖拉到此處，或點「✎」切換為「議題」</div>`}
             </div>
           </div>
         `;
@@ -6850,7 +6945,7 @@
                       ).join('') + ((article.matchedTerms || []).length > 4
                         ? `<span class="text-xs cw-muted">+${article.matchedTerms.length - 4}</span>` : '');
                       const exclusiveHtml = (article.matchedTerms || []).length === 0
-                        ? `<span class="px-1.5 py-0.5 rounded text-xs font-medium" style="background-color: var(--warn-bg); color: var(--warn-text);">全抓獨家</span>`
+                        ? `<span class="px-1.5 py-0.5 rounded text-xs font-medium" style="background-color: var(--warn-bg); color: var(--warn-text);">全抓文章</span>`
                         : '';
 
                       return `
@@ -8735,10 +8830,10 @@
             <input id="m-new-group-name" type="text" maxlength="20" placeholder="例如：零售通路、生技醫療" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div class="space-y-1">
-            <label class="text-xs cw-muted block">命中條件類型</label>
+            <label class="text-xs cw-muted block">群組類型（主體／議題）</label>
             <select id="m-new-group-role" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
-              <option value="subject" selected>1. 追蹤主體群組（單獨命中即顯示）</option>
-              <option value="topic">2. 限定議題群組（需搭配任一主體才顯示）</option>
+              <option value="subject" selected>主體（單獨命中即顯示）</option>
+              <option value="topic">議題（需搭配任一主體才顯示）</option>
             </select>
           </div>
           <div class="space-y-1">
@@ -8775,7 +8870,7 @@
               }
               state.keywordGroupRoles[name] = role;
               state.keywordGroupOrder = [...getAllKeywordGroups()];
-              let msg = `已建立${role === 'topic' ? '限定議題' : '追蹤主體'}群組「${name}」`;
+              let msg = `已建立${role === 'topic' ? '議題' : '主體'}群組「${name}」`;
               if (termsRaw.trim()) {
                 const res = parseBatchKeywords(termsRaw, name);
                 if (res.added.length > 0) state.keywords.push(...res.added);
@@ -9212,7 +9307,51 @@
         });
       });
 
-      document.getElementById('btn-sync-now').addEventListener('click', () => syncNews(state.dataMode === 'live'));
+      const SYNC_COOLDOWN_SECONDS = 15;
+      let syncCooldownRemaining = 0;
+      let syncCooldownTimer = null;
+
+      function renderSyncCooldownButton() {
+        const syncBtn = document.getElementById('btn-sync-now');
+        const veilEl = document.getElementById('sync-cooldown-veil');
+        if (!syncBtn) return;
+        if (syncCooldownRemaining > 0) {
+          syncBtn.disabled = true;
+          syncBtn.classList.add('is-cooldown');
+          syncBtn.classList.remove('cursor-pointer');
+          syncBtn.title = `請等待 ${syncCooldownRemaining} 秒後再更新`;
+          if (veilEl) veilEl.textContent = `${syncCooldownRemaining}s`;
+        } else {
+          syncBtn.disabled = false;
+          syncBtn.classList.remove('is-cooldown');
+          syncBtn.classList.add('cursor-pointer');
+          syncBtn.title = '立即抓取最新新聞';
+        }
+      }
+
+      function startSyncCooldown() {
+        if (syncCooldownTimer) {
+          clearInterval(syncCooldownTimer);
+          syncCooldownTimer = null;
+        }
+        syncCooldownRemaining = SYNC_COOLDOWN_SECONDS;
+        renderSyncCooldownButton();
+        syncCooldownTimer = setInterval(() => {
+          syncCooldownRemaining -= 1;
+          if (syncCooldownRemaining <= 0) {
+            clearInterval(syncCooldownTimer);
+            syncCooldownTimer = null;
+            syncCooldownRemaining = 0;
+          }
+          renderSyncCooldownButton();
+        }, 1000);
+      }
+
+      document.getElementById('btn-sync-now').addEventListener('click', () => {
+        if (syncCooldownRemaining > 0) return;
+        startSyncCooldown();
+        syncNews(state.dataMode === 'live');
+      });
 
       document.getElementById('news-sort-select').addEventListener('change', (e) => {
         state.sortBy = e.target.value;
@@ -9276,7 +9415,7 @@
             try {
               const choice = await deferredPrompt.userChoice;
               if (choice && choice.outcome === 'accepted') {
-                showToast('正在將「天下新聞雷達」加到桌面...');
+                showToast('正在將「新聞雷達」加到桌面...');
                 installBtn.classList.add('hidden');
               }
             } catch (_) {}
