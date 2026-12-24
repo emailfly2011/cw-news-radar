@@ -17,8 +17,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
 
-  <!-- Optional Firebase Cloud Sync config (empty by default; enables Google Sign-In when configured) -->
-  <script src="./firebase-config.js" defer></script>
+  <!-- Firebase Cloud Sync & Mandatory Google Auth config (must load before inline app script) -->
+  <script src="./firebase-config.js"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -1007,7 +1007,7 @@
           <img id="auth-gate-logo" alt="天下雜誌 CommonWealth Magazine" class="h-10 w-auto rounded-md shadow-sm hidden" style="border: 1px solid rgba(255,255,255,0.14);" />
           <div class="space-y-1">
             <div id="auth-gate-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
-              🔒 會員限定・需登入使用
+              🔒 會員限定・請登入使用
             </div>
             <h2 id="auth-gate-title" class="text-lg font-bold tracking-tight">天下新聞雷達</h2>
             <p id="auth-gate-desc" class="text-xs cw-muted leading-relaxed">
@@ -1022,7 +1022,7 @@
           <p class="text-xs cw-muted">正在驗證 Google 登入狀態與使用權限...</p>
         </div>
 
-        <!-- State 2: Mandatory Google Sign-In -->
+        <!-- State 2: General-User Mandatory Google Sign-In -->
         <div id="auth-gate-login-view" class="hidden space-y-3">
           <button id="btn-gate-google-signin" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer transition shadow-sm" style="background-color: #ffffff; color: #1f2937;">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -1034,6 +1034,9 @@
             <span>使用 Google 帳號登入</span>
           </button>
           <p id="auth-gate-error" class="hidden text-xs text-center font-medium" style="color: var(--err-text);"></p>
+          <p class="text-[11px] cw-muted text-center leading-relaxed">
+            每位成員擁有獨立的關鍵字與追蹤清單，跨手機與電腦自動同步。<br />若由 LINE 開啟，請先點「以預設瀏覽器開啟」再登入。
+          </p>
         </div>
 
         <!-- State 3: Account Disabled by Admin -->
@@ -1046,19 +1049,6 @@
           </p>
           <button id="btn-gate-disabled-signout" type="button" class="cw-btn-secondary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
             登出並切換其他 Google 帳號
-          </button>
-        </div>
-
-        <!-- State 4: Initial Setup (Only shown when Firebase has not yet been configured) -->
-        <div id="auth-gate-setup-view" class="hidden space-y-2.5">
-          <div class="text-xs px-3.5 py-2.5 rounded-xl border cw-border cw-elevated cw-muted leading-relaxed">
-            尚未填入 Firebase 連線設定，因此無法進行真實 Google 登入驗證。管理者（<span class="font-semibold text-white">emailfly2011@gmail.com</span>）可立即完成設定或先進入預覽：
-          </div>
-          <button id="btn-gate-admin-firebase" type="button" class="cw-btn-primary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
-            ⚙ 管理者設定 Firebase 金鑰（啟用 Google 登入）
-          </button>
-          <button id="btn-gate-admin-preview" type="button" class="cw-btn-secondary w-full py-2.5 rounded-xl text-xs font-medium cursor-pointer">
-            🛡 進入管理者預覽模式（測試管理介面）
           </button>
         </div>
       </div>
@@ -2580,6 +2570,17 @@
         return false;
       }
 
+      const BUILTIN_FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyCKfaoOav7oipojGSFawTrxU_UvzvZhuyo',
+        authDomain: 'cw-news-radar.firebaseapp.com',
+        projectId: 'cw-news-radar',
+        storageBucket: 'cw-news-radar.firebasestorage.app',
+        messagingSenderId: '305822774807',
+        appId: '1:305822774807:web:61c5282eacd286488d0e52',
+        measurementId: 'G-N0WE8QQ5NE',
+        adminEmail: DEFAULT_ADMIN_EMAIL
+      };
+
       function getFirebaseConfig() {
         const fromFile = window.CW_FIREBASE_CONFIG;
         if (fromFile && fromFile.apiKey && fromFile.projectId) return fromFile;
@@ -2590,7 +2591,7 @@
             if (parsed && parsed.apiKey && parsed.projectId) return parsed;
           }
         } catch (_) {}
-        return null;
+        return BUILTIN_FIREBASE_CONFIG;
       }
 
       function cleanupCloudListeners() {
@@ -2624,7 +2625,6 @@
         const loadingView = document.getElementById('auth-gate-loading');
         const loginView = document.getElementById('auth-gate-login-view');
         const disabledView = document.getElementById('auth-gate-disabled-view');
-        const setupView = document.getElementById('auth-gate-setup-view');
         const errEl = document.getElementById('auth-gate-error');
 
         if (mode === 'hidden') {
@@ -2635,7 +2635,7 @@
 
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        [loadingView, loginView, disabledView, setupView].forEach(el => {
+        [loadingView, loginView, disabledView].forEach(el => {
           if (el) el.classList.add('hidden');
         });
         if (errEl) {
@@ -2652,11 +2652,6 @@
           if (title) title.textContent = '天下新聞雷達';
           if (desc) desc.textContent = '正在連線驗證您的 Google 帳號與使用權限...';
           if (loadingView) loadingView.classList.remove('hidden');
-        } else if (mode === 'login') {
-          if (pill) pill.textContent = '🔒 會員限定・需登入使用';
-          if (title) title.textContent = '天下新聞雷達';
-          if (desc) desc.textContent = '請使用您的 Google 帳號登入，系統將自動載入您的個人專屬追蹤設定。';
-          if (loginView) loginView.classList.remove('hidden');
         } else if (mode === 'disabled') {
           if (pill) pill.textContent = '🚫 帳號已停用';
           if (title) title.textContent = '無法存取天下新聞雷達';
@@ -2679,11 +2674,11 @@
               </div>
             `;
           }
-        } else if (mode === 'setup') {
-          if (pill) pill.textContent = '⚙ 首次啟用設定';
+        } else {
+          if (pill) pill.textContent = '🔒 會員限定・請登入使用';
           if (title) title.textContent = '天下新聞雷達';
-          if (desc) desc.textContent = '網站已設定為強制 Google 登入模式，僅管理者可完成初始連線設定。';
-          if (setupView) setupView.classList.remove('hidden');
+          if (desc) desc.textContent = '請使用您的 Google 帳號登入，系統將自動載入您的個人專屬追蹤設定。';
+          if (loginView) loginView.classList.remove('hidden');
         }
       }
 
@@ -3058,8 +3053,7 @@
       async function signInWithGoogleCloud() {
         const ok = await ensureFirebaseInitialized();
         if (!ok || !cloudSync.auth || !cloudSync.sdk) {
-          setAuthGateState('setup');
-          openFirebaseConfigModal();
+          setAuthGateState('login', '目前無法連線至 Google 登入服務，請確認網路連線後重試。');
           return;
         }
         const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = cloudSync.sdk.authMod;
@@ -3089,15 +3083,6 @@
       }
 
       async function signOutGoogleCloud() {
-        // Admin preview sign-out path (when Firebase is not yet configured)
-        if (!cloudSync.user && cloudSync.adminPreviewActive) {
-          cloudSync.adminPreviewActive = false;
-          setAuthGateState('setup');
-          renderUserIdentityUI();
-          showToast('已退出管理者預覽模式');
-          return;
-        }
-
         cleanupCloudListeners();
         if (cloudSync.auth && cloudSync.sdk) {
           try {
@@ -3112,13 +3097,14 @@
 
         cloudSync.user = null;
         cloudSync.isDisabled = false;
-        cloudSync.status = getFirebaseConfig() ? 'ready' : 'unconfigured';
+        cloudSync.adminPreviewActive = false;
+        cloudSync.status = 'ready';
         cloudSync.lastSyncedAt = 0;
         cloudSync.lastError = '';
         cloudSync.adminUsers = [];
 
         wipeScreenForBlockedOrSignedOut();
-        setAuthGateState(getFirebaseConfig() ? 'login' : 'setup');
+        setAuthGateState('login');
         renderUserIdentityUI();
         showToast('已安全登出並自動清除本機暫存');
       }
@@ -8062,12 +8048,10 @@
               cloudSync.configured = false;
               cloudSync.status = 'unconfigured';
               closeModal();
-              if (!getFirebaseConfig()) {
-                cloudSync.adminPreviewActive = false;
-                setAuthGateState('setup');
-              }
+              cloudSync.adminPreviewActive = false;
+              setAuthGateState('login');
               renderUserIdentityUI();
-              showToast('已清除本機儲存的 Firebase 金鑰');
+              showToast('已重設為預設 Firebase 連線設定');
             }
           },
           { label: '取消', onClick: closeModal },
@@ -8913,18 +8897,6 @@
 
       document.getElementById('btn-gate-google-signin').addEventListener('click', () => signInWithGoogleCloud());
       document.getElementById('btn-gate-disabled-signout').addEventListener('click', () => signOutGoogleCloud());
-      document.getElementById('btn-gate-admin-firebase').addEventListener('click', () => openFirebaseConfigModal());
-      document.getElementById('btn-gate-admin-preview').addEventListener('click', () => {
-        if (getFirebaseConfig()) {
-          setAuthGateState('login');
-          return;
-        }
-        cloudSync.adminPreviewActive = true;
-        setAuthGateState('hidden');
-        startAppOnce();
-        renderUserIdentityUI();
-        showToast(`已進入管理者預覽模式（${getAdminEmail()}）`);
-      });
 
       let appBootstrapped = false;
       function startAppOnce() {
@@ -8939,16 +8911,10 @@
         // Clear any legacy access-key unlock token from earlier version
         try { localStorage.removeItem('cw_news_radar_access_unlock_v1'); } catch (_) {}
 
-        const cfg = getFirebaseConfig();
-        if (!cfg) {
-          setAuthGateState('setup');
-          renderUserIdentityUI();
-          return;
-        }
         setAuthGateState('loading');
         const ok = await ensureFirebaseInitialized();
         if (!ok) {
-          setAuthGateState('login', '無法連線至 Google 登入服務，請稍後再試或請管理者檢查 Firebase 設定。');
+          setAuthGateState('login', '目前無法連線至 Google 登入服務，請確認網路後再試。');
         }
       }
 
