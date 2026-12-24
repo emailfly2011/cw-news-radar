@@ -993,7 +993,7 @@
         return out;
       }
 
-      // 17 Verified Active Taiwan F&B / Food / Retail Journalists (3 Groups)
+      // 24 Verified Active Taiwan F&B / Food / Retail / Lifestyle Journalists (5 Groups)
       function defaultReporters() {
         return [
           // 組別 1：財經日報・餐飲與食品主力線
@@ -1074,7 +1074,52 @@
             beatNote: '統一集團、食品傳產與台股動態',
             enabled: true
           },
-          // 組別 2：產業深度與餐飲專媒
+          // 組別 2：商業財經周刊・深度產業線
+          {
+            id: 'rep_18',
+            name: '蔡茹涵',
+            siteName: '商業周刊',
+            siteDomain: 'businessweekly.com.tw',
+            authorUrl: '',
+            groupName: '商業財經周刊・深度產業線',
+            rule: 'all',
+            beatNote: '連鎖餐飲、超商零售與服務業數位轉型、人物與企業經營深度專題',
+            enabled: true
+          },
+          {
+            id: 'rep_19',
+            name: '程倚華',
+            siteName: '商業周刊',
+            siteDomain: 'businessweekly.com.tw',
+            authorUrl: '',
+            groupName: '商業財經周刊・深度產業線',
+            rule: 'all',
+            beatNote: '饗賓等餐飲集團經營策略、商場零售通路與商業模式封面故事（曾任數位時代新零售線）',
+            enabled: true
+          },
+          {
+            id: 'rep_20',
+            name: '游羽棠',
+            siteName: '商業周刊',
+            siteDomain: 'businessweekly.com.tw',
+            authorUrl: '',
+            groupName: '商業財經周刊・深度產業線',
+            rule: 'all',
+            beatNote: '食品茶飲老牌轉型（如天仁）、消費品牌與企業出海深度報導',
+            enabled: true
+          },
+          {
+            id: 'rep_21',
+            name: '徐采薇',
+            siteName: '今周刊',
+            siteDomain: 'businesstoday.com.tw',
+            authorUrl: '',
+            groupName: '商業財經周刊・深度產業線',
+            rule: 'all',
+            beatNote: '食品廠供應鏈、食安與企業治理調查（如泰山、福懋油、南僑）、鮮食與農食轉型',
+            enabled: true
+          },
+          // 組別 3：產業深度與餐飲專媒
           {
             id: 'rep_8',
             name: '李孟璇',
@@ -1141,7 +1186,41 @@
             beatNote: '高端餐飲、餐酒、烘焙與主廚人物專訪',
             enabled: true
           },
-          // 組別 3：綜合媒體・生活美食與即時快訊
+          // 組別 4：生活風格與精品餐飲專媒
+          {
+            id: 'rep_22',
+            name: 'Silvia Sun',
+            siteName: 'Vogue Taiwan',
+            siteDomain: 'vogue.com.tw',
+            authorUrl: '',
+            groupName: '生活風格與精品餐飲專媒',
+            rule: 'all',
+            beatNote: 'VOGUE Taiwan 美食生活編輯，「Vogue吃什麼」新開幕餐廳、潮流咖啡與米其林主廚專訪',
+            enabled: true
+          },
+          {
+            id: 'rep_23',
+            name: 'Chara Yu',
+            siteName: 'Vogue Taiwan',
+            siteDomain: 'vogue.com.tw',
+            authorUrl: '',
+            groupName: '生活風格與精品餐飲專媒',
+            rule: 'kw',
+            beatNote: 'VOGUE Taiwan 美容生活主編，精品餐酒、飯店聯名美食與新銳酒吧企劃（設限命中關鍵字濾除純美妝文）',
+            enabled: true
+          },
+          {
+            id: 'rep_24',
+            name: 'Alec Zhan',
+            siteName: 'Tatler Asia',
+            siteDomain: 'tatlerasia.com',
+            authorUrl: 'https://www.tatlerasia.com/authors/alec-zhan-zh-hant',
+            groupName: '生活風格與精品餐飲專媒',
+            rule: 'all',
+            beatNote: 'Tatler Taiwan 數位編輯，「一週餐飲大小事」、Tatler Best 榜單與精緻餐飲展店動態',
+            enabled: true
+          },
+          // 組別 5：綜合媒體・生活美食與即時快訊
           {
             id: 'rep_14',
             name: '林海',
@@ -1360,13 +1439,58 @@
             ago: 21.0 * hr
           },
           {
-            title: '爭鮮、藏壽司、壽司郎迴轉壽司三強鼎立，築間與錢都搶進個人鍋物夜間經濟',
-            summary: '餐飲業者分析日料與鍋物為台灣剛性需求最高兩大賽道，新天地與御嵿則聚焦婚宴與大型聚餐轉型。',
+            title: '服務業缺工解方？全家餐飲與連鎖超商導入 AI 排班與數位營運，加速門市轉型',
+            summary: '商業周刊記者蔡茹涵深入第一線，拆解連鎖餐飲與超商體系如何用數位工具減輕前場人力負擔並拉升翻桌率。',
+            sourceName: '商業周刊',
+            sourceDomain: 'businessweekly.com.tw',
+            author: '蔡茹涵',
+            url: 'https://www.businessweekly.com.tw/channel/insight/0000000320',
+            ago: 48 * min
+          },
+          {
+            title: '失敗學》台灣人最愛的火鍋、燒肉，饗賓為何選擇收手並重壓精品自助餐與車站商場？',
+            summary: '商業周刊記者程倚華專訪剖析饗賓餐旅品牌取捨與新零售商場布局，揭示大型餐飲集團多角化背後的獲利紀律。',
+            sourceName: '商業周刊',
+            sourceDomain: 'businessweekly.com.tw',
+            author: '程倚華',
+            url: 'https://www.businessweekly.com.tw/channel/coverstory/0000000314',
+            ago: 3.4 * hr
+          },
+          {
+            title: '走出老店賣進多元通路！73 歲天仁茶業啟動品牌轉型與接班布局，搶攻年輕手搖飲商機',
+            summary: '商業周刊記者游羽棠專題報導：老牌茶業大廠天仁面對清心、50嵐與得正等新世代茶飲夾擊，如何靠通路整合翻身。',
+            sourceName: '商業周刊',
+            sourceDomain: 'businessweekly.com.tw',
+            author: '游羽棠',
+            url: 'https://www.businessweekly.com.tw/channel/insight/0000000320',
+            ago: 11.2 * hr
+          },
+          {
+            title: '食品供應鏈與內控體檢：從泰山、福懋油到南僑，台灣大宗油品與鮮食代工廠的食安升級戰',
+            summary: '今周刊記者徐采薇追蹤調查：歷經原物料波動與經營權更迭後，食品大廠強化逐批檢驗與公司治理成市場關注焦點。',
+            sourceName: '今周刊',
+            sourceDomain: 'businesstoday.com.tw',
+            author: '徐采薇',
+            url: 'https://www.businesstoday.com.tw/',
+            ago: 1.5 * day
+          },
+          {
+            title: 'Vogue吃什麼｜爭鮮、藏壽司、壽司郎迴轉壽司三強鼎立，築間與錢都搶進個人鍋物夜間經濟',
+            summary: 'Vogue Taiwan 編輯 Silvia Sun 盤點台北新開幕話題餐廳與咖啡館，同步觀察日料與鍋物品牌轉型策略。',
             sourceName: 'Vogue Taiwan（美食）',
             sourceDomain: 'vogue.com.tw',
-            author: '',
+            author: 'Silvia Sun',
             url: 'https://www.vogue.com.tw/lifestyle/foods',
             ago: 2.1 * day
+          },
+          {
+            title: '微醺地圖｜金色三麥、橘色與精品飯店跨界推季節聯名餐酒，台北新開幕酒吧掀起話題',
+            summary: 'Vogue Taiwan 美容生活主編 Chara Yu 精選節慶餐酒與新品牌開幕企劃，串聯茶酒文化與高端餐飲體驗。',
+            sourceName: 'Vogue Taiwan（美食）',
+            sourceDomain: 'vogue.com.tw',
+            author: 'Chara Yu',
+            url: 'https://www.vogue.com.tw/lifestyle/foods',
+            ago: 3.1 * day
           },
           {
             title: '王品旗下夏慕尼與中餐新品牌接力開幕，乾杯同步拓點搶攻百貨聚餐旺季',
@@ -1405,11 +1529,11 @@
             ago: 4.1 * day
           },
           {
-            title: 'Tatler Dining 焦點：台北精緻餐飲與餐酒館跨界風潮，台系高端品牌進軍亞洲國際盃舞台',
-            summary: '從日料到現代台菜，餐飲團隊加速品牌出海與國際合作，吸引海外饕客與投資機構高度關注。',
+            title: '一週餐飲大小事：Tatler Dining 焦點台北精緻餐飲與餐酒館跨界風潮，台系高端品牌進軍亞洲國際盃舞台',
+            summary: 'Tatler Taiwan 數位編輯 Alec Zhan 彙整本週精緻餐飲新開幕、米其林與台系品牌出海動態。',
             sourceName: 'Tatler Asia（Dining 餐飲）',
             sourceDomain: 'tatlerasia.com',
-            author: '',
+            author: 'Alec Zhan',
             url: 'https://www.tatlerasia.com/dining',
             ago: 5.0 * day
           }
@@ -1546,6 +1670,7 @@
       const CLEAN_DEMO_GROUPS_PRESET_ID = 'remove_old_demo_groups_v1';
       const SOURCE_GROUPS_PRESET_ID = 'source_groups_10x100_v1';
       const REPORTERS_ROSTER_17_V1 = 'reporters_roster_17_v1';
+      const REPORTERS_ROSTER_24_V2 = 'reporters_roster_24_v2';
       const OLD_DEMO_GROUPS = new Set(['半導體', 'AI與科技', '總經與金融', '永續與產業']);
 
       function charLen(str) {
@@ -1797,7 +1922,7 @@
             sourcesList = migrateSourceGroups(sourcesList, merged.appliedPresets);
 
             let reportersList = Array.isArray(parsed.reporters) ? parsed.reporters : [];
-            if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1)) {
+            if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1) || !merged.appliedPresets.includes(REPORTERS_ROSTER_24_V2)) {
               const existingRepKey = new Set(reportersList.map(r => normalizeText(r.name) + '::' + normalizeText(r.siteDomain || '')));
               for (const defRep of defaultReporters()) {
                 const k = normalizeText(defRep.name) + '::' + normalizeText(defRep.siteDomain || '');
@@ -1806,7 +1931,8 @@
                   reportersList.push(defRep);
                 }
               }
-              merged.appliedPresets.push(REPORTERS_ROSTER_17_V1);
+              if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1)) merged.appliedPresets.push(REPORTERS_ROSTER_17_V1);
+              if (!merged.appliedPresets.includes(REPORTERS_ROSTER_24_V2)) merged.appliedPresets.push(REPORTERS_ROSTER_24_V2);
             }
 
             const defaultLab = { '1': true, '2': true, '3': true, '4': true };
@@ -1899,7 +2025,7 @@
           sourceGroupOrder: [],
           customReporterGroups: [],
           reporterGroupOrder: [],
-          appliedPresets: [DINING_PRESET_ID, FOOD_PRESET_ID, KEY_ISSUES_PRESET_ID, USER_SOURCES_PRESET_ID, CLEAN_DEMO_GROUPS_PRESET_ID, SOURCE_GROUPS_PRESET_ID, REPORTERS_ROSTER_17_V1],
+          appliedPresets: [DINING_PRESET_ID, FOOD_PRESET_ID, KEY_ISSUES_PRESET_ID, USER_SOURCES_PRESET_ID, CLEAN_DEMO_GROUPS_PRESET_ID, SOURCE_GROUPS_PRESET_ID, REPORTERS_ROSTER_17_V1, REPORTERS_ROSTER_24_V2],
           articles: [],
           isSyncing: false,
           lastSyncAt: 0,
@@ -4804,6 +4930,8 @@
           'ctee.com.tw': '工商時報',
           'ec.ltn.com.tw': '自由財經',
           'news.cnyes.com': '鉅亨網 Anue',
+          'businessweekly.com.tw': '商業周刊',
+          'businesstoday.com.tw': '今周刊',
           'peoplenews.tw': '民報',
           'bnext.com.tw': '數位時代',
           'foodnext.net': '食力 foodNEXT',
@@ -4822,6 +4950,11 @@
           if (!dom || domainMap.has(dom)) continue;
           const cleanName = labelHints[dom] || src.name.replace(/（[^）]*）$/g, '').trim() || dom;
           domainMap.set(dom, cleanName);
+        }
+        for (const rep of (state.reporters || [])) {
+          const dom = (rep.siteDomain || '').trim().toLowerCase();
+          if (!dom || domainMap.has(dom)) continue;
+          domainMap.set(dom, labelHints[dom] || rep.siteName || dom);
         }
         return [
           { domain: '', name: '不限網站' },
