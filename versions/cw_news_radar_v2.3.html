@@ -4,7 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>天下新聞雷達 · CommonWealth News Radar</title>
-  <meta name="description" content="天下雜誌同仁專用跨平台護眼新聞雷達（PWA）：追蹤重點媒體、關鍵字群組與記者名冊，支援 iOS／Android 加到桌面全螢幕開啟。" />
+  <meta name="description" content="天下雜誌同仁專用跨平台護眼新聞雷達（PWA）：追蹤 33 個財經與餐飲食品重點媒體、關鍵字群組與記者名冊，每 30 分鐘自動更新，支援 iOS／Android 加到桌面全螢幕開啟。" />
+
+  <!-- Open Graph / LINE & Messenger Share Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="天下新聞雷達" />
+  <meta property="og:title" content="天下新聞雷達 · CommonWealth News Radar" />
+  <meta property="og:description" content="追蹤 33 個財經與餐飲食品重點媒體、主體＋限定議題精準過濾與記者名冊，每 30 分鐘自動更新，支援手機加到主畫面。" />
+  <meta property="og:url" content="https://cw-news-radar.vercel.app/" />
+  <meta property="og:image" content="https://cw-news-radar.vercel.app/icons/og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="天下新聞雷達 · CommonWealth News Radar" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="天下新聞雷達 · CommonWealth News Radar" />
+  <meta name="twitter:description" content="追蹤 33 個財經與餐飲食品重點媒體、主體＋限定議題精準過濾與記者名冊，每 30 分鐘自動更新。" />
+  <meta name="twitter:image" content="https://cw-news-radar.vercel.app/icons/og-share.png" />
 
   <!-- Cross-Platform PWA (Android Chrome + iOS Safari Full-Screen Home Screen App) -->
   <link rel="manifest" href="./manifest.json" />
@@ -930,7 +946,7 @@
           </div>
         </div>
 
-        <!-- ADMIN-ONLY CONTROL CENTER (Strictly hidden unless signed in as emailfly2011@gmail.com) -->
+        <!-- ADMIN-ONLY CONTROL CENTER (Strictly hidden unless signed-in Google email matches hashed admin identity) -->
         <div id="admin-panel-card" class="hidden cw-card rounded-2xl p-4 sm:p-5 space-y-4" style="border-color: rgba(214, 12, 23, 0.35);">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b cw-border">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -944,7 +960,7 @@
                   <h2 class="text-sm sm:text-base font-bold">網站管理者控制中心</h2>
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">僅管理者可見</span>
                 </div>
-                <p id="admin-identity-subtitle" class="text-[11px] cw-muted truncate">管理者信箱：emailfly2011@gmail.com</p>
+                <p id="admin-identity-subtitle" class="text-[11px] cw-muted truncate">管理者帳號已驗證</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1080,6 +1096,14 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <!-- Dev Preview Role Switcher Toolbar (ONLY visible in local/sandbox preview; removed from DOM on production domains) -->
+    <div id="dev-preview-toolbar" class="hidden fixed bottom-16 md:bottom-5 left-3 sm:left-4 z-[55] flex items-center gap-1 px-2 py-1.5 rounded-2xl shadow-2xl border" style="background: rgba(17, 20, 27, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: rgba(255,255,255,0.14);">
+      <span class="text-[11px] font-bold px-1.5 cw-muted select-none">🛠 開發預覽</span>
+      <button type="button" data-dev-role="admin" class="dev-role-btn px-2 py-1 rounded-xl text-[11px] font-semibold cursor-pointer transition">🛡 管理者</button>
+      <button type="button" data-dev-role="user" class="dev-role-btn px-2 py-1 rounded-xl text-[11px] font-semibold cursor-pointer transition">👤 同事</button>
+      <button type="button" data-dev-role="login" class="dev-role-btn px-2 py-1 rounded-xl text-[11px] font-semibold cursor-pointer transition">🔒 登入頁</button>
     </div>
 
     <!-- Toast Notification -->
@@ -2585,9 +2609,85 @@
         } catch (_) {}
       }
 
-      // ---- Mandatory Google Auth, Admin Control & Firestore Cloud Sync Engine ----
-      const DEFAULT_ADMIN_EMAIL = 'emailfly2011@gmail.com';
+      // ---- Mandatory Google Auth, Hashed Admin Identity & Firestore Cloud Sync Engine ----
+      const ADMIN_EMAIL_SALT = 'cw-radar-admin-2026::';
+      const ADMIN_EMAIL_HASH = '390f2c28da2c521edf2c26e520345ae8c446de44582e98caaa42c179d20f14c7';
+      const DEV_PREVIEW_ADMIN_EMAIL = 'admin@cw-preview.local';
       const ONLINE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes = online indicator
+
+      function computeSaltedSha256(str) {
+        function rr(v, n) { return (v >>> n) | (v << (32 - n)); }
+        const utf8 = unescape(encodeURIComponent(String(str || '')));
+        const bitLen = utf8.length * 8;
+        const maxWord = Math.pow(2, 32);
+        const hash = [];
+        const k = [];
+        let pCount = 0;
+        const comp = {};
+        for (let c = 2; pCount < 64; c++) {
+          if (!comp[c]) {
+            for (let i = 0; i < 313; i += c) comp[i] = c;
+            hash[pCount] = (Math.pow(c, 0.5) * maxWord) | 0;
+            k[pCount++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+          }
+        }
+        let padded = utf8 + '\x80';
+        while (padded.length % 64 - 56) padded += '\x00';
+        const words = [];
+        for (let i = 0; i < padded.length; i++) {
+          words[i >> 2] |= padded.charCodeAt(i) << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = (bitLen / maxWord) | 0;
+        words[words.length] = bitLen;
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16);
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const t1 = hash[7]
+              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                  w[i - 16]
+                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                  + w[i - 7]
+                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+                ) | 0);
+            const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((t1 + t2) | 0);
+            hash[4] = (hash[4] + t1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        let hex = '';
+        for (let i = 0; i < 8; i++) {
+          for (let b = 3; b >= 0; b--) {
+            const byte = (hash[i] >> (b * 8)) & 255;
+            hex += (byte < 16 ? '0' : '') + byte.toString(16);
+          }
+        }
+        return hex;
+      }
+
+      function isDevPreviewEnvironment() {
+        const proto = location.protocol || '';
+        const host = (location.hostname || '').toLowerCase();
+        // Production guard: NEVER treat any public hosting domain as dev preview!
+        const isPublicHost = /(?:^|\.)(github\.io|pages\.dev|vercel\.app|netlify\.app|web\.app|firebaseapp\.com|cw\.com\.tw)$/.test(host);
+        if (isPublicHost) return false;
+        if (proto === 'file:' || proto === 'blob:' || proto === 'about:' || proto === 'data:' || !host) return true;
+        if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host.endsWith('.local')) return true;
+        try {
+          if (window.self !== window.top) return true;
+        } catch (_) {
+          return true;
+        }
+        return false;
+      }
 
       const cloudSync = {
         sdk: null,
@@ -2598,7 +2698,7 @@
         configured: false,
         authResolved: false,
         isDisabled: false,
-        adminPreviewActive: false,
+        devPreviewRole: null, // null | 'admin' | 'user' | 'login' (ONLY used when isDevPreviewEnvironment() is true)
         status: 'unconfigured', // unconfigured | ready | signing_in | signed_in | syncing | disabled | error
         lastSyncedAt: 0,
         lastError: '',
@@ -2614,8 +2714,8 @@
       const ADMIN_PREVIEW_DEMO_USERS = [
         {
           uid: 'preview-admin-self',
-          email: DEFAULT_ADMIN_EMAIL,
-          displayName: '網站管理者（您）',
+          email: DEV_PREVIEW_ADMIN_EMAIL,
+          displayName: '網站管理者（開發預覽）',
           photoURL: '',
           firstLoginAt: Date.now() - 14 * 86400000,
           lastActiveAt: Date.now() - 15 * 1000,
@@ -2623,7 +2723,7 @@
         },
         {
           uid: 'preview-user-1',
-          email: 'lin.editor@cw.com.tw',
+          email: 'lin.editor@cw-preview.local',
           displayName: '林編輯（餐飲消費線）',
           photoURL: '',
           firstLoginAt: Date.now() - 9 * 86400000,
@@ -2632,7 +2732,7 @@
         },
         {
           uid: 'preview-user-2',
-          email: 'chen.reporter@cw.com.tw',
+          email: 'chen.reporter@cw-preview.local',
           displayName: '陳記者（食品產業線）',
           photoURL: '',
           firstLoginAt: Date.now() - 6 * 86400000,
@@ -2641,7 +2741,7 @@
         },
         {
           uid: 'preview-user-3',
-          email: 'wu.guest@gmail.com',
+          email: 'wu.guest@cw-preview.local',
           displayName: '吳訪客（測試停用）',
           photoURL: '',
           firstLoginAt: Date.now() - 4 * 86400000,
@@ -2650,18 +2750,26 @@
         }
       ];
 
-      function getAdminEmail() {
-        const fromCfg = (window.CW_FIREBASE_CONFIG && window.CW_FIREBASE_CONFIG.adminEmail) || '';
-        return (fromCfg || DEFAULT_ADMIN_EMAIL).trim().toLowerCase();
+      function isAdminEmail(email) {
+        const clean = String(email || '').trim().toLowerCase();
+        if (!clean) return false;
+        if (isDevPreviewEnvironment() && clean === DEV_PREVIEW_ADMIN_EMAIL) return true;
+        return computeSaltedSha256(ADMIN_EMAIL_SALT + clean) === ADMIN_EMAIL_HASH;
       }
 
-      function isAdminEmail(email) {
-        return Boolean(email) && String(email).trim().toLowerCase() === getAdminEmail();
+      function getAdminDisplayLabel() {
+        if (cloudSync.user && isAdminEmail(cloudSync.user.email)) {
+          return cloudSync.user.email || '網站管理者';
+        }
+        if (isDevPreviewEnvironment() && cloudSync.devPreviewRole === 'admin') {
+          return DEV_PREVIEW_ADMIN_EMAIL;
+        }
+        return '網站管理者';
       }
 
       function isCurrentUserAdmin() {
         if (cloudSync.user) return isAdminEmail(cloudSync.user.email);
-        if (!getFirebaseConfig() && cloudSync.adminPreviewActive) return true;
+        if (isDevPreviewEnvironment() && cloudSync.devPreviewRole === 'admin') return true;
         return false;
       }
 
@@ -2672,8 +2780,7 @@
         storageBucket: 'cw-news-radar.firebasestorage.app',
         messagingSenderId: '305822774807',
         appId: '1:305822774807:web:61c5282eacd286488d0e52',
-        measurementId: 'G-N0WE8QQ5NE',
-        adminEmail: DEFAULT_ADMIN_EMAIL
+        measurementId: 'G-N0WE8QQ5NE'
       };
 
       function getFirebaseConfig() {
@@ -2937,7 +3044,8 @@
 
       async function toggleUserDisabledByAdmin(targetUid, nextDisabled) {
         if (!isCurrentUserAdmin()) return;
-        const usersList = (!getFirebaseConfig() && cloudSync.adminPreviewActive)
+        const isDevPreview = !cloudSync.user && isDevPreviewEnvironment() && cloudSync.devPreviewRole === 'admin';
+        const usersList = isDevPreview
           ? ADMIN_PREVIEW_DEMO_USERS
           : cloudSync.adminUsers;
         const target = usersList.find(u => u.uid === targetUid);
@@ -2947,13 +3055,13 @@
           return;
         }
 
-        // Preview mode interactive toggle
-        if (!getFirebaseConfig() && cloudSync.adminPreviewActive) {
+        // Dev Preview mode interactive toggle
+        if (isDevPreview) {
           target.disabled = Boolean(nextDisabled);
           renderAdminUsersList();
           showToast(nextDisabled
-            ? `（預覽）已禁用「${target.displayName}」`
-            : `（預覽）已解除禁用「${target.displayName}」`);
+            ? `（開發預覽）已禁用「${target.displayName}」`
+            : `（開發預覽）已解除禁用「${target.displayName}」`);
           return;
         }
 
@@ -2963,7 +3071,7 @@
           await setDoc(doc(cloudSync.db, 'users', targetUid), {
             disabled: Boolean(nextDisabled),
             disabledAt: nextDisabled ? Date.now() : null,
-            disabledBy: nextDisabled ? getAdminEmail() : null
+            disabledBy: nextDisabled ? ((cloudSync.user && cloudSync.user.email) || 'admin') : null
           }, { merge: true });
           showToast(nextDisabled
             ? `已立即禁用「${target.displayName}」（${target.email}）`
@@ -2989,7 +3097,7 @@
           return;
         }
 
-        cloudSync.adminPreviewActive = false;
+        cloudSync.devPreviewRole = null;
         const adminAccount = isAdminEmail(user.email);
 
         try {
@@ -3212,7 +3320,12 @@
 
         cloudSync.user = null;
         cloudSync.isDisabled = false;
-        cloudSync.adminPreviewActive = false;
+        if (isDevPreviewEnvironment()) {
+          applyDevPreviewRole('login', true);
+          showToast('（開發預覽）已切換至登入畫面預覽');
+          return;
+        }
+        cloudSync.devPreviewRole = null;
         cloudSync.status = 'ready';
         cloudSync.lastSyncedAt = 0;
         cloudSync.lastError = '';
@@ -7782,10 +7895,10 @@
         if (!isAdmin) return;
 
         if (subtitleEl) {
-          subtitleEl.textContent = `唯一管理者信箱：${getAdminEmail()}`;
+          subtitleEl.textContent = `唯一管理者：${getAdminDisplayLabel()}`;
         }
 
-        const isPreview = !getFirebaseConfig() && cloudSync.adminPreviewActive;
+        const isPreview = !cloudSync.user && isDevPreviewEnvironment() && cloudSync.devPreviewRole === 'admin';
         if (previewBanner) previewBanner.classList.toggle('hidden', !isPreview);
 
         if (!isPreview && cloudSync.adminUsersLoading) {
@@ -7868,17 +7981,19 @@
 
       function renderUserIdentityUI() {
         const isCloudSignedIn = Boolean(cloudSync.user);
-        const isPreviewAdmin = !isCloudSignedIn && !getFirebaseConfig() && cloudSync.adminPreviewActive;
+        const isDevPreview = !isCloudSignedIn && isDevPreviewEnvironment() && (cloudSync.devPreviewRole === 'admin' || cloudSync.devPreviewRole === 'user');
+        const isPreviewAdmin = isDevPreview && cloudSync.devPreviewRole === 'admin';
+        const isPreviewUser = isDevPreview && cloudSync.devPreviewRole === 'user';
         const isAdmin = isCurrentUserAdmin();
 
         const displayName = isCloudSignedIn
           ? (cloudSync.user.displayName || cloudSync.user.email || 'Google 使用者')
-          : (isPreviewAdmin ? '網站管理者（預覽）' : '尚未登入');
+          : (isPreviewAdmin ? '網站管理者（開發預覽）' : (isPreviewUser ? '林編輯（開發預覽）' : '尚未登入'));
         const displayRole = isCloudSignedIn
           ? (cloudSync.user.email || 'Google 帳號')
-          : (isPreviewAdmin ? getAdminEmail() : '請先登入 Google');
+          : (isPreviewAdmin ? DEV_PREVIEW_ADMIN_EMAIL : (isPreviewUser ? 'lin.editor@cw-preview.local' : '請先登入 Google'));
         const initial = getProfileInitial(displayName);
-        const color = PROFILE_COLORS[0];
+        const color = isPreviewUser ? PROFILE_COLORS[1] : PROFILE_COLORS[0];
         const googlePhotoUrl = isCloudSignedIn ? getGooglePhotoUrl(cloudSync.user) : '';
 
         // 1. Header pill
@@ -7906,7 +8021,7 @@
         if (sRole) sRole.textContent = displayRole;
         if (sSyncBtn) sSyncBtn.classList.toggle('hidden', !isCloudSignedIn);
         if (sSignoutBtn) {
-          sSignoutBtn.textContent = isPreviewAdmin ? '退出預覽模式' : '登出帳號';
+          sSignoutBtn.textContent = isDevPreview ? '預覽登入頁' : '登出帳號';
         }
         if (sPill) {
           if (isCloudSignedIn) {
@@ -7916,9 +8031,13 @@
             sPill.style.backgroundColor = 'var(--ok-bg)';
             sPill.style.color = 'var(--ok-text)';
           } else if (isPreviewAdmin) {
-            sPill.textContent = '🛡 管理者預覽模式';
+            sPill.textContent = '🛠 開發預覽・管理者視角';
             sPill.style.backgroundColor = 'var(--info-bg)';
             sPill.style.color = 'var(--info-text)';
+          } else if (isPreviewUser) {
+            sPill.textContent = '🛠 開發預覽・同事視角';
+            sPill.style.backgroundColor = 'var(--ok-bg)';
+            sPill.style.color = 'var(--ok-text)';
           } else {
             sPill.textContent = '尚未登入';
             sPill.style.backgroundColor = 'var(--bg-elevated)';
@@ -7935,7 +8054,9 @@
           if (isCloudSignedIn) {
             sPrivacyNote.textContent = `🔒 目前登入 ${cloudSync.user.email || ''}・你的關鍵字、追蹤網站與記者名冊僅存於私人雲端空間，其他使用者無法存取；登出即自動清空畫面與本機暫存。`;
           } else if (isPreviewAdmin) {
-            sPrivacyNote.textContent = '🛡 管理者預覽模式：請於下方「網站管理者控制中心」完成 Firebase 連線設定，上線後所有成員將強制透過 Google 登入。';
+            sPrivacyNote.textContent = '🛠 開發預覽模式（管理者視角）：僅在預覽／本機環境自動免登，正式網址強制 Google 登入且不顯示左下角切換工具。';
+          } else if (isPreviewUser) {
+            sPrivacyNote.textContent = '🛠 開發預覽模式（一般同事視角）：已隱藏管理者控制中心與 Firebase 設定，與同事登入後看到的畫面完全一致。';
           }
         }
 
@@ -7985,12 +8106,17 @@
 
       function openUserSwitcherModal() {
         const isCloudSignedIn = Boolean(cloudSync.user);
+        const isDevPreview = !isCloudSignedIn && isDevPreviewEnvironment() && (cloudSync.devPreviewRole === 'admin' || cloudSync.devPreviewRole === 'user');
+        const isPreviewUser = isDevPreview && cloudSync.devPreviewRole === 'user';
         const isAdmin = isCurrentUserAdmin();
         const modalPhotoUrl = isCloudSignedIn ? getGooglePhotoUrl(cloudSync.user) : '';
         const modalName = isCloudSignedIn
           ? (cloudSync.user.displayName || cloudSync.user.email || 'Google 帳號')
-          : '網站管理者（預覽模式）';
-        const modalEmail = isCloudSignedIn ? (cloudSync.user.email || '') : getAdminEmail();
+          : (isPreviewUser ? '林編輯（開發預覽）' : '網站管理者（開發預覽）');
+        const modalEmail = isCloudSignedIn
+          ? (cloudSync.user.email || '')
+          : (isPreviewUser ? 'lin.editor@cw-preview.local' : DEV_PREVIEW_ADMIN_EMAIL);
+        const modalColor = isPreviewUser ? PROFILE_COLORS[1] : PROFILE_COLORS[0];
         const modalInitial = getProfileInitial(modalName);
 
         const buttons = [];
@@ -8014,7 +8140,7 @@
           });
         }
         buttons.push({
-          label: isCloudSignedIn ? '安全登出' : '退出預覽模式',
+          label: isCloudSignedIn ? '安全登出' : '預覽登入頁',
           onClick: async () => {
             closeModal();
             await signOutGoogleCloud();
@@ -8025,7 +8151,7 @@
         openModal(isAdmin ? '網站管理者帳號狀態' : 'Google 帳號狀態', `
           <div class="space-y-3">
             <div class="text-xs px-3.5 py-3 rounded-xl flex items-center gap-3" style="background: var(--ok-bg); color: var(--ok-text);">
-              <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 text-white font-bold text-sm" style="background-color: ${modalPhotoUrl ? 'transparent' : PROFILE_COLORS[0]};">
+              <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 text-white font-bold text-sm" style="background-color: ${modalPhotoUrl ? 'transparent' : modalColor};">
                 ${modalPhotoUrl
                   ? `<img src="${escapeHtml(modalPhotoUrl)}" alt="${escapeHtml(modalName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full block" />`
                   : escapeHtml(modalInitial)}
@@ -8294,7 +8420,7 @@
         openModal('Firebase 系統連線設定（僅網站管理者）', `
           <div class="space-y-3">
             <p class="text-xs cw-muted leading-relaxed">
-              貼上免費 Firebase 專案的 Web App 設定，即可啟用全站 <strong>強制 Google 登入、大頭貼顯示與管理者名單禁用控管</strong>（唯一管理者：<code>${escapeHtml(getAdminEmail())}</code>）。正式部署時，直接寫入專案根目錄的 <code>firebase-config.js</code> 並於 Firestore 套用 <code>firestore.rules</code>，即可讓所有同事開啟網址直接用 Google 登入。
+              貼上免費 Firebase 專案的 Web App 設定，即可啟用全站 <strong>強制 Google 登入、大頭貼顯示與管理者名單禁用控管</strong>（唯一管理者：<code>${escapeHtml(getAdminDisplayLabel())}</code>）。正式部署時，直接寫入專案根目錄的 <code>firebase-config.js</code> 並於 Firestore 套用 <code>firestore.rules</code>，即可讓所有同事開啟網址直接用 Google 登入。
             </p>
             <div class="space-y-1">
               <label class="text-xs cw-muted block">apiKey *</label>
@@ -8326,7 +8452,7 @@
               cloudSync.configured = false;
               cloudSync.status = 'unconfigured';
               closeModal();
-              cloudSync.adminPreviewActive = false;
+              cloudSync.devPreviewRole = null;
               setAuthGateState('login');
               renderUserIdentityUI();
               showToast('已重設為預設 Firebase 連線設定');
@@ -8349,7 +8475,7 @@
                 localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ apiKey, authDomain, projectId, appId }));
               } catch (_) {}
               closeModal();
-              cloudSync.adminPreviewActive = false;
+              cloudSync.devPreviewRole = null;
               cloudSync.app = null;
               cloudSync.auth = null;
               cloudSync.db = null;
@@ -9197,10 +9323,57 @@
         syncNews(false);
       }
 
+      function applyDevPreviewRole(role, skipToast) {
+        if (!isDevPreviewEnvironment()) return;
+        const validRole = role === 'user' || role === 'login' ? role : 'admin';
+        cloudSync.devPreviewRole = validRole;
+
+        const toolbar = document.getElementById('dev-preview-toolbar');
+        if (toolbar) {
+          toolbar.querySelectorAll('.dev-role-btn').forEach(btn => {
+            const active = btn.dataset.devRole === validRole;
+            btn.style.backgroundColor = active ? 'var(--cw-red)' : 'transparent';
+            btn.style.color = active ? '#ffffff' : 'rgba(255,255,255,0.72)';
+          });
+        }
+
+        if (validRole === 'login') {
+          setAuthGateState('login');
+          renderUserIdentityUI();
+          if (!skipToast) showToast('（開發預覽）已切換為「🔒 登入頁」畫面');
+          return;
+        }
+
+        setAuthGateState('hidden');
+        renderAll();
+        startAppOnce();
+        if (!skipToast) {
+          showToast(
+            validRole === 'admin'
+              ? '（開發預覽）已切換為「🛡 管理者」視角'
+              : '（開發預覽）已切換為「👤 同事」視角（已隱藏管理者控制中心）'
+          );
+        }
+      }
+
       async function initMandatoryAuthGate() {
         // Clear any legacy access-key unlock token from earlier version
         try { localStorage.removeItem('cw_news_radar_access_unlock_v1'); } catch (_) {}
 
+        const devToolbar = document.getElementById('dev-preview-toolbar');
+        if (isDevPreviewEnvironment()) {
+          if (devToolbar) {
+            devToolbar.classList.remove('hidden');
+            devToolbar.querySelectorAll('.dev-role-btn').forEach(btn => {
+              btn.addEventListener('click', () => applyDevPreviewRole(btn.dataset.devRole, false));
+            });
+          }
+          applyDevPreviewRole('admin', true);
+          return;
+        }
+
+        // Production environment: strictly remove dev preview toolbar & enforce Google login
+        if (devToolbar) devToolbar.remove();
         setAuthGateState('loading');
         const ok = await ensureFirebaseInitialized();
         if (!ok) {
