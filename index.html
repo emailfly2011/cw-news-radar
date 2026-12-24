@@ -2302,13 +2302,62 @@
         });
       }
 
+      const CLOUD_CACHE_PREFIX = 'cw_news_radar_cloud_cache_';
+
+      function clearAllCloudSessionCaches() {
+        try {
+          for (const store of [window.sessionStorage, window.localStorage]) {
+            if (!store) continue;
+            const toRemove = [];
+            for (let i = 0; i < store.length; i++) {
+              const k = store.key(i);
+              if (k && k.startsWith(CLOUD_CACHE_PREFIX)) toRemove.push(k);
+            }
+            for (const k of toRemove) store.removeItem(k);
+          }
+        } catch (_) {}
+      }
+
+      function buildNeutralSignedOutConfig() {
+        return {
+          schemaVersion: 2,
+          isCustomProfile: true,
+          theme: state.theme,
+          selectedRange: '0_1h',
+          syncIntervalMinutes: 30,
+          dataMode: state.dataMode,
+          customProxy: '',
+          sources: defaultSources(),
+          keywords: [],
+          reporters: [],
+          labModules: { '1': true, '2': true, '3': true, '4': true },
+          labExpanded: false,
+          labModuleOrder: ['1', '2', '3', '4'],
+          customGroups: [],
+          keywordGroupOrder: [],
+          customSourceGroups: [],
+          sourceGroupOrder: [],
+          customReporterGroups: [],
+          reporterGroupOrder: [],
+          appliedPresets: [...ALL_PRESET_IDS]
+        };
+      }
+
       function persistState(skipCloud) {
         try {
           const payload = serializeUserConfig(state);
-          localStorage.setItem(profileStorageKey(profileRegistry.activeProfileId), JSON.stringify(payload));
-          if (!skipCloud && typeof scheduleCloudPush === 'function') {
-            scheduleCloudPush();
+          // Security isolation: when signed into Google Cloud, never overwrite localStorage
+          // profiles with private cloud keywords; keep only ephemeral sessionStorage cache + Firestore.
+          if (typeof cloudSync !== 'undefined' && cloudSync.user) {
+            try {
+              sessionStorage.setItem(CLOUD_CACHE_PREFIX + cloudSync.user.uid, JSON.stringify(payload));
+            } catch (_) {}
+            if (!skipCloud && typeof scheduleCloudPush === 'function') {
+              scheduleCloudPush();
+            }
+            return;
           }
+          localStorage.setItem(profileStorageKey(profileRegistry.activeProfileId), JSON.stringify(payload));
         } catch (_) {}
       }
 
@@ -2403,7 +2452,7 @@
             cloudSync.status = 'signed_in';
             if (!silent) showToast('已從 Google 雲端同步個人設定');
           } else {
-            // First login for this Google user: seed cloud with current local settings
+            // First login for this Google user: seed cloud with current settings
             await pushCloudConfig(true);
             if (!silent) showToast('已建立你的個人雲端設定空間');
           }
@@ -2473,15 +2522,30 @@
       async function signOutGoogleCloud() {
         if (!cloudSync.auth || !cloudSync.sdk) return;
         try {
+          // Flush any pending unsaved cloud write before signing out
+          if (cloudSync.pushTimer) {
+            clearTimeout(cloudSync.pushTimer);
+            cloudSync.pushTimer = null;
+            await pushCloudConfig(true);
+          }
           await cloudSync.sdk.authMod.signOut(cloudSync.auth);
-          cloudSync.user = null;
-          cloudSync.status = 'ready';
-          cloudSync.lastSyncedAt = 0;
-          showToast('已登出 Google 雲端帳號，切回本機設定檔');
-          applySerializedConfigToState(loadState(profileRegistry.activeProfileId));
-          setupAutoRefresh();
-          renderAll();
         } catch (_) {}
+
+        // Immediately wipe ephemeral cloud caches and clear all private keywords/reporters from screen
+        clearAllCloudSessionCaches();
+        cloudSync.user = null;
+        cloudSync.status = 'ready';
+        cloudSync.lastSyncedAt = 0;
+        cloudSync.lastError = '';
+
+        applySerializedConfigToState(buildNeutralSignedOutConfig());
+        ['kw-search-input', 'src-search-input', 'rep-search-input'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        setupAutoRefresh();
+        renderAll();
+        showToast('已安全登出並自動清除本機所有個人暫存');
       }
 
       function switchUserProfile(targetProfileId) {
@@ -6890,29 +6954,39 @@
           sSummary.textContent = `目前設定：${enSrc}/${state.sources.length} 追蹤網站 · ${enKw}/${state.keywords.length} 關鍵字 · ${enRep}/${(state.reporters || []).length} 位記者`;
         }
         if (sCount) {
-          sCount.textContent = `本機使用者清單（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）· 點擊即可切換專屬追蹤環境`;
+          sCount.textContent = isCloudSignedIn
+            ? '🔒 Google 雲端隔離空間啟用中 · 個人設定不寫入本機永久儲存，登出將自動清空畫面與暫存'
+            : `本機使用者清單（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）· 點擊即可切換專屬追蹤環境`;
         }
 
-        // 3. Profile switcher chips
+        // 3. Profile switcher chips (hidden during Google Cloud session to keep strict cloud/local separation)
         if (chipsBox) {
-          chipsBox.innerHTML = profileRegistry.profiles.map(p => {
-            const active = p.id === profileRegistry.activeProfileId;
-            return `
-              <button type="button" data-switch-prof="${escapeHtml(p.id)}"
-                class="prof-chip-btn inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-xl text-xs font-medium transition cursor-pointer ${active ? 'cw-btn-active' : 'cw-btn-secondary'}">
-                <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center text-white shrink-0" style="background-color: ${escapeHtml(p.color || PROFILE_COLORS[0])};">${escapeHtml(getProfileInitial(p.name))}</span>
-                <span>${escapeHtml(p.name)}</span>
-                ${p.role ? `<span class="text-[10px] opacity-75">· ${escapeHtml(p.role)}</span>` : ''}
-                ${active ? '<span class="text-[10px]">✓</span>' : ''}
-              </button>
+          if (isCloudSignedIn) {
+            chipsBox.innerHTML = `
+              <div class="text-xs px-3 py-2 rounded-xl border cw-border w-full flex items-center justify-between gap-2" style="background: var(--ok-bg); color: var(--ok-text);">
+                <span>目前僅顯示 <strong>${escapeHtml(cloudSync.user.email || displayName)}</strong> 的私人雲端清單，其他使用者無法存取。</span>
+              </div>
             `;
-          }).join('');
+          } else {
+            chipsBox.innerHTML = profileRegistry.profiles.map(p => {
+              const active = p.id === profileRegistry.activeProfileId;
+              return `
+                <button type="button" data-switch-prof="${escapeHtml(p.id)}"
+                  class="prof-chip-btn inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-xl text-xs font-medium transition cursor-pointer ${active ? 'cw-btn-active' : 'cw-btn-secondary'}">
+                  <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center text-white shrink-0" style="background-color: ${escapeHtml(p.color || PROFILE_COLORS[0])};">${escapeHtml(getProfileInitial(p.name))}</span>
+                  <span>${escapeHtml(p.name)}</span>
+                  ${p.role ? `<span class="text-[10px] opacity-75">· ${escapeHtml(p.role)}</span>` : ''}
+                  ${active ? '<span class="text-[10px]">✓</span>' : ''}
+                </button>
+              `;
+            }).join('');
 
-          chipsBox.querySelectorAll('.prof-chip-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              switchUserProfile(btn.dataset.switchProf);
+            chipsBox.querySelectorAll('.prof-chip-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                switchUserProfile(btn.dataset.switchProf);
+              });
             });
-          });
+          }
         }
 
         // 4. Firebase Cloud Sync Bar
@@ -6926,10 +7000,10 @@
             cBadge.textContent = cloudSync.status === 'syncing' ? '同步中' : '已連結';
             cBadge.style.backgroundColor = 'var(--ok-bg)';
             cBadge.style.color = 'var(--ok-text)';
-            cDesc.textContent = `已登入 ${cloudSync.user.email || ''}，你的關鍵字、追蹤網站、記者名冊與主題偏好會自動同步至個人雲端空間。`;
+            cDesc.textContent = `已登入 ${cloudSync.user.email || ''}，個人關鍵字僅存於雲端與分頁記憶體，登出即自動清空本機暫存。`;
             cBtns.innerHTML = `
               <button id="btn-cloud-sync-now" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">立即同步</button>
-              <button id="btn-cloud-signout" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="color: var(--err-text);">登出</button>
+              <button id="btn-cloud-signout" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="color: var(--err-text);">登出並清除暫存</button>
             `;
             document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushCloudConfig(false));
             document.getElementById('btn-cloud-signout').addEventListener('click', () => signOutGoogleCloud());
@@ -6960,6 +7034,36 @@
       }
 
       function openUserSwitcherModal() {
+        if (cloudSync.user) {
+          openModal('Google 雲端帳號狀態', `
+            <div class="space-y-3">
+              <div class="text-xs px-3.5 py-3 rounded-xl space-y-1" style="background: var(--ok-bg); color: var(--ok-text);">
+                <div class="font-bold">☁️ 已登入：${escapeHtml(cloudSync.user.displayName || cloudSync.user.email || '')}</div>
+                <div class="opacity-90">${escapeHtml(cloudSync.user.email || '')}</div>
+              </div>
+              <p class="text-xs cw-muted leading-relaxed">
+                你的關鍵字、追蹤網站與記者名冊已與其他使用者完全隔離，且不寫入本機永久儲存。在共用電腦使用完畢後，請點擊下方「安全登出並清除暫存」，畫面與本機暫存會立即清空。
+              </p>
+            </div>
+          `, [
+            {
+              label: '立即同步',
+              onClick: async () => {
+                await pushCloudConfig(false);
+              }
+            },
+            {
+              label: '安全登出並清除暫存',
+              onClick: async () => {
+                closeModal();
+                await signOutGoogleCloud();
+              }
+            },
+            { label: '關閉', primary: true, onClick: closeModal }
+          ]);
+          return;
+        }
+
         const activeId = profileRegistry.activeProfileId;
         const rowsHtml = profileRegistry.profiles.map(p => {
           const isActive = p.id === activeId;
@@ -6980,11 +7084,9 @@
         }).join('');
 
         const hasCfg = Boolean(getFirebaseConfig());
-        const cloudHint = cloudSync.user
-          ? `<div class="text-xs px-3 py-2 rounded-xl" style="background: var(--ok-bg); color: var(--ok-text);">☁️ 已登入 Google：${escapeHtml(cloudSync.user.email || '')}</div>`
-          : (hasCfg
-              ? `<button id="m-quick-google-signin" type="button" class="cw-btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">G 使用 Google 帳號登入並跨裝置同步</button>`
-              : `<div class="text-xs cw-muted px-3 py-2 rounded-xl cw-elevated border cw-border">提示：每位使用者都有獨立的關鍵字、網站與記者清單。需要手機／電腦自動同步時，可至「設定與備份」啟用 Firebase Google 登入。</div>`);
+        const cloudHint = hasCfg
+          ? `<button id="m-quick-google-signin" type="button" class="cw-btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">G 使用 Google 帳號登入並跨裝置同步</button>`
+          : `<div class="text-xs cw-muted px-3 py-2 rounded-xl cw-elevated border cw-border">提示：每位使用者都有獨立的關鍵字、網站與記者清單。需要手機／電腦自動同步與共用電腦登出清空保護時，可至「設定與備份」啟用 Firebase Google 登入。</div>`;
 
         openModal(`切換使用者（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）`, `
           <div class="space-y-3">
