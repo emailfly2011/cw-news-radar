@@ -2,8 +2,8 @@ name: Update News Feed (Every 30 Minutes)
 
 on:
   schedule:
-    # 每 30 分鐘自動抓取共用新聞池（UTC 時區；台灣時間整點與半點執行）
-    - cron: '*/30 * * * *'
+    # 每小時 15 分與 45 分自動抓取共用新聞池（避開整點／半點 GitHub Actions 尖峰排隊）
+    - cron: '15,45 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch latest news from 28 public sources
+      - name: Fetch latest news from 33 public sources
         run: node scripts/fetch-news.mjs
 
       - name: Commit updated data/articles.json
