@@ -302,6 +302,37 @@
       "rssUrls": [],
       "gnewsQuery": "",
       "htmlFallback": false
+    },
+    {
+      "id": "s31",
+      "name": "天下雜誌",
+      "domain": "cw.com.tw",
+      "url": "https://www.cw.com.tw/",
+      "rssUrls": [
+        "https://www.cw.com.tw/RSS/cw_content.xml"
+      ],
+      "gnewsQuery": "site:cw.com.tw",
+      "htmlFallback": false
+    },
+    {
+      "id": "s32",
+      "name": "遠見雜誌",
+      "domain": "gvm.com.tw",
+      "url": "https://www.gvm.com.tw/",
+      "rssUrls": [
+        "https://www.gvm.com.tw/rss.xml"
+      ],
+      "gnewsQuery": "site:gvm.com.tw",
+      "htmlFallback": false
+    },
+    {
+      "id": "s33",
+      "name": "親子天下",
+      "domain": "parenting.com.tw",
+      "url": "https://www.parenting.com.tw/",
+      "rssUrls": [],
+      "gnewsQuery": "site:parenting.com.tw",
+      "htmlFallback": false
     }
   ]
 }

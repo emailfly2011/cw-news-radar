@@ -695,6 +695,25 @@
             </div>
           </div>
 
+          <!-- Reporter Capture Rules Explanation Banner -->
+          <div class="rounded-xl px-3.5 py-2.5 border cw-border cw-elevated space-y-2 text-xs">
+            <div class="flex flex-wrap items-start gap-2 leading-relaxed">
+              <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">全抓文章（全抓獨家）</span>
+              <span class="cw-muted flex-1 min-w-[200px]">
+                <strong style="color: var(--text-main);">不受關鍵字限制</strong>，只要符合「指定媒體 ＋ 記者署名」即顯示；若未命中關鍵字，新聞卡片會標示「全抓獨家」。
+              </span>
+            </div>
+            <div class="flex flex-wrap items-start gap-2 leading-relaxed">
+              <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">僅抓命中關鍵字</span>
+              <span class="cw-muted flex-1 min-w-[200px]">
+                必須符合「指定媒體 ＋ 記者署名」<strong style="color: var(--text-main);">且同時符合關鍵字規則</strong>（條件 1 主體，或條件 1＋2 雙命中）才顯示；純議題不計入。
+              </span>
+            </div>
+            <div class="pt-1.5 border-t cw-border text-xs cw-muted">
+              提示：展開下方記者群組，直接點擊記者卡片上的模式標籤或 <strong style="color: var(--text-main);">✎</strong> 即可個別切換。
+            </div>
+          </div>
+
           <input id="rep-search-input" type="search" placeholder="搜尋記者姓名、指定媒體、主跑路線或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -1162,7 +1181,12 @@
           // Group 4: 綜合與商管媒體
           { id: 's24', name: '聯合新聞網（產經）', urlOrDomain: 'https://udn.com/news/cate/2/6644#sub_7238', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '綜合財經', enabled: true, lastCount: 0, lastError: null },
           { id: 's25', name: '聯合新聞網（股市）', urlOrDomain: 'https://udn.com/news/cate/2/6645', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '綜合財經', enabled: true, lastCount: 0, lastError: null },
-          { id: 's26', name: '數位時代（最新文章）', urlOrDomain: 'https://www.bnext.com.tw/articles', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '科技商管', enabled: true, lastCount: 0, lastError: null }
+          { id: 's26', name: '數位時代（最新文章）', urlOrDomain: 'https://www.bnext.com.tw/articles', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '科技商管', enabled: true, lastCount: 0, lastError: null },
+          { id: 's27', name: '商業周刊', urlOrDomain: 'https://www.businessweekly.com.tw/channel/insight/0000000320', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '商管周刊', enabled: true, lastCount: 0, lastError: null },
+          { id: 's28', name: '今周刊', urlOrDomain: 'https://www.businesstoday.com.tw/', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '商管周刊', enabled: true, lastCount: 0, lastError: null },
+          { id: 's31', name: '天下雜誌', urlOrDomain: 'https://www.cw.com.tw/', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '商管周刊', enabled: true, lastCount: 0, lastError: null },
+          { id: 's32', name: '遠見雜誌', urlOrDomain: 'https://www.gvm.com.tw/', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '商管周刊', enabled: true, lastCount: 0, lastError: null },
+          { id: 's33', name: '親子天下', urlOrDomain: 'https://www.parenting.com.tw/', type: 'WEB_SECTION', groupName: '綜合與商管媒體', tag: '生活教育', enabled: true, lastCount: 0, lastError: null }
         ];
       }
 
@@ -1944,6 +1968,7 @@
       const REPORTERS_ROSTER_17_V1 = 'reporters_roster_17_v1';
       const REPORTERS_ROSTER_24_V2 = 'reporters_roster_24_v2';
       const MOPS_SOURCES_PRESET_V1 = 'mops_material_info_v1';
+      const MAGAZINES_5_PRESET_V1 = 'magazines_5_sources_v1';
       const OLD_DEMO_GROUPS = new Set(['半導體', 'AI與科技', '總經與金融', '永續與產業']);
 
       function charLen(str) {
@@ -2187,7 +2212,8 @@
         SOURCE_GROUPS_PRESET_ID,
         REPORTERS_ROSTER_17_V1,
         REPORTERS_ROSTER_24_V2,
-        MOPS_SOURCES_PRESET_V1
+        MOPS_SOURCES_PRESET_V1,
+        MAGAZINES_5_PRESET_V1
       ];
 
       function profileStorageKey(profileId) {
@@ -2276,6 +2302,19 @@
               }
             }
             merged.appliedPresets.push(MOPS_SOURCES_PRESET_V1);
+          }
+          if (!hasExplicitEmpty && !merged.appliedPresets.includes(MAGAZINES_5_PRESET_V1)) {
+            const existingIds = new Set(sourcesList.map(s => s.id));
+            const existingDomains = new Set(sourcesList.map(s => extractDomain(s.urlOrDomain || '')));
+            const magIds = new Set(['s27', 's28', 's31', 's32', 's33']);
+            const magDefaults = defaultSources().filter(s => magIds.has(s.id));
+            const toInsert = magDefaults.filter(
+              s => !existingIds.has(s.id) && !existingDomains.has(extractDomain(s.urlOrDomain || ''))
+            );
+            if (toInsert.length > 0) {
+              sourcesList = [...sourcesList, ...toInsert];
+            }
+            merged.appliedPresets.push(MAGAZINES_5_PRESET_V1);
           }
 
           let reportersList = Array.isArray(parsed.reporters) ? parsed.reporters : [];
@@ -3050,10 +3089,12 @@
               setupAutoRefresh();
               renderAll();
               await pushCloudConfig(true);
-              showToast('已自動匯入完整預設追蹤清單（28 站 · 125 關鍵字 · 24 位記者）');
+              showToast('已自動匯入完整預設追蹤清單（33 站 · 125 關鍵字 · 24 位記者）');
             } else {
+              const prevPresetCount = Array.isArray(remoteData.appliedPresets) ? remoteData.appliedPresets.length : 0;
               applySerializedConfigToState(remoteData);
-              persistState(true);
+              const didMigratePresets = (state.appliedPresets || []).length > prevPresetCount;
+              persistState(!didMigratePresets);
               setupAutoRefresh();
               renderAll();
               cloudSync.lastSyncedAt = Date.now();
@@ -3061,13 +3102,13 @@
               if (!silent) showToast('已從 Google 雲端同步個人設定');
             }
           } else {
-            // First login for this Google user: seed cloud with full CommonWealth presets (28 sites, 125 keywords, 24 reporters)
+            // First login for this Google user: seed cloud with full CommonWealth presets (33 sites, 125 keywords, 24 reporters)
             applySerializedConfigToState(buildFullDefaultPresetConfig());
             persistState(true);
             setupAutoRefresh();
             renderAll();
             await pushCloudConfig(true);
-            showToast('已為您載入完整預設追蹤清單（28 站 · 125 關鍵字 · 24 位記者）');
+            showToast('已為您載入完整預設追蹤清單（33 站 · 125 關鍵字 · 24 位記者）');
           }
         } catch (err) {
           cloudSync.status = 'error';
@@ -6621,9 +6662,9 @@
                   : '全站比對';
 
                 const ruleStyle = rep.rule === 'all'
-                  ? 'background-color: var(--warn-bg); color: var(--warn-text);'
-                  : 'background-color: rgba(255,255,255,0.06); color: var(--text-muted);';
-                const ruleText = rep.rule === 'all' ? '全抓文章' : '限命中關鍵字';
+                  ? 'background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);'
+                  : 'background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);';
+                const ruleText = rep.rule === 'all' ? '全抓文章' : '僅抓命中關鍵字';
 
                 const hitBadgeHtml = hitCount > 0
                   ? `<button type="button" data-rep-expand="${rep.id}"
@@ -9092,7 +9133,7 @@
           <div class="space-y-2.5 text-xs leading-relaxed">
             <p>將會把您目前帳號的清單載入為完整預設版本，並自動同步至您的 Google 雲端空間：</p>
             <ul class="list-disc pl-5 space-y-1 cw-muted">
-              <li><strong class="text-white">28 個追蹤網站</strong>（含公開資訊觀測站上市／上櫃重大訊息）</li>
+              <li><strong class="text-white">33 個追蹤網站</strong>（含公開資訊觀測站、商周、今周刊、天下、遠見、親子天下）</li>
               <li><strong class="text-white">125 筆關鍵字</strong>（餐飲重點企業 61 筆、食品重點企業 42 筆、關鍵議題 22 筆）</li>
               <li><strong class="text-white">24 位記者名冊</strong>（5 個媒體專組）</li>
             </ul>
@@ -9110,7 +9151,7 @@
               setupAutoRefresh();
               renderAll();
               if (cloudSync.user) await pushCloudConfig(true);
-              showToast('已載入完整預設追蹤清單（28 站 · 125 關鍵字 · 24 位記者）');
+              showToast('已載入完整預設追蹤清單（33 站 · 125 關鍵字 · 24 位記者）');
             }
           }
         ]);
