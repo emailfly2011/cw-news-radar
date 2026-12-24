@@ -692,16 +692,16 @@
           </div>
         </div>
 
-        <!-- LAB CATEGORY: EXPERIMENTAL ANALYTICS MODULES 1~5 -->
+        <!-- LAB CATEGORY: EXPERIMENTAL ANALYTICS MODULES -->
         <div class="pt-2 space-y-4">
           <div class="cw-card glass-filter-wrap rounded-2xl p-4 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div id="lab-section-header" class="flex items-center justify-between gap-2.5 cursor-pointer select-none">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide shrink-0" style="background-color: var(--cw-red-active); color: #fff5f6;">
                   LAB
                 </span>
                 <div class="min-w-0">
-                  <h2 class="text-base font-bold truncate">Lab｜統計分析模組（1～5）</h2>
+                  <h2 class="text-base font-bold truncate">Lab｜統計分析模組</h2>
                   <p id="lab-summary-label" class="text-xs cw-muted truncate">實驗室功能 · 已開啟 5 / 5 個模組</p>
                 </div>
               </div>
@@ -709,120 +709,127 @@
                 <button id="btn-lab-toggle-all" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
                   全部收合模組
                 </button>
+                <button id="btn-lab-section-collapse" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer" title="展開或收合 Lab">
+                  展開 ▸
+                </button>
               </div>
             </div>
 
-            <!-- Unified Frosted-Glass 5-Segment Time Slider -->
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="lab-time-range-bar" role="tablist" aria-label="Lab 統計分析時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
-                <div class="glass-thumb-layer">
-                  <div id="lab-time-range-thumb" class="glass-thumb"></div>
+            <div id="lab-header-controls" class="space-y-3 pt-2 border-t cw-border">
+              <!-- Unified Frosted-Glass 5-Segment Time Slider -->
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="lab-time-range-bar" role="tablist" aria-label="Lab 統計分析時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+                  <div class="glass-thumb-layer">
+                    <div id="lab-time-range-thumb" class="glass-thumb"></div>
+                  </div>
+                  <!-- Persistent buttons initialized once by JS -->
                 </div>
-                <!-- Persistent buttons initialized once by JS -->
               </div>
-            </div>
 
-            <!-- Per-Module 1~5 Toggle Pills -->
-            <div id="lab-module-toggles" class="flex flex-wrap items-center gap-1.5 pt-2 border-t cw-border">
-              <!-- Rendered by JS -->
+              <!-- Per-Module Toggle Pills -->
+              <div id="lab-module-toggles" class="flex flex-wrap items-center gap-1.5 pt-2 border-t cw-border">
+                <!-- Rendered by JS -->
+              </div>
             </div>
           </div>
 
-          <!-- MODULE 1: Editorial KPI Pulse -->
-          <section id="lab-mod-1" class="cw-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm sm:text-base font-bold">模組 1｜編輯台關鍵指標總覽（KPI Pulse）</h3>
-                <p class="text-xs cw-muted">快速掌握本時段命中總量、聲量第一企業、最熱議題與最高產媒體</p>
-              </div>
-              <button type="button" data-lab-hide="1" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                收合
-              </button>
-            </div>
-            <div id="lab-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-          </section>
-
-          <!-- ROW: MODULE 2 (Keyword Ranking) + MODULE 3 (7-Day Trend) -->
-          <div id="lab-row-2-3" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- MODULE 2: Keyword Buzz Leaderboard -->
-            <section id="lab-mod-2" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="text-sm sm:text-base font-bold">模組 2｜關鍵字聲量排行榜（Top 8）</h3>
-                    <p class="text-xs cw-muted">按分組篩選本時段討論度最高的企業或議題，點擊長條看代表新聞</p>
-                  </div>
-                  <button type="button" data-lab-hide="2" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                    收合
-                  </button>
+          <div id="lab-modules-body" class="space-y-4">
+            <!-- MODULE 1: Editorial KPI Pulse -->
+            <section id="lab-mod-1" class="cw-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold">編輯台關鍵指標總覽（KPI Pulse）</h3>
+                  <p class="text-xs cw-muted">快速掌握本時段命中總量、聲量第一企業、最熱議題與最高產媒體</p>
                 </div>
-                <div id="lab-rank-group-tabs" class="flex flex-wrap items-center gap-1.5"></div>
-                <div id="lab-rank-bars" class="space-y-2.5"></div>
+                <button type="button" data-lab-hide="1" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                  收合
+                </button>
               </div>
-              <div id="lab-rank-drill" class="text-xs cw-muted pt-2 border-t cw-border">
-                點擊任一長條可快速查看該關鍵字本時段代表新聞
+              <div id="lab-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+            </section>
+
+            <!-- ROW: MODULE 2 (Keyword Ranking) + MODULE 3 (7-Day Trend) -->
+            <div id="lab-row-2-3" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- MODULE 2: Keyword Buzz Leaderboard -->
+              <section id="lab-mod-2" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-sm sm:text-base font-bold">關鍵字聲量排行榜（Top 8）</h3>
+                      <p class="text-xs cw-muted">按分組篩選本時段討論度最高的企業或議題，點擊長條看代表新聞</p>
+                    </div>
+                    <button type="button" data-lab-hide="2" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                      收合
+                    </button>
+                  </div>
+                  <div id="lab-rank-group-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+                  <div id="lab-rank-bars" class="space-y-2.5"></div>
+                </div>
+                <div id="lab-rank-drill" class="text-xs cw-muted pt-2 border-t cw-border">
+                  點擊任一長條可快速查看該關鍵字本時段代表新聞
+                </div>
+              </section>
+
+              <!-- MODULE 3: 7-Day Multi-Group Trend & Spike Detection -->
+              <section id="lab-mod-3" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-sm sm:text-base font-bold">近 7 日分組聲量趨勢與異常突波</h3>
+                      <p class="text-xs cw-muted">自動比對近 7 日各分組新聞量並標示異常升溫日（🔥），可點擊圖例開關曲線</p>
+                    </div>
+                    <button type="button" data-lab-hide="3" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                      收合
+                    </button>
+                  </div>
+                  <div id="lab-trend-legend" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                  <div id="lab-trend-chart-wrap" class="w-full overflow-x-auto"></div>
+                </div>
+                <div id="lab-trend-note" class="text-xs px-3 py-2 rounded-xl flex items-center justify-between gap-2" style="background: var(--warn-bg); color: var(--warn-text);"></div>
+              </section>
+            </div>
+
+            <!-- MODULE 4: Company × Issue Co-occurrence Heatmap -->
+            <section id="lab-mod-4" class="cw-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold">「企業 × 關鍵議題」交叉熱力圖（選題雷達）</h3>
+                  <p class="text-xs cw-muted">找出同一篇新聞同時命中某企業與某議題的焦點交集；點任意亮格看對應報導</p>
+                </div>
+                <button type="button" data-lab-hide="4" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                  收合
+                </button>
+              </div>
+              <div class="w-full overflow-x-auto">
+                <div id="lab-heatmap-table" class="min-w-[540px]"></div>
+              </div>
+              <div id="lab-heatmap-detail" class="cw-elevated rounded-xl px-3.5 py-2.5 text-xs border cw-border">
+                <span class="cw-muted">點擊上方任一有數字的熱力方格，立即預覽該「企業 × 議題」的命中報導摘要</span>
               </div>
             </section>
 
-            <!-- MODULE 3: 7-Day Multi-Group Trend & Spike Detection -->
-            <section id="lab-mod-3" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="text-sm sm:text-base font-bold">模組 3｜近 7 日分組聲量趨勢與異常突波</h3>
-                    <p class="text-xs cw-muted">自動比對近 7 日各分組新聞量並標示異常升溫日（🔥），可點擊圖例開關曲線</p>
-                  </div>
-                  <button type="button" data-lab-hide="3" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                    收合
-                  </button>
+            <!-- MODULE 5: Media Source Yield & Silent Sites Checkup -->
+            <section id="lab-mod-5" class="cw-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold">追蹤媒體貢獻度與靜默站點健檢</h3>
+                  <p class="text-xs cw-muted">檢視各網站分組命中佔比、最高產媒體排行，並自動列出近 7 天零命中站點</p>
                 </div>
-                <div id="lab-trend-legend" class="flex flex-wrap items-center gap-2 text-xs"></div>
-                <div id="lab-trend-chart-wrap" class="w-full overflow-x-auto"></div>
+                <button type="button" data-lab-hide="5" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                  收合
+                </button>
               </div>
-              <div id="lab-trend-note" class="text-xs px-3 py-2 rounded-xl flex items-center justify-between gap-2" style="background: var(--warn-bg); color: var(--warn-text);"></div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div id="lab-source-donut-wrap" class="md:col-span-5 flex items-center justify-center gap-4"></div>
+                <div id="lab-source-top-bars" class="md:col-span-7 space-y-2.5"></div>
+              </div>
+              <div id="lab-silent-checkup" class="pt-2 border-t cw-border flex flex-wrap items-center justify-between gap-2 text-xs"></div>
             </section>
-          </div>
 
-          <!-- MODULE 4: Company × Issue Co-occurrence Heatmap -->
-          <section id="lab-mod-4" class="cw-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-sm sm:text-base font-bold">模組 4｜「企業 × 關鍵議題」交叉熱力圖（選題雷達）</h3>
-                <p class="text-xs cw-muted">找出同一篇新聞同時命中某企業與某議題的焦點交集；點任意亮格看對應報導</p>
-              </div>
-              <button type="button" data-lab-hide="4" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                收合
-              </button>
+            <div id="lab-all-hidden-hint" class="hidden cw-card rounded-2xl p-8 text-center space-y-2">
+              <p class="text-sm font-semibold">Lab 統計分析模組目前皆已收合</p>
+              <p class="text-xs cw-muted">可點擊上方模組標籤或「全部開啟模組」立即展開分析圖表。</p>
             </div>
-            <div class="w-full overflow-x-auto">
-              <div id="lab-heatmap-table" class="min-w-[540px]"></div>
-            </div>
-            <div id="lab-heatmap-detail" class="cw-elevated rounded-xl px-3.5 py-2.5 text-xs border cw-border">
-              <span class="cw-muted">點擊上方任一有數字的熱力方格，立即預覽該「企業 × 議題」的命中報導摘要</span>
-            </div>
-          </section>
-
-          <!-- MODULE 5: Media Source Yield & Silent Sites Checkup -->
-          <section id="lab-mod-5" class="cw-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-sm sm:text-base font-bold">模組 5｜追蹤媒體貢獻度與靜默站點健檢</h3>
-                <p class="text-xs cw-muted">檢視各網站分組命中佔比、最高產媒體排行，並自動列出近 7 天零命中站點</p>
-              </div>
-              <button type="button" data-lab-hide="5" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                收合
-              </button>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              <div id="lab-source-donut-wrap" class="md:col-span-5 flex items-center justify-center gap-4"></div>
-              <div id="lab-source-top-bars" class="md:col-span-7 space-y-2.5"></div>
-            </div>
-            <div id="lab-silent-checkup" class="pt-2 border-t cw-border flex flex-wrap items-center justify-between gap-2 text-xs"></div>
-          </section>
-
-          <div id="lab-all-hidden-hint" class="hidden cw-card rounded-2xl p-8 text-center space-y-2">
-            <p class="text-sm font-semibold">Lab 統計分析模組目前皆已收合</p>
-            <p class="text-xs cw-muted">可點擊上方模組標籤（1～5）或「全部開啟模組」立即展開分析圖表。</p>
           </div>
         </div>
       </section>
@@ -1847,6 +1854,7 @@
               expandedReporterIds: new Set(),
               expandedReporterGroups: new Set(),
               labModules: savedLab,
+              labExpanded: Boolean(parsed.labExpanded),
               labRankGroup: '',
               labHiddenSeries: new Set(),
               labSelectedHeatmapCell: null,
@@ -1895,6 +1903,7 @@
           expandedReporterIds: new Set(),
           expandedReporterGroups: new Set(),
           labModules: { '1': true, '2': true, '3': true, '4': true, '5': true },
+          labExpanded: false,
           labRankGroup: '',
           labHiddenSeries: new Set(),
           labSelectedHeatmapCell: null,
@@ -1935,6 +1944,7 @@
             keywords: state.keywords,
             reporters: state.reporters,
             labModules: state.labModules,
+            labExpanded: state.labExpanded,
             customGroups: state.customGroups,
             keywordGroupOrder: state.keywordGroupOrder,
             customSourceGroups: state.customSourceGroups,
@@ -5566,13 +5576,13 @@
         });
       }
 
-      // ---- Settings Lab: Analytics Modules 1~5 (Live Data Engine) ----
+      // ---- Settings Lab: Analytics Modules (Live Data Engine) ----
       const LAB_MODULE_META = [
-        { id: '1', short: '1 KPI 總覽' },
-        { id: '2', short: '2 聲量排行' },
-        { id: '3', short: '3 7日趨勢' },
-        { id: '4', short: '4 交叉熱力圖' },
-        { id: '5', short: '5 媒體健檢' }
+        { id: '1', short: 'KPI 總覽' },
+        { id: '2', short: '聲量排行' },
+        { id: '3', short: '7日趨勢' },
+        { id: '4', short: '交叉熱力圖' },
+        { id: '5', short: '媒體健檢' }
       ];
       const LAB_PALETTE = ['#e11d48', '#f59e0b', '#2dd4bf', '#38bdf8', '#a78bfa', '#fb7185', '#34d399', '#facc15'];
 
@@ -6112,28 +6122,62 @@
         const rangeObj = getRangeObj(state.selectedRange);
         const activeList = allEnriched.filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now));
         const termToGroup = labBuildTermGroupLookup();
+        const isLabOpen = Boolean(state.labExpanded);
+
+        // Sync Lab whole-section collapse/expand controls
+        const sectionHeader = document.getElementById('lab-section-header');
+        const collapseBtn = document.getElementById('btn-lab-section-collapse');
+        const headerControls = document.getElementById('lab-header-controls');
+        const modulesBody = document.getElementById('lab-modules-body');
+        const toggleAllBtn = document.getElementById('btn-lab-toggle-all');
+
+        function toggleLabSectionOpen() {
+          state.labExpanded = !state.labExpanded;
+          persistState();
+          renderLabSection();
+        }
+
+        if (collapseBtn) {
+          collapseBtn.textContent = isLabOpen ? '收合 ▾' : '展開 ▸';
+          collapseBtn.title = isLabOpen ? '收合 Lab 統計分析' : '展開 Lab 統計分析';
+          collapseBtn.onclick = (e) => {
+            e.stopPropagation();
+            toggleLabSectionOpen();
+          };
+        }
+        if (sectionHeader) {
+          sectionHeader.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            toggleLabSectionOpen();
+          };
+        }
+        if (headerControls) headerControls.classList.toggle('hidden', !isLabOpen);
+        if (modulesBody) modulesBody.classList.toggle('hidden', !isLabOpen);
+        if (toggleAllBtn) toggleAllBtn.classList.toggle('hidden', !isLabOpen);
 
         // Sync frosted-glass time slider counts
         updateGlassTimeRangeSlider('lab-time-range-bar', 'lab-time-range-thumb', getRangeBucketCounts(allEnriched));
 
-        // Render Lab module 1~5 toggle pills
+        // Render Lab module toggle pills
         const enabledCount = LAB_MODULE_META.filter(m => state.labModules[m.id]).length;
         const summaryEl = document.getElementById('lab-summary-label');
         if (summaryEl) {
           summaryEl.textContent = `實驗室功能 · 已開啟 ${enabledCount} / 5 個模組 · ${rangeObj.label}命中 ${activeList.length} 則`;
         }
 
-        const toggleAllBtn = document.getElementById('btn-lab-toggle-all');
         if (toggleAllBtn) {
           const allOn = enabledCount === LAB_MODULE_META.length;
           toggleAllBtn.textContent = allOn ? '全部收合模組' : '全部開啟模組';
-          toggleAllBtn.onclick = () => {
+          toggleAllBtn.onclick = (e) => {
+            e.stopPropagation();
             const nextVal = !allOn;
             LAB_MODULE_META.forEach(m => { state.labModules[m.id] = nextVal; });
             persistState();
             renderLabSection();
           };
         }
+
+        if (!isLabOpen) return;
 
         const togglesEl = document.getElementById('lab-module-toggles');
         if (togglesEl) {
