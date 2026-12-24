@@ -492,10 +492,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btn-toggle-bookmarks" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1">
-                <span>★</span>
-                <span id="bookmark-filter-label">收藏 (0)</span>
-              </button>
               <select id="news-sort-select" class="cw-input rounded-lg px-2.5 py-1.5 text-xs font-medium">
                 <option value="most_hits" selected>命中關鍵字最多</option>
                 <option value="newest">最新發布優先</option>
@@ -1825,7 +1821,6 @@
               selectedGroup: '',
               selectedSourceName: '',
               sortBy: 'most_hits',
-              onlyBookmarks: false,
               searchQuery: '',
               kwSearch: '',
               kwOnlyHits: false,
@@ -1858,7 +1853,6 @@
               customReporterGroups: Array.isArray(parsed.customReporterGroups) ? parsed.customReporterGroups : [],
               reporterGroupOrder: Array.isArray(parsed.reporterGroupOrder) ? parsed.reporterGroupOrder : [],
               appliedPresets: merged.appliedPresets,
-              bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
               articles: [],
               isSyncing: false,
               lastSyncAt: 0,
@@ -1874,7 +1868,6 @@
           selectedGroup: '',
           selectedSourceName: '',
           sortBy: 'most_hits',
-          onlyBookmarks: false,
           searchQuery: '',
           kwSearch: '',
           kwOnlyHits: false,
@@ -1907,7 +1900,6 @@
           customReporterGroups: [],
           reporterGroupOrder: [],
           appliedPresets: [DINING_PRESET_ID, FOOD_PRESET_ID, KEY_ISSUES_PRESET_ID, USER_SOURCES_PRESET_ID, CLEAN_DEMO_GROUPS_PRESET_ID, SOURCE_GROUPS_PRESET_ID, REPORTERS_ROSTER_17_V1],
-          bookmarks: [],
           articles: [],
           isSyncing: false,
           lastSyncAt: 0,
@@ -1938,13 +1930,12 @@
             sourceGroupOrder: state.sourceGroupOrder,
             customReporterGroups: state.customReporterGroups,
             reporterGroupOrder: state.reporterGroupOrder,
-            appliedPresets: state.appliedPresets,
-            bookmarks: state.bookmarks
+            appliedPresets: state.appliedPresets
           }));
         } catch (_) {}
       }
 
-      // ---- Toast ----
+      // ---- Toast & One-Click Share URL Copy ----
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -1952,6 +1943,49 @@
         el.classList.remove('hidden');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      const SHARE_ICON_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>';
+      const CHECK_ICON_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+
+      function shareBtnHtml(url) {
+        return `<button type="button" data-share-url="${escapeHtml(url)}" class="share-url-btn p-1 rounded-lg transition shrink-0 cursor-pointer hover:opacity-100" style="color: var(--text-muted);" title="複製文章網址" aria-label="分享並複製文章網址">${SHARE_ICON_SVG}</button>`;
+      }
+
+      function copyArticleUrl(url, btnEl) {
+        if (!url) return;
+        const onSuccess = () => {
+          showToast('已複製文章網址');
+          if (btnEl) {
+            btnEl.innerHTML = CHECK_ICON_SVG;
+            btnEl.style.color = 'var(--ok-text)';
+            clearTimeout(btnEl._copyTimer);
+            btnEl._copyTimer = setTimeout(() => {
+              btnEl.innerHTML = SHARE_ICON_SVG;
+              btnEl.style.color = 'var(--text-muted)';
+            }, 1400);
+          }
+        };
+        const fallbackCopy = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) { onSuccess(); return; }
+          } catch (_) {}
+          showToast('無法自動複製，請直接點擊原文連結');
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(onSuccess).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
       }
 
       // ---- RSS Fetching (Live with graceful fallback) ----
@@ -2190,10 +2224,6 @@
         if (state.selectedSourceName) {
           list = list.filter(a => a.sourceName === state.selectedSourceName);
         }
-        if (state.onlyBookmarks) {
-          const bm = new Set(state.bookmarks);
-          list = list.filter(a => bm.has(a.id));
-        }
         if (q) {
           list = list.filter(a =>
             normalizeText(a.title).includes(q) ||
@@ -2424,12 +2454,6 @@
         // 1. Update Sliding Frosted-Glass Non-Overlapping Time Switch without recreating DOM
         updateGlassTimeRangeSlider('time-range-bar', 'time-range-thumb', getRangeBucketCounts(enriched));
 
-        // Bookmark filter button
-        const bmBtn = document.getElementById('btn-toggle-bookmarks');
-        document.getElementById('bookmark-filter-label').textContent = `收藏 (${state.bookmarks.length})`;
-        bmBtn.style.borderColor = state.onlyBookmarks ? 'var(--cw-red-active)' : 'var(--border-subtle)';
-        bmBtn.style.color = state.onlyBookmarks ? 'var(--cw-red-soft-text)' : 'var(--text-main)';
-
         // Sort select sync (default: most_hits)
         const sortSelect = document.getElementById('news-sort-select');
         if (sortSelect) sortSelect.value = state.sortBy;
@@ -2474,7 +2498,6 @@
 
         // Render News Cards
         const listEl = document.getElementById('news-list');
-        const bmSet = new Set(state.bookmarks);
 
         if (filtered.length === 0) {
           listEl.innerHTML = `
@@ -2487,7 +2510,6 @@
         }
 
         listEl.innerHTML = filtered.map(article => {
-          const isSaved = bmSet.has(article.id);
           const repBadgesHtml = (article.matchedReporters || []).map(r =>
             `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-xs font-medium shrink-0" style="background-color: var(--info-bg); color: var(--info-text);">✍️ ${escapeHtml(r.name)}</span>`
           ).join('');
@@ -2510,12 +2532,7 @@
                     <span>·</span>
                     <span class="shrink-0">${formatRelativeTime(article.publishedAt)}</span>
                   </div>
-                  <button type="button" data-bookmark="${escapeHtml(article.id)}"
-                    class="bookmark-btn text-sm px-1.5 py-0.5 rounded transition shrink-0"
-                    style="color: ${isSaved ? '#fbbf24' : 'var(--text-subtle)'};"
-                    title="${isSaved ? '取消收藏' : '收藏以利選題追蹤'}">
-                    ${isSaved ? '★' : '☆'}
-                  </button>
+                  ${shareBtnHtml(article.url)}
                 </div>
 
                 <a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer"
@@ -2536,21 +2553,6 @@
             </article>
           `;
         }).join('');
-
-        listEl.querySelectorAll('.bookmark-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset.bookmark;
-            const idx = state.bookmarks.indexOf(id);
-            if (idx >= 0) {
-              state.bookmarks.splice(idx, 1);
-            } else {
-              state.bookmarks.push(id);
-              showToast('已加入選題收藏');
-            }
-            persistState();
-            renderNewsTab();
-          });
-        });
       }
 
       // ---- Long-Press Vertical Drag-and-Drop for Keyword Groups ----
@@ -3170,8 +3172,6 @@
           return;
         }
 
-        const bmSet = new Set(state.bookmarks);
-
         container.innerHTML = Array.from(byGroup.entries()).map(([groupName, items]) => {
           const totalInGroup = countKeywordsInGroup(groupName);
           const groupEnabled = items.filter(i => i.enabled).length;
@@ -3197,7 +3197,6 @@
 
                 const previewArticlesHtml = hitCount > 0
                   ? hits.map(article => {
-                      const isSaved = bmSet.has(article.id);
                       return `
                         <div class="rounded-xl p-2.5 space-y-1.5 border cw-border" style="background-color: var(--bg-surface);">
                           <div class="flex items-center justify-between gap-2 text-xs cw-muted">
@@ -3206,12 +3205,7 @@
                               <span>·</span>
                               <span class="shrink-0">${formatRelativeTime(article.publishedAt)}</span>
                             </div>
-                            <button type="button" data-kw-bm="${escapeHtml(article.id)}"
-                              class="kw-preview-bm-btn text-sm px-1 leading-none shrink-0 cursor-pointer"
-                              style="color: ${isSaved ? '#fbbf24' : 'var(--text-subtle)'};"
-                              title="${isSaved ? '取消收藏' : '收藏以利選題追蹤'}">
-                              ${isSaved ? '★' : '☆'}
-                            </button>
+                            ${shareBtnHtml(article.url)}
                           </div>
                           <div class="text-xs sm:text-[13px] font-semibold leading-snug" style="color: var(--text-main);">
                             ${highlightMatches(article.title, [kw.term])}
@@ -3388,30 +3382,6 @@
               if (arrowEl) arrowEl.textContent = willOpen ? '▴' : '▾';
             }
             updateKwCollapseAllButton();
-          });
-        });
-
-        // Bind bookmark button inside expanded inline preview cards without collapsing accordion
-        container.querySelectorAll('.kw-preview-bm-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.kwBm;
-            const idx = state.bookmarks.indexOf(id);
-            const nowSaved = idx < 0;
-            if (nowSaved) {
-              state.bookmarks.push(id);
-              showToast('已加入選題收藏');
-            } else {
-              state.bookmarks.splice(idx, 1);
-            }
-            persistState();
-            // Update all matching bookmark buttons in-place across expanded cards
-            container.querySelectorAll(`.kw-preview-bm-btn[data-kw-bm="${CSS.escape(id)}"]`).forEach(b => {
-              b.textContent = nowSaved ? '★' : '☆';
-              b.style.color = nowSaved ? '#fbbf24' : 'var(--text-subtle)';
-              b.title = nowSaved ? '取消收藏' : '收藏以利選題追蹤';
-            });
-            renderNewsTab();
           });
         });
 
@@ -4134,8 +4104,6 @@
           return;
         }
 
-        const bmSet = new Set(state.bookmarks);
-
         container.innerHTML = Array.from(byGroup.entries()).map(([groupName, items]) => {
           const totalInGroup = countSourcesInGroup(groupName);
           const groupEnabled = items.filter(s => s.enabled).length;
@@ -4171,7 +4139,6 @@
 
                 const previewArticlesHtml = hitCount > 0
                   ? hits.map(article => {
-                      const isSaved = bmSet.has(article.id);
                       const kwTagsHtml = (article.matchedTerms || []).slice(0, 4).map(t =>
                         `<span class="cw-tag px-1.5 py-0.5 rounded text-xs font-medium">#${escapeHtml(t)}</span>`
                       ).join('') + ((article.matchedTerms || []).length > 4
@@ -4184,12 +4151,7 @@
                               <span class="shrink-0">${formatRelativeTime(article.publishedAt)}</span>
                               ${kwTagsHtml}
                             </div>
-                            <button type="button" data-src-bm="${escapeHtml(article.id)}"
-                              class="src-preview-bm-btn text-sm px-1 leading-none shrink-0 cursor-pointer"
-                              style="color: ${isSaved ? '#fbbf24' : 'var(--text-subtle)'};"
-                              title="${isSaved ? '取消收藏' : '收藏以利選題追蹤'}">
-                              ${isSaved ? '★' : '☆'}
-                            </button>
+                            ${shareBtnHtml(article.url)}
                           </div>
                           <div class="text-xs sm:text-[13px] font-semibold leading-snug" style="color: var(--text-main);">
                             ${highlightMatches(article.title, article.matchedTerms)}
@@ -4363,30 +4325,6 @@
               if (arrowEl) arrowEl.textContent = willOpen ? '▴' : '▾';
             }
             updateSrcCollapseAllButton();
-          });
-        });
-
-        // Bind bookmark button inside expanded website article preview without collapsing accordion
-        container.querySelectorAll('.src-preview-bm-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.srcBm;
-            const idx = state.bookmarks.indexOf(id);
-            const nowSaved = idx < 0;
-            if (nowSaved) {
-              state.bookmarks.push(id);
-              showToast('已加入選題收藏');
-            } else {
-              state.bookmarks.splice(idx, 1);
-            }
-            persistState();
-            container.querySelectorAll(`.src-preview-bm-btn[data-src-bm="${CSS.escape(id)}"]`).forEach(b => {
-              b.textContent = nowSaved ? '★' : '☆';
-              b.style.color = nowSaved ? '#fbbf24' : 'var(--text-subtle)';
-              b.title = nowSaved ? '取消收藏' : '收藏以利選題追蹤';
-            });
-            renderNewsTab();
-            renderKeywordsTab();
           });
         });
 
@@ -5196,8 +5134,6 @@
           return;
         }
 
-        const bmSet = new Set(state.bookmarks);
-
         container.innerHTML = Array.from(byGroup.entries()).map(([groupName, items]) => {
           const totalInGroup = countReportersInGroup(groupName);
           const groupEnabled = items.filter(r => r.enabled).length;
@@ -5232,7 +5168,6 @@
 
                 const previewArticlesHtml = hitCount > 0
                   ? hits.map(article => {
-                      const isSaved = bmSet.has(article.id);
                       const kwTagsHtml = (article.matchedTerms || []).slice(0, 4).map(t =>
                         `<span class="cw-tag px-1.5 py-0.5 rounded text-xs font-medium">#${escapeHtml(t)}</span>`
                       ).join('') + ((article.matchedTerms || []).length > 4
@@ -5250,12 +5185,7 @@
                               <span class="shrink-0">${formatRelativeTime(article.publishedAt)}</span>
                               ${kwTagsHtml}${exclusiveHtml}
                             </div>
-                            <button type="button" data-rep-bm="${escapeHtml(article.id)}"
-                              class="rep-preview-bm-btn text-sm px-1 leading-none shrink-0 cursor-pointer"
-                              style="color: ${isSaved ? '#fbbf24' : 'var(--text-subtle)'};"
-                              title="${isSaved ? '取消收藏' : '收藏以利選題追蹤'}">
-                              ${isSaved ? '★' : '☆'}
-                            </button>
+                            ${shareBtnHtml(article.url)}
                           </div>
                           <div class="text-xs sm:text-[13px] font-semibold leading-snug" style="color: var(--text-main);">
                             ${highlightMatches(article.title, article.matchedTerms)}
@@ -5477,31 +5407,6 @@
               if (arrowEl) arrowEl.textContent = willOpen ? '▴' : '▾';
             }
             updateRepCollapseAllButton();
-          });
-        });
-
-        // Bind bookmark button inside expanded reporter article preview
-        container.querySelectorAll('.rep-preview-bm-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.repBm;
-            const idx = state.bookmarks.indexOf(id);
-            const nowSaved = idx < 0;
-            if (nowSaved) {
-              state.bookmarks.push(id);
-              showToast('已加入選題收藏');
-            } else {
-              state.bookmarks.splice(idx, 1);
-            }
-            persistState();
-            container.querySelectorAll(`.rep-preview-bm-btn[data-rep-bm="${CSS.escape(id)}"]`).forEach(b => {
-              b.textContent = nowSaved ? '★' : '☆';
-              b.style.color = nowSaved ? '#fbbf24' : 'var(--text-subtle)';
-              b.title = nowSaved ? '取消收藏' : '收藏以利選題追蹤';
-            });
-            renderNewsTab();
-            renderKeywordsTab();
-            renderSourcesTab();
           });
         });
 
@@ -7030,9 +6935,11 @@
         renderReportersTab();
       });
 
-      document.getElementById('btn-toggle-bookmarks').addEventListener('click', () => {
-        state.onlyBookmarks = !state.onlyBookmarks;
-        renderNewsTab();
+      document.getElementById('app-root').addEventListener('click', (e) => {
+        const shareBtn = e.target.closest('.share-url-btn');
+        if (!shareBtn) return;
+        e.stopPropagation();
+        copyArticleUrl(shareBtn.dataset.shareUrl, shareBtn);
       });
 
       // ---- Init ----
