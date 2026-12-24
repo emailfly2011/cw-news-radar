@@ -1063,7 +1063,7 @@
           </button>
           <p id="auth-gate-error" class="hidden text-xs text-center font-medium" style="color: var(--err-text);"></p>
           <p class="text-[11px] cw-muted text-center leading-relaxed">
-            每位成員擁有獨立的關鍵字與追蹤清單，跨手機與電腦自動同步。<br />若由 LINE 開啟，請先點「以預設瀏覽器開啟」再登入。
+            每位成員擁有獨立的關鍵字與追蹤清單，跨手機與電腦自動同步。<br />若由 LINE 或 Messenger 開啟，請先點「以預設瀏覽器開啟」再登入。
           </p>
         </div>
 
@@ -3147,36 +3147,54 @@
         }, 800);
       }
 
-      async function signInWithGoogleCloud() {
-        const ok = await ensureFirebaseInitialized();
-        if (!ok || !cloudSync.auth || !cloudSync.sdk) {
-          setAuthGateState('login', '目前無法連線至 Google 登入服務，請確認網路連線後重試。');
+      function signInWithGoogleCloud() {
+        const errEl = document.getElementById('auth-gate-error');
+        if (errEl) errEl.classList.add('hidden');
+
+        // CRITICAL for iOS Chrome / Safari (WebKit): NEVER await before signInWithPopup,
+        // otherwise WebKit drops transient user activation and blocks the popup,
+        // and cross-origin signInWithRedirect fails due to browser storage partitioning.
+        if (!cloudSync.auth || !cloudSync.sdk) {
+          if (errEl) {
+            errEl.textContent = '登入服務載入中，請稍候 1 秒後再點一次「使用 Google 帳號登入」';
+            errEl.classList.remove('hidden');
+          }
+          ensureFirebaseInitialized().then((ok) => {
+            if (ok && errEl) {
+              errEl.textContent = '登入服務已就緒，請再點一次「使用 Google 帳號登入」';
+              errEl.classList.remove('hidden');
+            }
+          });
           return;
         }
-        const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = cloudSync.sdk.authMod;
+
+        const { GoogleAuthProvider, signInWithPopup } = cloudSync.sdk.authMod;
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
         cloudSync.status = 'signing_in';
-        const errEl = document.getElementById('auth-gate-error');
-        if (errEl) errEl.classList.add('hidden');
-        try {
-          await signInWithPopup(cloudSync.auth, provider);
-          showToast('Google 登入成功，正在驗證權限並載入個人設定...');
-        } catch (err) {
-          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-            await signInWithRedirect(cloudSync.auth, provider);
-            return;
-          }
-          cloudSync.status = 'ready';
-          cloudSync.lastError = err?.message || '登入已取消';
-          if (errEl) {
-            errEl.textContent = err?.code === 'auth/popup-closed-by-user'
-              ? '已取消 Google 登入，請重新點擊按鈕登入'
-              : `登入未完成：${cloudSync.lastError}`;
-            errEl.classList.remove('hidden');
-          }
-          renderUserIdentityUI();
-        }
+
+        signInWithPopup(cloudSync.auth, provider)
+          .then(() => {
+            showToast('Google 登入成功，正在驗證權限並載入個人設定...');
+          })
+          .catch((err) => {
+            cloudSync.status = 'ready';
+            const code = (err && err.code) || '';
+            cloudSync.lastError = (err && err.message) || '登入已取消';
+            if (errEl) {
+              if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                errEl.textContent = '已取消 Google 登入，請重新點擊按鈕登入';
+              } else if (code === 'auth/popup-blocked') {
+                errEl.textContent = '手機瀏覽器封鎖了登入彈出視窗：請點「永遠顯示／允許彈出視窗」，再重新點擊登入（或改用 Safari 開啟）。';
+              } else if (code === 'auth/operation-not-supported-in-this-environment') {
+                errEl.textContent = '此內建瀏覽器不支援 Google 登入，請選擇「以預設瀏覽器（Safari／Chrome）開啟」後再登入。';
+              } else {
+                errEl.textContent = `登入未完成：${cloudSync.lastError}`;
+              }
+              errEl.classList.remove('hidden');
+            }
+            renderUserIdentityUI();
+          });
       }
 
       async function signOutGoogleCloud() {
