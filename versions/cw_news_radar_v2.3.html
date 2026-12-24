@@ -577,7 +577,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-base font-bold">關鍵字管理</h2>
-              <p id="kw-stats" class="text-xs cw-muted mt-0.5">已啟用 0 / 共 0 個關鍵字 · 0 / 5 個分組</p>
+              <p id="kw-stats" class="text-xs cw-muted mt-0.5">已啟用 0 / 共 0 個關鍵字 · 0 / 6 個分組</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-open-single-kw" type="button" class="cw-btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
@@ -587,6 +587,15 @@
                 新增關鍵字群組
               </button>
             </div>
+          </div>
+
+          <!-- Plain-Language Matching Rule Strip -->
+          <div class="rounded-xl px-3.5 py-2.5 border cw-border cw-elevated flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold">命中規則：</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">1. 追蹤主體（單獨即命中）</span>
+            <span class="cw-muted font-bold">＋</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">2. 限定議題（需搭配主體）</span>
+            <span class="cw-muted">· 僅命中議題但未提到主體的新聞將自動過濾</span>
           </div>
 
           <input id="kw-search-input" type="search" placeholder="搜尋關鍵字或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
@@ -1797,10 +1806,21 @@
         return false;
       }
 
+      function getKeywordGroupRole(groupName) {
+        const clean = (groupName || '未分類').trim() || '未分類';
+        const roles = (typeof state !== 'undefined' && state && state.keywordGroupRoles) || {};
+        if (roles[clean] === 'topic' || roles[clean] === 'subject') return roles[clean];
+        return clean === '關鍵議題' ? 'topic' : 'subject';
+      }
+
       function matchArticle(article, enabledKeywords) {
         const haystack = normalizeText(article.title + ' ' + (article.summary || ''));
-        const matchedTerms = [];
-        const matchedGroups = new Set();
+        const hasEnabledSubject = enabledKeywords.some(kw => getKeywordGroupRole(kw.groupName) === 'subject');
+
+        const subjectTerms = [];
+        const topicTerms = [];
+        const subjectGroups = new Set();
+        const topicGroups = new Set();
 
         for (const kw of enabledKeywords) {
           const norm = normalizeText(kw.term);
@@ -1808,12 +1828,41 @@
           const hit = ASCII_RE.test(norm)
             ? containsAsciiToken(haystack, norm)
             : haystack.includes(norm);
-          if (hit) {
-            matchedTerms.push(kw.term);
-            if (kw.groupName) matchedGroups.add(kw.groupName);
+          if (!hit) continue;
+          const gName = (kw.groupName || '未分類').trim() || '未分類';
+          if (getKeywordGroupRole(gName) === 'topic') {
+            topicTerms.push(kw.term);
+            topicGroups.add(gName);
+          } else {
+            subjectTerms.push(kw.term);
+            subjectGroups.add(gName);
           }
         }
-        return { matchedTerms, matchedGroups: Array.from(matchedGroups) };
+
+        // Core Rule: Show (Subject AND Topic) + (Subject alone); exclude pure Topic alone.
+        // Fallback: if user has 0 enabled subject keywords, allow topic hits so feed stays usable.
+        const passes = hasEnabledSubject ? subjectTerms.length > 0 : topicTerms.length > 0;
+        if (!passes) {
+          return {
+            matchedTerms: [],
+            matchedGroups: [],
+            subjectTerms: [],
+            topicTerms: [],
+            filteredPureTopicTerms: topicTerms,
+            filteredPureTopicGroups: Array.from(topicGroups)
+          };
+        }
+
+        const matchedTerms = [...subjectTerms, ...topicTerms];
+        const matchedGroups = Array.from(new Set([...subjectGroups, ...topicGroups]));
+        return {
+          matchedTerms,
+          matchedGroups,
+          subjectTerms,
+          topicTerms,
+          filteredPureTopicTerms: [],
+          filteredPureTopicGroups: []
+        };
       }
 
       function escapeHtml(str) {
@@ -1877,7 +1926,7 @@
       }
 
       // ---- Keyword, Source & Reporter Limits & State Persistence ----
-      const MAX_KEYWORD_GROUPS = 5;
+      const MAX_KEYWORD_GROUPS = 6;
       const MAX_KEYWORDS_PER_GROUP = 100;
       const MAX_KEYWORD_LENGTH = 20;
       const MAX_SOURCE_GROUPS = 10;
@@ -2282,6 +2331,9 @@
             reporters: reportersList,
             customGroups: Array.isArray(parsed.customGroups) ? parsed.customGroups.filter(g => !OLD_DEMO_GROUPS.has(g)) : [],
             keywordGroupOrder: Array.isArray(parsed.keywordGroupOrder) ? parsed.keywordGroupOrder : [],
+            keywordGroupRoles: (parsed.keywordGroupRoles && typeof parsed.keywordGroupRoles === 'object')
+              ? { ...parsed.keywordGroupRoles }
+              : { '關鍵議題': 'topic' },
             customSourceGroups: Array.isArray(parsed.customSourceGroups) ? parsed.customSourceGroups : [],
             sourceGroupOrder: Array.isArray(parsed.sourceGroupOrder) ? parsed.sourceGroupOrder : [],
             customReporterGroups: Array.isArray(parsed.customReporterGroups) ? parsed.customReporterGroups : [],
@@ -2329,6 +2381,7 @@
           reporters: defaultReporters(),
           customGroups: [],
           keywordGroupOrder: [],
+          keywordGroupRoles: { '關鍵議題': 'topic' },
           customSourceGroups: [],
           sourceGroupOrder: [],
           customReporterGroups: [],
@@ -2378,6 +2431,7 @@
           labModuleOrder: st.labModuleOrder,
           customGroups: st.customGroups,
           keywordGroupOrder: st.keywordGroupOrder,
+          keywordGroupRoles: (st.keywordGroupRoles && typeof st.keywordGroupRoles === 'object') ? { ...st.keywordGroupRoles } : { '關鍵議題': 'topic' },
           customSourceGroups: st.customSourceGroups,
           sourceGroupOrder: st.sourceGroupOrder,
           customReporterGroups: st.customReporterGroups,
@@ -2438,6 +2492,7 @@
           labModuleOrder: ['1', '2', '3', '4'],
           customGroups: [],
           keywordGroupOrder: [],
+          keywordGroupRoles: { '關鍵議題': 'topic' },
           customSourceGroups: [],
           sourceGroupOrder: [],
           customReporterGroups: [],
@@ -2463,6 +2518,7 @@
           labModuleOrder: ['1', '2', '3', '4'],
           customGroups: [],
           keywordGroupOrder: [],
+          keywordGroupRoles: { '關鍵議題': 'topic' },
           customSourceGroups: [],
           sourceGroupOrder: [],
           customReporterGroups: [],
@@ -3445,6 +3501,8 @@
               ...a,
               matchedTerms: m.matchedTerms,
               matchedGroups: m.matchedGroups,
+              subjectTerms: m.subjectTerms || [],
+              topicTerms: m.topicTerms || [],
               matchedReporters,
               isReporterExclusive: m.matchedTerms.length === 0 && matchedReporters.length > 0
             };
@@ -3755,8 +3813,11 @@
           const repBadgesHtml = (article.matchedReporters || []).map(r =>
             `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-xs font-medium shrink-0" style="background-color: var(--info-bg); color: var(--info-text);">✍️ ${escapeHtml(r.name)}</span>`
           ).join('');
+          const topicSet = new Set(article.topicTerms || []);
           const kwTagsHtml = article.matchedTerms.slice(0, 5).map(t =>
-            `<span class="cw-tag px-2 py-0.5 rounded-md text-xs font-medium">#${escapeHtml(t)}</span>`
+            topicSet.has(t)
+              ? `<span class="px-2 py-0.5 rounded-md text-xs font-medium" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.32);">#${escapeHtml(t)}</span>`
+              : `<span class="cw-tag px-2 py-0.5 rounded-md text-xs font-medium">#${escapeHtml(t)}</span>`
           ).join('') + (article.matchedTerms.length > 5
             ? `<span class="text-xs cw-muted px-1">+${article.matchedTerms.length - 5}</span>` : '');
           const exclusiveTagHtml = article.isReporterExclusive
@@ -3839,9 +3900,27 @@
           ghostEl.style.left = (clientX - offsetX) + 'px';
           ghostEl.style.top = (clientY - offsetY) + 'px';
 
-          const listContainer = document.getElementById('kw-groups-container');
-          if (!listContainer) return;
-          const siblings = Array.from(listContainer.querySelectorAll('.kw-group-card')).filter(el => el !== groupEl);
+          const subjectZone = document.getElementById('kw-zone-subject');
+          const topicZone = document.getElementById('kw-zone-topic');
+          const zones = [subjectZone, topicZone].filter(Boolean);
+          if (!zones.length) return;
+
+          // Determine target zone based on pointer Y relative to zone bounds
+          let targetZone = zones[0];
+          if (zones.length === 2) {
+            const rSub = subjectZone.getBoundingClientRect();
+            const rTop = topicZone.getBoundingClientRect();
+            const midBoundary = (rSub.bottom + rTop.top) / 2;
+            targetZone = clientY >= midBoundary ? topicZone : subjectZone;
+          }
+
+          zones.forEach(z => {
+            z.style.outline = z === targetZone ? '2px dashed rgba(214, 12, 23, 0.55)' : '';
+            z.style.outlineOffset = z === targetZone ? '4px' : '';
+            z.style.borderRadius = z === targetZone ? '1rem' : '';
+          });
+
+          const siblings = Array.from(targetZone.querySelectorAll('.kw-group-card')).filter(el => el !== groupEl);
           let insertBeforeEl = null;
           for (const sib of siblings) {
             const r = sib.getBoundingClientRect();
@@ -3851,11 +3930,11 @@
             }
           }
           if (insertBeforeEl) {
-            if (groupEl.nextSibling !== insertBeforeEl) {
-              listContainer.insertBefore(groupEl, insertBeforeEl);
+            if (groupEl.parentNode !== targetZone || groupEl.nextSibling !== insertBeforeEl) {
+              targetZone.insertBefore(groupEl, insertBeforeEl);
             }
-          } else if (listContainer.lastElementChild !== groupEl) {
-            listContainer.appendChild(groupEl);
+          } else if (groupEl.parentNode !== targetZone || targetZone.lastElementChild !== groupEl) {
+            targetZone.appendChild(groupEl);
           }
         }
 
@@ -3878,16 +3957,44 @@
             cleanupKwGroupDrag();
             return;
           }
-          const listContainer = document.getElementById('kw-groups-container');
-          const newOrder = listContainer
-            ? Array.from(listContainer.querySelectorAll('.kw-group-card')).map(el => el.dataset.groupName).filter(Boolean)
+          const draggedName = activeKwGroupDrag.groupName;
+          const prevRole = getKeywordGroupRole(draggedName);
+          const subjectZone = document.getElementById('kw-zone-subject');
+          const topicZone = document.getElementById('kw-zone-topic');
+          [subjectZone, topicZone].forEach(z => {
+            if (z) {
+              z.style.outline = '';
+              z.style.outlineOffset = '';
+            }
+          });
+
+          const subjectNames = subjectZone
+            ? Array.from(subjectZone.querySelectorAll('.kw-group-card')).map(el => el.dataset.groupName).filter(Boolean)
             : [];
+          const topicNames = topicZone
+            ? Array.from(topicZone.querySelectorAll('.kw-group-card')).map(el => el.dataset.groupName).filter(Boolean)
+            : [];
+
+          const newOrder = [...subjectNames, ...topicNames];
           cleanupKwGroupDrag();
           if (newOrder.length > 0) {
+            if (!state.keywordGroupRoles || typeof state.keywordGroupRoles !== 'object') {
+              state.keywordGroupRoles = {};
+            }
+            subjectNames.forEach(g => { state.keywordGroupRoles[g] = 'subject'; });
+            topicNames.forEach(g => { state.keywordGroupRoles[g] = 'topic'; });
             state.keywordGroupOrder = newOrder;
             persistState();
             renderAll();
-            showToast('已更新關鍵字群組排序');
+
+            const nextRole = getKeywordGroupRole(draggedName);
+            if (nextRole !== prevRole) {
+              showToast(nextRole === 'topic'
+                ? `已將「${draggedName}」移至 2. 限定議題群組（需搭配主體）`
+                : `已將「${draggedName}」移至 1. 追蹤主體群組（單獨即命中）`);
+            } else {
+              showToast('已更新關鍵字群組排序');
+            }
           }
         }
 
@@ -3959,50 +4066,70 @@
       }
 
       function openRenameKeywordGroupModal(oldGroupName) {
-        openModal('修改關鍵字群組名稱', `
-          <div class="space-y-1">
-            <label class="text-xs cw-muted block">關鍵字群組名稱</label>
-            <input id="m-rename-kw-group-input" type="text" maxlength="20" value="${escapeHtml(oldGroupName)}" placeholder="輸入新的關鍵字群組名稱" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+        const curRole = getKeywordGroupRole(oldGroupName);
+        openModal('編輯關鍵字群組', `
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">關鍵字群組名稱</label>
+              <input id="m-rename-kw-group-input" type="text" maxlength="20" value="${escapeHtml(oldGroupName)}" placeholder="輸入新的關鍵字群組名稱" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs cw-muted block">命中條件類型</label>
+              <select id="m-rename-kw-group-role" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="subject" ${curRole === 'subject' ? 'selected' : ''}>1. 追蹤主體群組（單獨命中即顯示）</option>
+                <option value="topic" ${curRole === 'topic' ? 'selected' : ''}>2. 限定議題群組（需搭配任一主體才顯示）</option>
+              </select>
+            </div>
           </div>
         `, [
           { label: '取消', onClick: closeModal },
           {
-            label: '儲存名稱',
+            label: '儲存設定',
             primary: true,
             onClick: () => {
               const newName = document.getElementById('m-rename-kw-group-input').value.trim();
+              const nextRole = document.getElementById('m-rename-kw-group-role').value === 'topic' ? 'topic' : 'subject';
               if (!newName) {
                 showToast('群組名稱不可為空白');
                 return;
               }
-              if (newName === oldGroupName) {
+              const nameChanged = newName !== oldGroupName;
+              const roleChanged = nextRole !== curRole;
+              if (!nameChanged && !roleChanged) {
                 closeModal();
                 return;
               }
-              const allGroups = getAllKeywordGroups();
-              if (allGroups.includes(newName)) {
-                showToast(`群組「${newName}」已存在`);
-                return;
-              }
-              state.keywords.forEach(k => {
-                if (((k.groupName || '未分類').trim() || '未分類') === oldGroupName) {
-                  k.groupName = newName;
+              if (nameChanged) {
+                const allGroups = getAllKeywordGroups();
+                if (allGroups.includes(newName)) {
+                  showToast(`群組「${newName}」已存在`);
+                  return;
                 }
-              });
-              state.customGroups = (state.customGroups || []).map(g => g === oldGroupName ? newName : g);
-              const curOrder = getAllKeywordGroups().map(g => g === oldGroupName ? newName : g);
-              state.keywordGroupOrder = curOrder;
-              if (state.selectedGroup === oldGroupName) {
-                state.selectedGroup = newName;
+                state.keywords.forEach(k => {
+                  if (((k.groupName || '未分類').trim() || '未分類') === oldGroupName) {
+                    k.groupName = newName;
+                  }
+                });
+                state.customGroups = (state.customGroups || []).map(g => g === oldGroupName ? newName : g);
+                const curOrder = getAllKeywordGroups().map(g => g === oldGroupName ? newName : g);
+                state.keywordGroupOrder = curOrder;
+                if (state.selectedGroup === oldGroupName) {
+                  state.selectedGroup = newName;
+                }
+                if (state.expandedKeywordGroups && state.expandedKeywordGroups.has(oldGroupName)) {
+                  state.expandedKeywordGroups.delete(oldGroupName);
+                  state.expandedKeywordGroups.add(newName);
+                }
               }
-              if (state.expandedKeywordGroups && state.expandedKeywordGroups.has(oldGroupName)) {
-                state.expandedKeywordGroups.delete(oldGroupName);
-                state.expandedKeywordGroups.add(newName);
+              if (!state.keywordGroupRoles || typeof state.keywordGroupRoles !== 'object') {
+                state.keywordGroupRoles = {};
               }
+              if (nameChanged) delete state.keywordGroupRoles[oldGroupName];
+              state.keywordGroupRoles[newName] = nextRole;
               persistState();
               renderAll();
               closeModal();
-              showToast(`已將群組改名為「${newName}」`);
+              showToast(`已更新群組「${newName}」設定`);
             }
           }
         ]);
@@ -4270,12 +4397,29 @@
         const enabledSourceNames = new Set(enabledSources.map(s => s.name));
         const enabledSourceDomains = new Set(enabledSources.map(s => extractDomain(s.urlOrDomain)));
 
+        const enabledSubjectMatchers = state.keywords
+          .filter(k => k.enabled && getKeywordGroupRole(k.groupName) === 'subject')
+          .map(k => {
+            const norm = normalizeText(k.term);
+            return norm ? { norm, isAscii: ASCII_RE.test(norm) } : null;
+          })
+          .filter(Boolean);
+        const hasEnabledSubject = enabledSubjectMatchers.length > 0;
+
         const candidateArticles = state.articles
           .filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now) && (enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain)))
           .sort((a, b) => b.publishedAt - a.publishedAt)
-          .map(a => ({ article: a, haystack: normalizeText((a.title || '') + ' ' + (a.summary || '')) }));
+          .map(a => {
+            const haystack = normalizeText((a.title || '') + ' ' + (a.summary || ''));
+            const hasSubjectHit = hasEnabledSubject
+              ? enabledSubjectMatchers.some(m => m.isAscii ? containsAsciiToken(haystack, m.norm) : haystack.includes(m.norm))
+              : true;
+            return { article: a, haystack, hasSubjectHit };
+          });
 
         const byKwId = new Map();
+        const filteredPureTopicByGroup = new Map();
+
         for (const kw of state.keywords) {
           const norm = normalizeText(kw.term);
           if (!norm) {
@@ -4283,16 +4427,31 @@
             continue;
           }
           const isAscii = ASCII_RE.test(norm);
+          const gName = (kw.groupName || '未分類').trim() || '未分類';
+          const isTopicGroup = getKeywordGroupRole(gName) === 'topic';
           const hits = [];
+
           for (const entry of candidateArticles) {
             const matched = isAscii
               ? containsAsciiToken(entry.haystack, norm)
               : entry.haystack.includes(norm);
-            if (matched) hits.push(entry.article);
+            if (!matched) continue;
+
+            if (isTopicGroup && hasEnabledSubject && !entry.hasSubjectHit) {
+              if (!filteredPureTopicByGroup.has(gName)) filteredPureTopicByGroup.set(gName, new Set());
+              filteredPureTopicByGroup.get(gName).add(entry.article.id);
+              continue;
+            }
+            hits.push(entry.article);
           }
           byKwId.set(kw.id, hits);
         }
-        return { byKwId, rangeObj };
+
+        const filteredPureTopicCountMap = new Map();
+        for (const [g, idSet] of filteredPureTopicByGroup.entries()) {
+          filteredPureTopicCountMap.set(g, idSet.size);
+        }
+        return { byKwId, rangeObj, filteredPureTopicCountMap };
       }
 
       function updateKwCollapseAllButton() {
@@ -4312,7 +4471,7 @@
 
         const enabled = state.keywords.filter(k => k.enabled).length;
         const allGroups = getAllKeywordGroups();
-        const { byKwId, rangeObj } = getMatchedArticlesByKeyword();
+        const { byKwId, rangeObj, filteredPureTopicCountMap } = getMatchedArticlesByKeyword();
         const totalKeywordsWithHits = state.keywords.filter(k => (byKwId.get(k.id) || []).length > 0).length;
 
         // Precompute distinct matched news count per keyword group
@@ -4414,10 +4573,13 @@
           return;
         }
 
-        container.innerHTML = Array.from(byGroup.entries()).map(([groupName, items]) => {
+        function buildGroupCardHtml([groupName, items]) {
+          const role = getKeywordGroupRole(groupName);
+          const isSubject = role === 'subject';
           const totalInGroup = countKeywordsInGroup(groupName);
           const groupEnabled = items.filter(i => i.enabled).length;
           const groupNewsCount = groupNewsCountMap.get(groupName) || 0;
+          const filteredPureCount = !isSubject ? (filteredPureTopicCountMap.get(groupName) || 0) : 0;
           const anyOn = groupEnabled > 0;
           // Groups default to collapsed unless explicitly expanded or actively searching
           const isGroupExpanded = state.expandedKeywordGroups.has(groupName) || Boolean(q);
@@ -4432,10 +4594,10 @@
                   ? `<button type="button" data-kw-expand="${kw.id}"
                       class="kw-hit-pill ${isExpanded ? 'is-active' : ''} inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer shrink-0"
                       title="點擊展開或收合新聞預覽">
-                      <span>● 已抓取 ${hitCount} 則</span>
+                      <span>● ${isSubject ? `已抓取 ${hitCount} 則` : `雙命中 ${hitCount} 則`}</span>
                       <span class="kw-expand-arrow">${isExpanded ? '▴' : '▾'}</span>
                     </button>`
-                  : `<span class="text-xs cw-muted shrink-0">● 已抓取 0 則</span>`;
+                  : `<span class="text-xs cw-muted shrink-0">● ${isSubject ? '已抓取 0 則' : '雙命中 0 則'}</span>`;
 
                 const previewArticlesHtml = hitCount > 0
                   ? hits.map(article => {
@@ -4466,7 +4628,7 @@
 
                 return `
                   <div class="kw-item-card cw-elevated rounded-xl px-3 py-2.5 border cw-border ${isExpanded ? 'is-expanded' : ''}"
-                       data-kw-card="${kw.id}" data-group-name="${escapeHtml(groupName)}" data-kw-term="${escapeHtml(kw.term)}" data-kw-hits="已抓取 ${hitCount} 則">
+                       data-kw-card="${kw.id}" data-group-name="${escapeHtml(groupName)}" data-kw-term="${escapeHtml(kw.term)}" data-kw-hits="${isSubject ? `已抓取 ${hitCount} 則` : `雙命中 ${hitCount} 則`}">
                     <div class="kw-card-row flex items-center justify-between gap-2.5 select-none">
                       <div class="flex items-center gap-2 min-w-0 flex-1">
                         <span class="kw-drag-handle src-drag-handle shrink-0 select-none text-sm leading-none" title="按住上下拖拉調整關鍵字排序或跨群組移動" aria-label="拖拉關鍵字排序">⋮⋮</span>
@@ -4491,7 +4653,7 @@
                         <div class="kw-acc-inner">
                           <div class="pt-2.5 mt-2.5 border-t cw-border space-y-2">
                             <div class="flex items-center justify-between gap-2 text-xs cw-muted">
-                              <span>${escapeHtml(rangeObj.label)}命中 ${hitCount} 則新聞</span>
+                              <span>${escapeHtml(rangeObj.label)}${isSubject ? '命中' : '雙命中'} ${hitCount} 則新聞</span>
                               <button type="button" data-kw-expand="${kw.id}" class="kw-acc-collapse-btn cw-muted hover:opacity-100 text-xs cursor-pointer">收合 ▴</button>
                             </div>
                             <div class="space-y-2 ${hitCount > 3 ? 'max-h-80 overflow-y-auto pr-1' : ''}">
@@ -4510,21 +4672,31 @@
             ? 'background-color: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(52, 211, 153, 0.28);'
             : 'background-color: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border-subtle);';
 
+          const roleBadgeHtml = isSubject
+            ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">條件 1 · 主體</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">條件 2 · 需搭配主體</span>`;
+
+          const filteredPillHtml = (!isSubject && anyOn && filteredPureCount > 0)
+            ? `<span class="px-2 py-0.5 rounded-full text-xs cw-muted shrink-0" style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle);">已濾除 ${filteredPureCount} 則純議題</span>`
+            : '';
+
           return `
-            <div class="kw-group-card cw-card rounded-2xl p-4 space-y-3 transition" data-group-name="${escapeHtml(groupName)}">
+            <div class="kw-group-card cw-card rounded-2xl p-4 space-y-3 transition" data-group-name="${escapeHtml(groupName)}" data-group-role="${role}">
               <div class="kw-group-header flex items-center justify-between gap-2 ${isGroupExpanded ? 'pb-2 border-b cw-border' : ''} select-none">
                 <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                  <span class="kw-group-drag-handle src-drag-handle shrink-0 select-none text-base leading-none" title="按住上下拖拉調整關鍵字群組排序" aria-label="拖拉關鍵字群組排序">⋮⋮</span>
+                  <span class="kw-group-drag-handle src-drag-handle shrink-0 select-none text-base leading-none" title="按住上下拖拉調整排序或跨區切換主體／議題" aria-label="拖拉關鍵字群組">⋮⋮</span>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                       <h3 class="text-sm font-bold truncate">${escapeHtml(groupName)}</h3>
                       <button type="button" data-kw-group-rename="${escapeHtml(groupName)}"
                         class="kw-group-rename-btn cw-muted hover:opacity-100 px-1.5 py-0.5 rounded text-xs shrink-0 transition"
                         style="background-color: rgba(255,255,255,0.06);"
-                        title="修改關鍵字群組名稱" aria-label="修改關鍵字群組名稱">✎</button>
+                        title="編輯群組名稱與條件類型" aria-label="編輯群組名稱與條件類型">✎</button>
+                      ${roleBadgeHtml}
                       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shrink-0" style="${groupNewsPillStyle}">
-                        ● 已抓到 ${groupNewsCount} 則新聞
+                        ● ${isSubject ? `已抓到 ${groupNewsCount} 則新聞` : `雙命中 ${groupNewsCount} 則新聞`}
                       </span>
+                      ${filteredPillHtml}
                     </div>
                     <p class="text-xs cw-muted mt-0.5">啟用 ${groupEnabled} / 共 ${totalInGroup} 筆（上限 ${MAX_KEYWORDS_PER_GROUP} 筆）</p>
                   </div>
@@ -4546,7 +4718,51 @@
               ${isGroupExpanded ? `<div class="kw-group-items space-y-2 min-h-[28px]">${cardsHtml}</div>` : ''}
             </div>
           `;
-        }).join('');
+        }
+
+        const subjectEntries = Array.from(byGroup.entries()).filter(([g]) => getKeywordGroupRole(g) === 'subject');
+        const topicEntries = Array.from(byGroup.entries()).filter(([g]) => getKeywordGroupRole(g) === 'topic');
+
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">1. 追蹤主體群組</span>
+                <span class="text-xs cw-muted">只要命中下列任一群組即會顯示（單獨命中 ✓）</span>
+              </div>
+              <span class="text-xs cw-muted">${subjectEntries.length} 組</span>
+            </div>
+            <div id="kw-zone-subject" data-drop-role="subject" class="space-y-3 min-h-[56px] transition">
+              ${subjectEntries.length
+                ? subjectEntries.map(buildGroupCardHtml).join('')
+                : `<div class="text-xs cw-muted px-4 py-4 rounded-2xl border border-dashed cw-border text-center">將群組拖拉到此處，或點「✎」切換為「1. 追蹤主體群組」</div>`}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 px-2 py-1">
+            <div class="h-px flex-1" style="background-color: var(--border-subtle);"></div>
+            <div class="px-3 py-1 rounded-full text-xs font-semibold border cw-border cw-card cw-muted flex items-center gap-1.5">
+              <span style="color: #fbbf24;">＋</span>
+              <span>搭配下方議題加乘（單獨命中下方議題不顯示）</span>
+            </div>
+            <div class="h-px flex-1" style="background-color: var(--border-subtle);"></div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">2. 限定議題群組（需搭配條件 1）</span>
+                <span class="text-xs cw-muted">僅計算「同時命中上方任一主體」的新聞，自動濾除無關雜訊</span>
+              </div>
+              <span class="text-xs cw-muted">${topicEntries.length} 組</span>
+            </div>
+            <div id="kw-zone-topic" data-drop-role="topic" class="space-y-3 min-h-[56px] transition">
+              ${topicEntries.length
+                ? topicEntries.map(buildGroupCardHtml).join('')
+                : `<div class="text-xs cw-muted px-4 py-4 rounded-2xl border border-dashed cw-border text-center">將群組拖拉到此處，或點「✎」切換為「2. 限定議題群組」</div>`}
+            </div>
+          </div>
+        `;
 
         // Bind group collapse/expand toggle
         container.querySelectorAll('.kw-group-collapse-btn').forEach(btn => {
@@ -4673,6 +4889,9 @@
             state.keywords = state.keywords.filter(k => ((k.groupName || '未分類').trim() || '未分類') !== g);
             state.customGroups = (state.customGroups || []).filter(x => x !== g);
             state.keywordGroupOrder = (state.keywordGroupOrder || []).filter(x => x !== g);
+            if (state.keywordGroupRoles && typeof state.keywordGroupRoles === 'object') {
+              delete state.keywordGroupRoles[g];
+            }
             state.expandedKeywordGroups.delete(g);
             if (state.selectedGroup === g) state.selectedGroup = '';
             persistState();
@@ -8294,6 +8513,13 @@
             <input id="m-new-group-name" type="text" maxlength="20" placeholder="例如：零售通路、生技醫療" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div class="space-y-1">
+            <label class="text-xs cw-muted block">命中條件類型</label>
+            <select id="m-new-group-role" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
+              <option value="subject" selected>1. 追蹤主體群組（單獨命中即顯示）</option>
+              <option value="topic">2. 限定議題群組（需搭配任一主體才顯示）</option>
+            </select>
+          </div>
+          <div class="space-y-1">
             <label class="text-xs cw-muted block">初始關鍵字（選填，支援逗號、頓號或換行分隔）</label>
             <textarea id="m-new-group-terms" rows="5" placeholder="例如：全聯、家樂福、7-ELEVEN、全家" class="cw-input w-full rounded-xl p-3 text-sm"></textarea>
           </div>
@@ -8304,6 +8530,7 @@
             primary: true,
             onClick: () => {
               const name = document.getElementById('m-new-group-name').value.trim();
+              const role = document.getElementById('m-new-group-role').value === 'topic' ? 'topic' : 'subject';
               const termsRaw = document.getElementById('m-new-group-terms').value;
               if (!name) {
                 showToast('請輸入群組名稱');
@@ -8321,8 +8548,12 @@
               if (!state.customGroups.includes(name)) {
                 state.customGroups.push(name);
               }
+              if (!state.keywordGroupRoles || typeof state.keywordGroupRoles !== 'object') {
+                state.keywordGroupRoles = {};
+              }
+              state.keywordGroupRoles[name] = role;
               state.keywordGroupOrder = [...getAllKeywordGroups()];
-              let msg = `已建立群組「${name}」`;
+              let msg = `已建立${role === 'topic' ? '限定議題' : '追蹤主體'}群組「${name}」`;
               if (termsRaw.trim()) {
                 const res = parseBatchKeywords(termsRaw, name);
                 if (res.added.length > 0) state.keywords.push(...res.added);
