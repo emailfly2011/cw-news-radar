@@ -652,8 +652,8 @@
         <!-- Time Range Filter Bar (Core Feature: 1小時 / 6小時 / 1天 / 1週) -->
         <div class="cw-card glass-filter-wrap rounded-2xl p-3 sm:p-4 space-y-3">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="time-range-bar" role="tablist" aria-label="新聞發布時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1 w-full">
+              <div id="time-range-bar" role="tablist" aria-label="新聞發布時間範圍" class="glass-track w-full flex-1">
                 <div class="glass-thumb-layer">
                   <div id="time-range-thumb" class="glass-thumb"></div>
                 </div>
@@ -661,7 +661,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
               <select id="news-sort-select" class="cw-input rounded-lg px-2.5 py-1.5 text-xs font-medium">
                 <option value="most_hits" selected>命中關鍵字最多</option>
                 <option value="newest">最新發布優先</option>
@@ -716,15 +716,15 @@
 
           <input id="kw-search-input" type="search" placeholder="搜尋關鍵字或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="kw-time-range-bar" role="tablist" aria-label="關鍵字命中時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1 w-full">
+              <div id="kw-time-range-bar" role="tablist" aria-label="關鍵字命中時間範圍" class="glass-track w-full flex-1">
                 <div class="glass-thumb-layer">
                   <div id="kw-time-range-thumb" class="glass-thumb"></div>
                 </div>
                 <!-- Persistent buttons initialized once by JS -->
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               <button id="btn-kw-toggle-all-groups" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">
                 全部展開群組
               </button>
@@ -766,15 +766,15 @@
 
           <input id="src-search-input" type="search" placeholder="搜尋網站名稱、網址或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="src-time-range-bar" role="tablist" aria-label="追蹤網站命中時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1 w-full">
+              <div id="src-time-range-bar" role="tablist" aria-label="追蹤網站命中時間範圍" class="glass-track w-full flex-1">
                 <div class="glass-thumb-layer">
                   <div id="src-time-range-thumb" class="glass-thumb"></div>
                 </div>
                 <!-- Persistent buttons initialized once by JS -->
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               <button id="btn-src-toggle-all-groups" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">
                 全部展開群組
               </button>
@@ -832,15 +832,15 @@
 
           <input id="rep-search-input" type="search" placeholder="搜尋記者姓名、追蹤網站、主跑路線或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="rep-time-range-bar" role="tablist" aria-label="記者文章時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1 w-full">
+              <div id="rep-time-range-bar" role="tablist" aria-label="記者文章時間範圍" class="glass-track w-full flex-1">
                 <div class="glass-thumb-layer">
                   <div id="rep-time-range-thumb" class="glass-thumb"></div>
                 </div>
                 <!-- Persistent buttons initialized once by JS -->
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               <button id="btn-rep-toggle-all-groups" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">
                 全部展開群組
               </button>
@@ -944,8 +944,8 @@
 
             <div id="lab-header-controls" class="space-y-3 pt-2 border-t cw-border">
               <!-- Unified Frosted-Glass 5-Segment Time Slider -->
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div id="lab-time-range-bar" role="tablist" aria-label="Lab 統計分析時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1 w-full">
+                <div id="lab-time-range-bar" role="tablist" aria-label="Lab 統計分析時間範圍" class="glass-track w-full flex-1">
                   <div class="glass-thumb-layer">
                     <div id="lab-time-range-thumb" class="glass-thumb"></div>
                   </div>
