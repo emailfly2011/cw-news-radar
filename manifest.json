@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "天下新聞雷達 · CommonWealth News Radar",
+  "short_name": "天下新聞雷達",
+  "description": "天下雜誌同仁專用護眼暗色跨平台新聞雷達（PWA）：即時追蹤重點媒體、關鍵字群組與記者名冊。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#11141b",
+  "theme_color": "#11141b",
+  "categories": ["news", "productivity", "business"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
