@@ -472,16 +472,6 @@
       margin-right: auto;
       width: 100%;
     }
-    @keyframes gateShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-    .gate-shake {
-      animation: gateShake 0.34s ease;
-    }
   </style>
 </head>
 <body class="antialiased">
@@ -727,28 +717,26 @@
 
       <!-- TAB 5: SETTINGS & BACKUP -->
       <section id="tab-settings" class="hidden cw-desktop-settings space-y-4">
-        <!-- Multi-User Identity & Cloud Sync Card (Dual-Mode: Local Profiles + Firebase Google Sync) -->
-        <div id="user-account-card" class="cw-card rounded-2xl p-4 space-y-3.5">
+        <!-- User Google Account & Backup Card -->
+        <div id="user-account-card" class="cw-card rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <div id="settings-user-avatar" class="w-10 h-10 rounded-full overflow-hidden text-sm font-bold flex items-center justify-center shrink-0 text-white shadow-sm" style="background-color: #c8102e;">預</div>
+              <div id="settings-user-avatar" class="w-11 h-11 rounded-full overflow-hidden text-sm font-bold flex items-center justify-center shrink-0 text-white shadow-sm" style="background-color: #c8102e;">管</div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h2 id="settings-user-name" class="text-sm sm:text-base font-bold truncate">預設使用者</h2>
-                  <span id="settings-user-role" class="px-2 py-0.5 rounded-md text-[11px] font-medium cw-elevated cw-muted">餐飲食品線</span>
-                  <span id="settings-sync-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold cw-elevated cw-muted">本機獨立空間</span>
+                  <h2 id="settings-user-name" class="text-sm sm:text-base font-bold truncate">尚未登入</h2>
+                  <span id="settings-admin-badge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">🛡 網站管理者</span>
+                  <span id="settings-user-role" class="px-2 py-0.5 rounded-md text-[11px] font-medium cw-elevated cw-muted truncate max-w-[220px]">Google 帳號</span>
+                  <span id="settings-sync-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold cw-elevated cw-muted">☁️ 雲端隔離空間</span>
                 </div>
                 <p id="settings-user-summary" class="text-xs cw-muted mt-0.5 truncate">
-                  每位使用者各自保存獨立的關鍵字、追蹤網站與記者名冊（上限 10 人）
+                  每位使用者各自保存獨立的關鍵字、追蹤網站與記者名冊
                 </p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button id="btn-add-profile" type="button" class="cw-btn-primary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
-                ＋ 新增使用者
-              </button>
-              <button id="btn-edit-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
-                編輯身分
+              <button id="btn-account-sync-now" type="button" class="hidden cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
+                立即同步
               </button>
               <button id="btn-export-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
                 匯出設定
@@ -756,34 +744,16 @@
               <button id="btn-import-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
                 匯入設定
               </button>
+              <button id="btn-account-signout" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="color: var(--err-text);">
+                登出帳號
+              </button>
               <input id="import-profile-file" type="file" accept=".json,application/json" class="hidden" />
             </div>
           </div>
 
-          <!-- Local Multi-User Switcher Strip -->
-          <div class="pt-2.5 border-t cw-border space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] cw-muted">
-              <span id="settings-profiles-count">本機使用者清單（1 / 10）· 點擊即可切換專屬追蹤環境</span>
-            </div>
-            <div id="settings-profile-chips" class="flex flex-wrap items-center gap-1.5">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-
-          <!-- Dual-Mode Cloud Sync Bar (Google Sign-In + Firestore) -->
-          <div id="cloud-sync-bar" class="cw-elevated rounded-xl px-3.5 py-2.5 border cw-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="space-y-0.5 min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold">Google 帳號跨裝置雲端同步（Firebase）</span>
-                <span id="cloud-status-badge" class="px-1.5 py-0.5 rounded text-[10px] font-semibold cw-card cw-muted">尚未啟用</span>
-              </div>
-              <p id="cloud-status-desc" class="text-[11px] cw-muted leading-relaxed">
-                填入免費 Firebase 專案金鑰即可啟用 Google 登入，讓每位同事的手機與電腦自動即時同步個人設定。
-              </p>
-            </div>
-            <div id="cloud-action-btns" class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <!-- Rendered by JS -->
-            </div>
+          <!-- Privacy Isolation Notice -->
+          <div id="settings-privacy-note" class="text-xs px-3 py-2 rounded-xl border cw-border" style="background: var(--ok-bg); color: var(--ok-text);">
+            🔒 個人專屬空間・你的關鍵字、追蹤網站與記者名冊僅自己可見，其他使用者無法存取；登出即自動清空畫面與暫存。
           </div>
         </div>
 
@@ -929,29 +899,62 @@
           </div>
         </div>
 
-        <!-- ACCESS KEY LOCK CARD (Bottom of Settings) -->
-        <div id="access-lock-card" class="cw-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-              </svg>
-            </div>
-            <div class="space-y-0.5 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-sm font-bold">使用金鑰存取鎖</h2>
-                <span id="access-lock-status" class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background-color: var(--ok-bg); color: var(--ok-text);">
-                  ✓ 本裝置已解鎖
-                </span>
+        <!-- ADMIN-ONLY CONTROL CENTER (Strictly hidden unless signed in as emailfly2011@gmail.com) -->
+        <div id="admin-panel-card" class="hidden cw-card rounded-2xl p-4 sm:p-5 space-y-4" style="border-color: rgba(214, 12, 23, 0.35);">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b cw-border">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
               </div>
-              <p class="text-xs cw-muted leading-relaxed">
-                首次開啟此網址必須輸入正確的使用金鑰才可進入；本裝置通過驗證後即自動記住，離開共用電腦時可點右側立即上鎖。
-              </p>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-sm sm:text-base font-bold">網站管理者控制中心</h2>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">僅管理者可見</span>
+                </div>
+                <p id="admin-identity-subtitle" class="text-[11px] cw-muted truncate">管理者信箱：emailfly2011@gmail.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="admin-users-stats" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cw-elevated cw-muted">載入名單中...</span>
+              <button id="btn-admin-refresh-users" type="button" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer" title="重新載入使用者清單">
+                ↻ 更新名單
+              </button>
             </div>
           </div>
-          <button id="btn-lock-app-now" type="button" class="cw-btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium shrink-0 cursor-pointer" style="color: var(--cw-red-soft-text);">
-            🔒 立即鎖定此裝置
-          </button>
+
+          <!-- Admin Section 1: Active Users & Disable Control -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold">目前使用網站的成員與權限管理</h3>
+                <p class="text-[11px] cw-muted">查看所有以 Google 登入過的成員與最後上線時間；點擊「禁用」將立即封鎖該帳號存取本站。</p>
+              </div>
+            </div>
+            <div id="admin-users-preview-banner" class="hidden text-[11px] px-3 py-2 rounded-xl border cw-border" style="background-color: var(--info-bg); color: var(--info-text);">
+              目前為管理者預覽模式（以下為示意成員，可先點擊測試禁用／解除禁用）；完成下方 Firebase 設定後將自動即時同步真實 Google 登入成員。
+            </div>
+            <div id="admin-users-list" class="space-y-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Admin Section 2: Firebase System Config (Hidden from non-admin users) -->
+          <div id="admin-firebase-box" class="cw-elevated rounded-xl px-3.5 py-3 border cw-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold">Firebase 系統與登入連線設定</span>
+                <span id="cloud-status-badge" class="px-1.5 py-0.5 rounded text-[10px] font-semibold cw-card cw-muted">尚未設定</span>
+              </div>
+              <p id="cloud-status-desc" class="text-[11px] cw-muted leading-relaxed">
+                僅網站管理者可見。設定免費 Firebase 金鑰後，全體同事即啟用強制 Google 登入、大頭貼顯示與雲端個人同步。
+              </p>
+            </div>
+            <div id="cloud-action-btns" class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -982,7 +985,7 @@
       </div>
     </nav>
 
-    <!-- Reusable Modal Overlay -->
+    <!-- Reusable Modal Overlay (z-50: always above auth gate z-40) -->
     <div id="modal-backdrop" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: rgba(0, 0, 0, 0.65);">
       <div id="modal-box" class="cw-card rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
         <div class="px-5 py-3.5 border-b cw-border flex items-center justify-between">
@@ -994,44 +997,67 @@
       </div>
     </div>
 
-    <!-- First-Time Access Key Gate Overlay (Blocks unauthenticated visitors on new devices) -->
-    <div id="access-gate-overlay" class="fixed inset-0 z-[60] flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, rgba(200, 16, 46, 0.16), #11141b 60%);">
-      <div id="access-gate-card" class="cw-card rounded-3xl w-full max-w-sm p-6 sm:p-7 space-y-5 shadow-2xl" style="border-color: rgba(255,255,255,0.12);">
+    <!-- Mandatory Google Login & Disabled-Account Gate Overlay (z-40) -->
+    <div id="auth-gate-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, rgba(200, 16, 46, 0.16), #11141b 60%);">
+      <div id="auth-gate-card" class="cw-card rounded-3xl w-full max-w-sm p-6 sm:p-7 space-y-5 shadow-2xl" style="border-color: rgba(255,255,255,0.12);">
         <div class="flex flex-col items-center text-center space-y-3">
-          <img id="access-gate-logo" alt="天下雜誌 CommonWealth Magazine" class="h-10 w-auto rounded-md shadow-sm hidden" style="border: 1px solid rgba(255,255,255,0.14);" />
+          <img id="auth-gate-logo" alt="天下雜誌 CommonWealth Magazine" class="h-10 w-auto rounded-md shadow-sm hidden" style="border: 1px solid rgba(255,255,255,0.14);" />
           <div class="space-y-1">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
-              🔒 內部限定存取
+            <div id="auth-gate-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
+              🔒 會員限定・需登入使用
             </div>
-            <h2 class="text-lg font-bold tracking-tight">天下新聞雷達</h2>
-            <p class="text-xs cw-muted leading-relaxed">
-              首次於此裝置使用，請輸入授權使用金鑰以解鎖進入（驗證後本裝置自動記住）。
+            <h2 id="auth-gate-title" class="text-lg font-bold tracking-tight">天下新聞雷達</h2>
+            <p id="auth-gate-desc" class="text-xs cw-muted leading-relaxed">
+              請使用您的 Google 帳號登入，系統將自動載入您的個人專屬追蹤設定。
             </p>
           </div>
         </div>
 
-        <form id="access-gate-form" class="space-y-3" autocomplete="off">
-          <div class="relative">
-            <input
-              id="access-gate-input"
-              type="password"
-              inputmode="numeric"
-              maxlength="24"
-              placeholder="請輸入使用金鑰"
-              aria-label="使用金鑰"
-              class="cw-input w-full rounded-xl pl-3.5 pr-11 py-2.5 text-sm tracking-widest"
-            />
-            <button id="access-gate-toggle-vis" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg cw-muted hover:opacity-100 cursor-pointer" title="顯示或隱藏金鑰" aria-label="顯示或隱藏金鑰">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-              </svg>
-            </button>
-          </div>
-          <p id="access-gate-error" class="hidden text-xs text-center font-medium" style="color: var(--err-text);"></p>
-          <button id="access-gate-submit" type="submit" class="cw-btn-primary w-full py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
-            驗證並解鎖進入
+        <!-- State 1: Checking Auth Session -->
+        <div id="auth-gate-loading" class="hidden py-3 flex flex-col items-center gap-2.5">
+          <div class="w-6 h-6 rounded-full border-2 border-t-transparent animate-spin" style="border-color: var(--cw-red); border-top-color: transparent;"></div>
+          <p class="text-xs cw-muted">正在驗證 Google 登入狀態與使用權限...</p>
+        </div>
+
+        <!-- State 2: Mandatory Google Sign-In -->
+        <div id="auth-gate-login-view" class="hidden space-y-3">
+          <button id="btn-gate-google-signin" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer transition shadow-sm" style="background-color: #ffffff; color: #1f2937;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.44 1.14-4.06 1.14-3.12 0-5.77-2.11-6.71-4.95H1.29v3.11A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.29 14.29A7.22 7.22 0 0 1 4.91 12c0-.79.14-1.56.38-2.29V6.6H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.4l4-3.11z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.6l4 3.11c.94-2.84 3.59-4.96 6.71-4.96z"/>
+            </svg>
+            <span>使用 Google 帳號登入</span>
           </button>
-        </form>
+          <p id="auth-gate-error" class="hidden text-xs text-center font-medium" style="color: var(--err-text);"></p>
+        </div>
+
+        <!-- State 3: Account Disabled by Admin -->
+        <div id="auth-gate-disabled-view" class="hidden space-y-3">
+          <div id="auth-gate-disabled-user" class="flex items-center gap-2.5 p-3 rounded-xl border cw-border cw-elevated text-left">
+            <!-- Populated by JS -->
+          </div>
+          <p class="text-xs text-center leading-relaxed" style="color: var(--err-text);">
+            您的帳號目前已由網站管理者停用，暫時無法存取本站內容。如有疑問請聯繫網站管理者。
+          </p>
+          <button id="btn-gate-disabled-signout" type="button" class="cw-btn-secondary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+            登出並切換其他 Google 帳號
+          </button>
+        </div>
+
+        <!-- State 4: Initial Setup (Only shown when Firebase has not yet been configured) -->
+        <div id="auth-gate-setup-view" class="hidden space-y-2.5">
+          <div class="text-xs px-3.5 py-2.5 rounded-xl border cw-border cw-elevated cw-muted leading-relaxed">
+            尚未填入 Firebase 連線設定，因此無法進行真實 Google 登入驗證。管理者（<span class="font-semibold text-white">emailfly2011@gmail.com</span>）可立即完成設定或先進入預覽：
+          </div>
+          <button id="btn-gate-admin-firebase" type="button" class="cw-btn-primary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+            ⚙ 管理者設定 Firebase 金鑰（啟用 Google 登入）
+          </button>
+          <button id="btn-gate-admin-preview" type="button" class="cw-btn-secondary w-full py-2.5 rounded-xl text-xs font-medium cursor-pointer">
+            🛡 進入管理者預覽模式（測試管理介面）
+          </button>
+        </div>
       </div>
     </div>
 
@@ -2444,7 +2470,10 @@
         } catch (_) {}
       }
 
-      // ---- Optional Firebase Cloud Sync Engine (Google Sign-In + Firestore) ----
+      // ---- Mandatory Google Auth, Admin Control & Firestore Cloud Sync Engine ----
+      const DEFAULT_ADMIN_EMAIL = 'emailfly2011@gmail.com';
+      const ONLINE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes = online indicator
+
       const cloudSync = {
         sdk: null,
         app: null,
@@ -2452,11 +2481,74 @@
         db: null,
         user: null,
         configured: false,
-        status: 'unconfigured', // unconfigured | ready | signing_in | signed_in | syncing | error
+        authResolved: false,
+        isDisabled: false,
+        adminPreviewActive: false,
+        status: 'unconfigured', // unconfigured | ready | signing_in | signed_in | syncing | disabled | error
         lastSyncedAt: 0,
         lastError: '',
-        pushTimer: null
+        pushTimer: null,
+        presenceTimer: null,
+        ownStatusUnsub: null,
+        adminUsersUnsub: null,
+        adminUsers: [],
+        adminUsersLoading: false,
+        adminUsersError: ''
       };
+
+      const ADMIN_PREVIEW_DEMO_USERS = [
+        {
+          uid: 'preview-admin-self',
+          email: DEFAULT_ADMIN_EMAIL,
+          displayName: '網站管理者（您）',
+          photoURL: '',
+          firstLoginAt: Date.now() - 14 * 86400000,
+          lastActiveAt: Date.now() - 15 * 1000,
+          disabled: false
+        },
+        {
+          uid: 'preview-user-1',
+          email: 'lin.editor@cw.com.tw',
+          displayName: '林編輯（餐飲消費線）',
+          photoURL: '',
+          firstLoginAt: Date.now() - 9 * 86400000,
+          lastActiveAt: Date.now() - 2 * 60 * 1000,
+          disabled: false
+        },
+        {
+          uid: 'preview-user-2',
+          email: 'chen.reporter@cw.com.tw',
+          displayName: '陳記者（食品產業線）',
+          photoURL: '',
+          firstLoginAt: Date.now() - 6 * 86400000,
+          lastActiveAt: Date.now() - 42 * 60 * 1000,
+          disabled: false
+        },
+        {
+          uid: 'preview-user-3',
+          email: 'wu.guest@gmail.com',
+          displayName: '吳訪客（測試停用）',
+          photoURL: '',
+          firstLoginAt: Date.now() - 4 * 86400000,
+          lastActiveAt: Date.now() - 2 * 86400000,
+          disabled: true
+        }
+      ];
+
+      function getAdminEmail() {
+        const fromCfg = (window.CW_FIREBASE_CONFIG && window.CW_FIREBASE_CONFIG.adminEmail) || '';
+        return (fromCfg || DEFAULT_ADMIN_EMAIL).trim().toLowerCase();
+      }
+
+      function isAdminEmail(email) {
+        return Boolean(email) && String(email).trim().toLowerCase() === getAdminEmail();
+      }
+
+      function isCurrentUserAdmin() {
+        if (cloudSync.user) return isAdminEmail(cloudSync.user.email);
+        if (!getFirebaseConfig() && cloudSync.adminPreviewActive) return true;
+        return false;
+      }
 
       function getFirebaseConfig() {
         const fromFile = window.CW_FIREBASE_CONFIG;
@@ -2469,6 +2561,353 @@
           }
         } catch (_) {}
         return null;
+      }
+
+      function cleanupCloudListeners() {
+        if (typeof cloudSync.ownStatusUnsub === 'function') {
+          try { cloudSync.ownStatusUnsub(); } catch (_) {}
+          cloudSync.ownStatusUnsub = null;
+        }
+        if (typeof cloudSync.adminUsersUnsub === 'function') {
+          try { cloudSync.adminUsersUnsub(); } catch (_) {}
+          cloudSync.adminUsersUnsub = null;
+        }
+        if (cloudSync.presenceTimer) {
+          clearInterval(cloudSync.presenceTimer);
+          cloudSync.presenceTimer = null;
+        }
+      }
+
+      function setAuthGateState(mode, errorMsg) {
+        const overlay = document.getElementById('auth-gate-overlay');
+        if (!overlay) return;
+        const gateLogo = document.getElementById('auth-gate-logo');
+        const headerLogo = document.querySelector('header img');
+        if (gateLogo && !gateLogo.src && headerLogo && headerLogo.src) {
+          gateLogo.src = headerLogo.src;
+          gateLogo.classList.remove('hidden');
+        }
+
+        const pill = document.getElementById('auth-gate-pill');
+        const title = document.getElementById('auth-gate-title');
+        const desc = document.getElementById('auth-gate-desc');
+        const loadingView = document.getElementById('auth-gate-loading');
+        const loginView = document.getElementById('auth-gate-login-view');
+        const disabledView = document.getElementById('auth-gate-disabled-view');
+        const setupView = document.getElementById('auth-gate-setup-view');
+        const errEl = document.getElementById('auth-gate-error');
+
+        if (mode === 'hidden') {
+          overlay.classList.add('hidden');
+          document.body.style.overflow = '';
+          return;
+        }
+
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        [loadingView, loginView, disabledView, setupView].forEach(el => {
+          if (el) el.classList.add('hidden');
+        });
+        if (errEl) {
+          if (errorMsg) {
+            errEl.textContent = errorMsg;
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.classList.add('hidden');
+          }
+        }
+
+        if (mode === 'loading') {
+          if (pill) pill.textContent = '🔒 身分驗證中';
+          if (title) title.textContent = '天下新聞雷達';
+          if (desc) desc.textContent = '正在連線驗證您的 Google 帳號與使用權限...';
+          if (loadingView) loadingView.classList.remove('hidden');
+        } else if (mode === 'login') {
+          if (pill) pill.textContent = '🔒 會員限定・需登入使用';
+          if (title) title.textContent = '天下新聞雷達';
+          if (desc) desc.textContent = '請使用您的 Google 帳號登入，系統將自動載入您的個人專屬追蹤設定。';
+          if (loginView) loginView.classList.remove('hidden');
+        } else if (mode === 'disabled') {
+          if (pill) pill.textContent = '🚫 帳號已停用';
+          if (title) title.textContent = '無法存取天下新聞雷達';
+          if (desc) desc.textContent = '網站管理者已停用此帳號的使用權限。';
+          if (disabledView) disabledView.classList.remove('hidden');
+          const box = document.getElementById('auth-gate-disabled-user');
+          if (box && cloudSync.user) {
+            const pUrl = getGooglePhotoUrl(cloudSync.user);
+            const uName = cloudSync.user.displayName || cloudSync.user.email || 'Google 帳號';
+            const uInitial = getProfileInitial(uName);
+            box.innerHTML = `
+              <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center shrink-0 text-white text-xs font-bold" style="background-color: ${pUrl ? 'transparent' : PROFILE_COLORS[0]};">
+                ${pUrl
+                  ? `<img src="${escapeHtml(pUrl)}" alt="${escapeHtml(uName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full block" />`
+                  : escapeHtml(uInitial)}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${escapeHtml(uName)}</div>
+                <div class="text-[11px] cw-muted truncate">${escapeHtml(cloudSync.user.email || '')}</div>
+              </div>
+            `;
+          }
+        } else if (mode === 'setup') {
+          if (pill) pill.textContent = '⚙ 首次啟用設定';
+          if (title) title.textContent = '天下新聞雷達';
+          if (desc) desc.textContent = '網站已設定為強制 Google 登入模式，僅管理者可完成初始連線設定。';
+          if (setupView) setupView.classList.remove('hidden');
+        }
+      }
+
+      function wipeScreenForBlockedOrSignedOut() {
+        clearAllCloudSessionCaches();
+        applySerializedConfigToState(buildNeutralSignedOutConfig());
+        ['kw-search-input', 'src-search-input', 'rep-search-input'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        renderAll();
+      }
+
+      async function upsertOwnDirectoryDoc(user, isFirstCreate) {
+        if (!user || !cloudSync.db || !cloudSync.sdk) return;
+        const { doc, setDoc } = cloudSync.sdk.fsMod;
+        const userRef = doc(cloudSync.db, 'users', user.uid);
+        const now = Date.now();
+        const payload = {
+          uid: user.uid,
+          email: (user.email || '').trim().toLowerCase(),
+          displayName: user.displayName || user.email || 'Google 使用者',
+          photoURL: getGooglePhotoUrl(user),
+          lastActiveAt: now
+        };
+        if (isFirstCreate) {
+          payload.firstLoginAt = now;
+          payload.disabled = false;
+        }
+        await setDoc(userRef, payload, { merge: true });
+      }
+
+      function startPresenceHeartbeat(user) {
+        if (cloudSync.presenceTimer) clearInterval(cloudSync.presenceTimer);
+        cloudSync.presenceTimer = setInterval(() => {
+          if (document.hidden || !cloudSync.user || cloudSync.isDisabled || !cloudSync.db || !cloudSync.sdk) return;
+          const { doc, setDoc } = cloudSync.sdk.fsMod;
+          setDoc(doc(cloudSync.db, 'users', user.uid), {
+            lastActiveAt: Date.now(),
+            photoURL: getGooglePhotoUrl(user),
+            displayName: user.displayName || user.email || 'Google 使用者'
+          }, { merge: true }).catch(() => {});
+        }, 5 * 60 * 1000);
+      }
+
+      function subscribeOwnUserStatus(user) {
+        if (!user || !cloudSync.db || !cloudSync.sdk) return;
+        if (typeof cloudSync.ownStatusUnsub === 'function') {
+          try { cloudSync.ownStatusUnsub(); } catch (_) {}
+          cloudSync.ownStatusUnsub = null;
+        }
+        const { doc, onSnapshot } = cloudSync.sdk.fsMod;
+        const userRef = doc(cloudSync.db, 'users', user.uid);
+        cloudSync.ownStatusUnsub = onSnapshot(userRef, async (snap) => {
+          const data = snap.exists() ? snap.data() : null;
+          const blocked = Boolean(data && data.disabled === true) && !isAdminEmail(user.email);
+          if (blocked) {
+            const wasActive = !cloudSync.isDisabled;
+            cloudSync.isDisabled = true;
+            cloudSync.status = 'disabled';
+            wipeScreenForBlockedOrSignedOut();
+            setAuthGateState('disabled');
+            renderUserIdentityUI();
+            if (wasActive) showToast('此帳號已被網站管理者停用');
+          } else if (cloudSync.isDisabled) {
+            cloudSync.isDisabled = false;
+            cloudSync.status = 'signed_in';
+            setAuthGateState('hidden');
+            startAppOnce();
+            await pullCloudConfig(true);
+            renderUserIdentityUI();
+            showToast('管理者已重新啟用您的帳號');
+          }
+        }, () => {});
+      }
+
+      function subscribeAdminUsersList() {
+        if (!isCurrentUserAdmin() || !cloudSync.db || !cloudSync.sdk) return;
+        if (typeof cloudSync.adminUsersUnsub === 'function') {
+          try { cloudSync.adminUsersUnsub(); } catch (_) {}
+          cloudSync.adminUsersUnsub = null;
+        }
+        const { collection, onSnapshot } = cloudSync.sdk.fsMod;
+        cloudSync.adminUsersLoading = true;
+        cloudSync.adminUsersError = '';
+        renderAdminUsersList();
+        cloudSync.adminUsersUnsub = onSnapshot(collection(cloudSync.db, 'users'), (qs) => {
+          const list = [];
+          qs.forEach(d => {
+            const data = d.data() || {};
+            list.push({
+              uid: d.id,
+              email: (data.email || '').toLowerCase(),
+              displayName: data.displayName || data.email || 'Google 使用者',
+              photoURL: data.photoURL || '',
+              firstLoginAt: Number(data.firstLoginAt || 0),
+              lastActiveAt: Number(data.lastActiveAt || 0),
+              disabled: Boolean(data.disabled)
+            });
+          });
+          list.sort((a, b) => {
+            const aAdmin = isAdminEmail(a.email) ? 1 : 0;
+            const bAdmin = isAdminEmail(b.email) ? 1 : 0;
+            if (aAdmin !== bAdmin) return bAdmin - aAdmin;
+            return (b.lastActiveAt || 0) - (a.lastActiveAt || 0);
+          });
+          cloudSync.adminUsers = list;
+          cloudSync.adminUsersLoading = false;
+          cloudSync.adminUsersError = '';
+          renderAdminUsersList();
+        }, (err) => {
+          cloudSync.adminUsersLoading = false;
+          cloudSync.adminUsersError = err?.message || '無法讀取使用者名單（請確認已套用最新 firestore.rules）';
+          renderAdminUsersList();
+        });
+      }
+
+      async function refreshAdminUsersList() {
+        if (!isCurrentUserAdmin()) return;
+        if (!cloudSync.db || !cloudSync.sdk) {
+          renderAdminUsersList();
+          showToast('已更新預覽成員名單');
+          return;
+        }
+        const { collection, getDocs } = cloudSync.sdk.fsMod;
+        cloudSync.adminUsersLoading = true;
+        cloudSync.adminUsersError = '';
+        renderAdminUsersList();
+        try {
+          const qs = await getDocs(collection(cloudSync.db, 'users'));
+          const list = [];
+          qs.forEach(d => {
+            const data = d.data() || {};
+            list.push({
+              uid: d.id,
+              email: (data.email || '').toLowerCase(),
+              displayName: data.displayName || data.email || 'Google 使用者',
+              photoURL: data.photoURL || '',
+              firstLoginAt: Number(data.firstLoginAt || 0),
+              lastActiveAt: Number(data.lastActiveAt || 0),
+              disabled: Boolean(data.disabled)
+            });
+          });
+          list.sort((a, b) => {
+            const aAdmin = isAdminEmail(a.email) ? 1 : 0;
+            const bAdmin = isAdminEmail(b.email) ? 1 : 0;
+            if (aAdmin !== bAdmin) return bAdmin - aAdmin;
+            return (b.lastActiveAt || 0) - (a.lastActiveAt || 0);
+          });
+          cloudSync.adminUsers = list;
+          cloudSync.adminUsersLoading = false;
+          renderAdminUsersList();
+          showToast(`已更新使用者名單（共 ${list.length} 位）`);
+        } catch (err) {
+          cloudSync.adminUsersLoading = false;
+          cloudSync.adminUsersError = err?.message || '更新失敗，請確認已套用 firestore.rules';
+          renderAdminUsersList();
+          showToast('更新名單失敗：' + cloudSync.adminUsersError);
+        }
+      }
+
+      async function toggleUserDisabledByAdmin(targetUid, nextDisabled) {
+        if (!isCurrentUserAdmin()) return;
+        const usersList = (!getFirebaseConfig() && cloudSync.adminPreviewActive)
+          ? ADMIN_PREVIEW_DEMO_USERS
+          : cloudSync.adminUsers;
+        const target = usersList.find(u => u.uid === targetUid);
+        if (!target) return;
+        if (isAdminEmail(target.email)) {
+          showToast('無法停用網站管理者本人帳號');
+          return;
+        }
+
+        // Preview mode interactive toggle
+        if (!getFirebaseConfig() && cloudSync.adminPreviewActive) {
+          target.disabled = Boolean(nextDisabled);
+          renderAdminUsersList();
+          showToast(nextDisabled
+            ? `（預覽）已禁用「${target.displayName}」`
+            : `（預覽）已解除禁用「${target.displayName}」`);
+          return;
+        }
+
+        if (!cloudSync.db || !cloudSync.sdk) return;
+        try {
+          const { doc, setDoc } = cloudSync.sdk.fsMod;
+          await setDoc(doc(cloudSync.db, 'users', targetUid), {
+            disabled: Boolean(nextDisabled),
+            disabledAt: nextDisabled ? Date.now() : null,
+            disabledBy: nextDisabled ? getAdminEmail() : null
+          }, { merge: true });
+          showToast(nextDisabled
+            ? `已立即禁用「${target.displayName}」（${target.email}）`
+            : `已重新啟用「${target.displayName}」（${target.email}）`);
+        } catch (err) {
+          showToast('權限更新失敗：' + (err?.message || '請確認 Firestore 規則'));
+        }
+      }
+
+      async function handleAuthenticatedGoogleUser(user) {
+        cleanupCloudListeners();
+        cloudSync.user = user || null;
+        cloudSync.authResolved = true;
+
+        if (!user) {
+          cloudSync.isDisabled = false;
+          cloudSync.status = 'ready';
+          cloudSync.lastSyncedAt = 0;
+          cloudSync.adminUsers = [];
+          wipeScreenForBlockedOrSignedOut();
+          setAuthGateState('login');
+          renderUserIdentityUI();
+          return;
+        }
+
+        cloudSync.adminPreviewActive = false;
+        const adminAccount = isAdminEmail(user.email);
+
+        try {
+          const { doc, getDoc } = cloudSync.sdk.fsMod;
+          const userRef = doc(cloudSync.db, 'users', user.uid);
+          const snap = await getDoc(userRef);
+          const existing = snap.exists() ? snap.data() : null;
+
+          if (existing && existing.disabled === true && !adminAccount) {
+            cloudSync.isDisabled = true;
+            cloudSync.status = 'disabled';
+            wipeScreenForBlockedOrSignedOut();
+            setAuthGateState('disabled');
+            subscribeOwnUserStatus(user);
+            renderUserIdentityUI();
+            return;
+          }
+
+          cloudSync.isDisabled = false;
+          await upsertOwnDirectoryDoc(user, !snap.exists());
+        } catch (err) {
+          // If Firestore rules are not deployed yet, avoid silently locking out the admin
+          cloudSync.lastError = err?.message || '無法讀取使用者狀態';
+          if (!adminAccount) {
+            cloudSync.status = 'error';
+          }
+        }
+
+        cloudSync.status = 'syncing';
+        setAuthGateState('hidden');
+        startAppOnce();
+        subscribeOwnUserStatus(user);
+        startPresenceHeartbeat(user);
+        if (adminAccount) {
+          subscribeAdminUsersList();
+        }
+        renderUserIdentityUI();
+        await pullCloudConfig(true);
       }
 
       async function ensureFirebaseInitialized() {
@@ -2494,16 +2933,7 @@
           cloudSync.status = 'ready';
 
           authMod.onAuthStateChanged(cloudSync.auth, async (user) => {
-            cloudSync.user = user || null;
-            if (user) {
-              cloudSync.status = 'syncing';
-              renderUserIdentityUI();
-              await pullCloudConfig(true);
-            } else {
-              cloudSync.status = 'ready';
-              cloudSync.lastSyncedAt = 0;
-              renderUserIdentityUI();
-            }
+            await handleAuthenticatedGoogleUser(user);
           });
 
           // Handle redirect result (for iOS standalone PWA)
@@ -2512,13 +2942,14 @@
         } catch (err) {
           cloudSync.status = 'error';
           cloudSync.lastError = err?.message || 'Firebase 初始化失敗';
+          setAuthGateState('login', '登入服務連線失敗：' + cloudSync.lastError);
           renderUserIdentityUI();
           return false;
         }
       }
 
       async function pullCloudConfig(silent) {
-        if (!cloudSync.user || !cloudSync.db || !cloudSync.sdk) return;
+        if (!cloudSync.user || cloudSync.isDisabled || !cloudSync.db || !cloudSync.sdk) return;
         const { doc, getDoc } = cloudSync.sdk.fsMod;
         cloudSync.status = 'syncing';
         renderUserIdentityUI();
@@ -2535,7 +2966,7 @@
             cloudSync.status = 'signed_in';
             if (!silent) showToast('已從 Google 雲端同步個人設定');
           } else {
-            // First login for this Google user: seed cloud with current settings
+            // First login for this Google user: seed cloud with default config
             await pushCloudConfig(true);
             if (!silent) showToast('已建立你的個人雲端設定空間');
           }
@@ -2548,7 +2979,7 @@
       }
 
       async function pushCloudConfig(silent) {
-        if (!cloudSync.user || !cloudSync.db || !cloudSync.sdk) return;
+        if (!cloudSync.user || cloudSync.isDisabled || !cloudSync.db || !cloudSync.sdk) return;
         const { doc, setDoc } = cloudSync.sdk.fsMod;
         try {
           const ref = doc(cloudSync.db, 'users', cloudSync.user.uid, 'radar', 'config');
@@ -2569,7 +3000,7 @@
       }
 
       function scheduleCloudPush() {
-        if (!cloudSync.user || !cloudSync.db) return;
+        if (!cloudSync.user || cloudSync.isDisabled || !cloudSync.db) return;
         clearTimeout(cloudSync.pushTimer);
         cloudSync.pushTimer = setTimeout(() => {
           pushCloudConfig(true);
@@ -2579,6 +3010,7 @@
       async function signInWithGoogleCloud() {
         const ok = await ensureFirebaseInitialized();
         if (!ok || !cloudSync.auth || !cloudSync.sdk) {
+          setAuthGateState('setup');
           openFirebaseConfigModal();
           return;
         }
@@ -2586,10 +3018,11 @@
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
         cloudSync.status = 'signing_in';
-        renderUserIdentityUI();
+        const errEl = document.getElementById('auth-gate-error');
+        if (errEl) errEl.classList.add('hidden');
         try {
           await signInWithPopup(cloudSync.auth, provider);
-          showToast('Google 登入成功，正在同步個人設定...');
+          showToast('Google 登入成功，正在驗證權限並載入個人設定...');
         } catch (err) {
           if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
             await signInWithRedirect(cloudSync.auth, provider);
@@ -2597,38 +3030,49 @@
           }
           cloudSync.status = 'ready';
           cloudSync.lastError = err?.message || '登入已取消';
-          showToast('Google 登入未完成');
+          if (errEl) {
+            errEl.textContent = err?.code === 'auth/popup-closed-by-user'
+              ? '已取消 Google 登入，請重新點擊按鈕登入'
+              : `登入未完成：${cloudSync.lastError}`;
+            errEl.classList.remove('hidden');
+          }
           renderUserIdentityUI();
         }
       }
 
       async function signOutGoogleCloud() {
-        if (!cloudSync.auth || !cloudSync.sdk) return;
-        try {
-          // Flush any pending unsaved cloud write before signing out
-          if (cloudSync.pushTimer) {
-            clearTimeout(cloudSync.pushTimer);
-            cloudSync.pushTimer = null;
-            await pushCloudConfig(true);
-          }
-          await cloudSync.sdk.authMod.signOut(cloudSync.auth);
-        } catch (_) {}
+        // Admin preview sign-out path (when Firebase is not yet configured)
+        if (!cloudSync.user && cloudSync.adminPreviewActive) {
+          cloudSync.adminPreviewActive = false;
+          setAuthGateState('setup');
+          renderUserIdentityUI();
+          showToast('已退出管理者預覽模式');
+          return;
+        }
 
-        // Immediately wipe ephemeral cloud caches and clear all private keywords/reporters from screen
-        clearAllCloudSessionCaches();
+        cleanupCloudListeners();
+        if (cloudSync.auth && cloudSync.sdk) {
+          try {
+            if (cloudSync.pushTimer && !cloudSync.isDisabled) {
+              clearTimeout(cloudSync.pushTimer);
+              cloudSync.pushTimer = null;
+              await pushCloudConfig(true);
+            }
+            await cloudSync.sdk.authMod.signOut(cloudSync.auth);
+          } catch (_) {}
+        }
+
         cloudSync.user = null;
-        cloudSync.status = 'ready';
+        cloudSync.isDisabled = false;
+        cloudSync.status = getFirebaseConfig() ? 'ready' : 'unconfigured';
         cloudSync.lastSyncedAt = 0;
         cloudSync.lastError = '';
+        cloudSync.adminUsers = [];
 
-        applySerializedConfigToState(buildNeutralSignedOutConfig());
-        ['kw-search-input', 'src-search-input', 'rep-search-input'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.value = '';
-        });
-        setupAutoRefresh();
-        renderAll();
-        showToast('已安全登出並自動清除本機所有個人暫存');
+        wipeScreenForBlockedOrSignedOut();
+        setAuthGateState(getFirebaseConfig() ? 'login' : 'setup');
+        renderUserIdentityUI();
+        showToast('已安全登出並自動清除本機暫存');
       }
 
       function switchUserProfile(targetProfileId) {
@@ -7004,17 +7448,125 @@
         }
       }
 
+      function formatAdminLastActive(ts) {
+        if (!ts) return '尚未紀錄';
+        const diff = Date.now() - ts;
+        if (diff < 60 * 1000) return '剛剛在線上';
+        if (diff < 60 * 60 * 1000) return `${Math.floor(diff / 60000)} 分鐘前`;
+        if (diff < 24 * 60 * 60 * 1000) return `${Math.floor(diff / 3600000)} 小時前`;
+        return `${Math.floor(diff / 86400000)} 天前`;
+      }
+
+      function renderAdminUsersList() {
+        const panel = document.getElementById('admin-panel-card');
+        const listEl = document.getElementById('admin-users-list');
+        const statsEl = document.getElementById('admin-users-stats');
+        const previewBanner = document.getElementById('admin-users-preview-banner');
+        const subtitleEl = document.getElementById('admin-identity-subtitle');
+        if (!panel || !listEl) return;
+
+        const isAdmin = isCurrentUserAdmin();
+        panel.classList.toggle('hidden', !isAdmin);
+        if (!isAdmin) return;
+
+        if (subtitleEl) {
+          subtitleEl.textContent = `唯一管理者信箱：${getAdminEmail()}`;
+        }
+
+        const isPreview = !getFirebaseConfig() && cloudSync.adminPreviewActive;
+        if (previewBanner) previewBanner.classList.toggle('hidden', !isPreview);
+
+        if (!isPreview && cloudSync.adminUsersLoading) {
+          if (statsEl) statsEl.textContent = '載入名單中...';
+          listEl.innerHTML = `<div class="text-xs cw-muted px-3 py-4 text-center cw-elevated rounded-xl border cw-border">正在從雲端載入使用者名單...</div>`;
+          return;
+        }
+
+        if (!isPreview && cloudSync.adminUsersError) {
+          if (statsEl) statsEl.textContent = '權限讀取失敗';
+          listEl.innerHTML = `<div class="text-xs px-3.5 py-3 rounded-xl border cw-border leading-relaxed" style="background: var(--cw-red-soft-bg); color: var(--err-text);">${escapeHtml(cloudSync.adminUsersError)}</div>`;
+          return;
+        }
+
+        const users = isPreview ? ADMIN_PREVIEW_DEMO_USERS : cloudSync.adminUsers;
+        const activeCount = users.filter(u => !u.disabled).length;
+        const disabledCount = users.filter(u => u.disabled).length;
+        const onlineCount = users.filter(u => !u.disabled && u.lastActiveAt && (Date.now() - u.lastActiveAt) <= ONLINE_WINDOW_MS).length;
+
+        if (statsEl) {
+          statsEl.textContent = `共 ${users.length} 人 · 線上 ${onlineCount} · 啟用 ${activeCount}${disabledCount ? ` · 已禁用 ${disabledCount}` : ''}`;
+        }
+
+        if (!users.length) {
+          listEl.innerHTML = `<div class="text-xs cw-muted px-3 py-4 text-center cw-elevated rounded-xl border cw-border">目前尚無其他成員以 Google 帳號登入</div>`;
+          return;
+        }
+
+        listEl.innerHTML = users.map((u, idx) => {
+          const isSelfAdmin = isAdminEmail(u.email);
+          const isOnline = !u.disabled && u.lastActiveAt && (Date.now() - u.lastActiveAt) <= ONLINE_WINDOW_MS;
+          const color = PROFILE_COLORS[idx % PROFILE_COLORS.length];
+          const initial = getProfileInitial(u.displayName || u.email || 'U');
+          const safePhoto = /^https?:\/\//i.test(u.photoURL || '') ? u.photoURL : '';
+          const statusBadge = isSelfAdmin
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">🛡 網站管理者</span>`
+            : (u.disabled
+                ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--err-text);">🚫 已禁用</span>`
+                : (isOnline
+                    ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background-color: var(--ok-bg); color: var(--ok-text);">● 線上使用中</span>`
+                    : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold cw-card cw-muted">使用中</span>`));
+
+          const actionControl = isSelfAdmin
+            ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium cw-card cw-muted shrink-0">管理者本人</span>`
+            : (u.disabled
+                ? `<button type="button" data-admin-toggle-uid="${escapeHtml(u.uid)}" data-next-disabled="false" class="admin-toggle-user-btn cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0" style="color: var(--ok-text);">✓ 解除禁用</button>`
+                : `<button type="button" data-admin-toggle-uid="${escapeHtml(u.uid)}" data-next-disabled="true" class="admin-toggle-user-btn cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0" style="color: var(--err-text);">🚫 禁用</button>`);
+
+          return `
+            <div class="cw-elevated rounded-xl px-3.5 py-2.5 border cw-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${u.disabled ? 'opacity-75' : ''}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center shrink-0 text-white text-xs font-bold" style="background-color: ${safePhoto ? 'transparent' : color};">
+                  ${safePhoto
+                    ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(u.displayName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full block" />`
+                    : escapeHtml(initial)}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs sm:text-sm font-bold truncate">${escapeHtml(u.displayName || u.email)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-[11px] cw-muted truncate">
+                    ${escapeHtml(u.email || '')} · 最後上線：${escapeHtml(formatAdminLastActive(u.lastActiveAt))}
+                  </div>
+                </div>
+              </div>
+              ${actionControl}
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.admin-toggle-user-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetUid = btn.dataset.adminToggleUid;
+            const nextDisabled = btn.dataset.nextDisabled === 'true';
+            toggleUserDisabledByAdmin(targetUid, nextDisabled);
+          });
+        });
+      }
+
       function renderUserIdentityUI() {
-        const prof = getActiveProfile();
         const isCloudSignedIn = Boolean(cloudSync.user);
+        const isPreviewAdmin = !isCloudSignedIn && !getFirebaseConfig() && cloudSync.adminPreviewActive;
+        const isAdmin = isCurrentUserAdmin();
+
         const displayName = isCloudSignedIn
-          ? (cloudSync.user.displayName || cloudSync.user.email || prof.name)
-          : prof.name;
+          ? (cloudSync.user.displayName || cloudSync.user.email || 'Google 使用者')
+          : (isPreviewAdmin ? '網站管理者（預覽）' : '尚未登入');
         const displayRole = isCloudSignedIn
-          ? (cloudSync.user.email || prof.role || 'Google 帳號')
-          : (prof.role || '本機使用者');
+          ? (cloudSync.user.email || 'Google 帳號')
+          : (isPreviewAdmin ? getAdminEmail() : '請先登入 Google');
         const initial = getProfileInitial(displayName);
-        const color = prof.color || PROFILE_COLORS[0];
+        const color = PROFILE_COLORS[0];
         const googlePhotoUrl = isCloudSignedIn ? getGooglePhotoUrl(cloudSync.user) : '';
 
         // 1. Header pill
@@ -7025,18 +7577,25 @@
         if (hName) hName.textContent = displayName;
         if (hDot) hDot.classList.toggle('hidden', !isCloudSignedIn);
 
-        // 2. Settings card header
+        // 2. Settings Account Card
         const sAvatar = document.getElementById('settings-user-avatar');
         const sName = document.getElementById('settings-user-name');
+        const sAdminBadge = document.getElementById('settings-admin-badge');
         const sRole = document.getElementById('settings-user-role');
         const sPill = document.getElementById('settings-sync-pill');
         const sSummary = document.getElementById('settings-user-summary');
-        const sCount = document.getElementById('settings-profiles-count');
-        const chipsBox = document.getElementById('settings-profile-chips');
+        const sSyncBtn = document.getElementById('btn-account-sync-now');
+        const sSignoutBtn = document.getElementById('btn-account-signout');
+        const sPrivacyNote = document.getElementById('settings-privacy-note');
 
         renderAvatarEl(sAvatar, googlePhotoUrl, initial, color, displayName);
         if (sName) sName.textContent = displayName;
+        if (sAdminBadge) sAdminBadge.classList.toggle('hidden', !isAdmin);
         if (sRole) sRole.textContent = displayRole;
+        if (sSyncBtn) sSyncBtn.classList.toggle('hidden', !isCloudSignedIn);
+        if (sSignoutBtn) {
+          sSignoutBtn.textContent = isPreviewAdmin ? '退出預覽模式' : '登出帳號';
+        }
         if (sPill) {
           if (isCloudSignedIn) {
             sPill.textContent = cloudSync.status === 'syncing'
@@ -7044,8 +7603,12 @@
               : (cloudSync.lastSyncedAt ? `☁️ Google 已同步 ${formatClock(cloudSync.lastSyncedAt)}` : '☁️ Google 已登入');
             sPill.style.backgroundColor = 'var(--ok-bg)';
             sPill.style.color = 'var(--ok-text)';
+          } else if (isPreviewAdmin) {
+            sPill.textContent = '🛡 管理者預覽模式';
+            sPill.style.backgroundColor = 'var(--info-bg)';
+            sPill.style.color = 'var(--info-text)';
           } else {
-            sPill.textContent = '本機獨立空間';
+            sPill.textContent = '尚未登入';
             sPill.style.backgroundColor = 'var(--bg-elevated)';
             sPill.style.color = 'var(--text-muted)';
           }
@@ -7056,80 +7619,52 @@
           const enRep = (state.reporters || []).filter(r => r.enabled).length;
           sSummary.textContent = `目前設定：${enSrc}/${state.sources.length} 追蹤網站 · ${enKw}/${state.keywords.length} 關鍵字 · ${enRep}/${(state.reporters || []).length} 位記者`;
         }
-        if (sCount) {
-          sCount.textContent = isCloudSignedIn
-            ? '🔒 Google 雲端隔離空間啟用中 · 個人設定不寫入本機永久儲存，登出將自動清空畫面與暫存'
-            : `本機使用者清單（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）· 點擊即可切換專屬追蹤環境`;
-        }
-
-        // 3. Profile switcher chips (hidden during Google Cloud session to keep strict cloud/local separation)
-        if (chipsBox) {
+        if (sPrivacyNote) {
           if (isCloudSignedIn) {
-            chipsBox.innerHTML = `
-              <div class="text-xs px-3 py-2 rounded-xl border cw-border w-full flex items-center justify-between gap-2" style="background: var(--ok-bg); color: var(--ok-text);">
-                <span>目前僅顯示 <strong>${escapeHtml(cloudSync.user.email || displayName)}</strong> 的私人雲端清單，其他使用者無法存取。</span>
-              </div>
-            `;
-          } else {
-            chipsBox.innerHTML = profileRegistry.profiles.map(p => {
-              const active = p.id === profileRegistry.activeProfileId;
-              return `
-                <button type="button" data-switch-prof="${escapeHtml(p.id)}"
-                  class="prof-chip-btn inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-xl text-xs font-medium transition cursor-pointer ${active ? 'cw-btn-active' : 'cw-btn-secondary'}">
-                  <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center text-white shrink-0" style="background-color: ${escapeHtml(p.color || PROFILE_COLORS[0])};">${escapeHtml(getProfileInitial(p.name))}</span>
-                  <span>${escapeHtml(p.name)}</span>
-                  ${p.role ? `<span class="text-[10px] opacity-75">· ${escapeHtml(p.role)}</span>` : ''}
-                  ${active ? '<span class="text-[10px]">✓</span>' : ''}
-                </button>
-              `;
-            }).join('');
-
-            chipsBox.querySelectorAll('.prof-chip-btn').forEach(btn => {
-              btn.addEventListener('click', () => {
-                switchUserProfile(btn.dataset.switchProf);
-              });
-            });
+            sPrivacyNote.textContent = `🔒 目前登入 ${cloudSync.user.email || ''}・你的關鍵字、追蹤網站與記者名冊僅存於私人雲端空間，其他使用者無法存取；登出即自動清空畫面與本機暫存。`;
+          } else if (isPreviewAdmin) {
+            sPrivacyNote.textContent = '🛡 管理者預覽模式：請於下方「網站管理者控制中心」完成 Firebase 連線設定，上線後所有成員將強制透過 Google 登入。';
           }
         }
 
-        // 4. Firebase Cloud Sync Bar
+        // 3. Admin-Only Control Center (User Directory + Firebase Config — strictly hidden from non-admins)
+        renderAdminUsersList();
+
+        if (!isAdmin) return;
+
         const cBadge = document.getElementById('cloud-status-badge');
         const cDesc = document.getElementById('cloud-status-desc');
         const cBtns = document.getElementById('cloud-action-btns');
-        const hasCfg = Boolean(getFirebaseConfig());
+        const cfg = getFirebaseConfig();
 
         if (cBadge && cDesc && cBtns) {
-          if (isCloudSignedIn) {
-            cBadge.textContent = cloudSync.status === 'syncing' ? '同步中' : '已連結';
+          if (isCloudSignedIn && cfg) {
+            cBadge.textContent = cloudSync.status === 'syncing' ? '同步中' : '已連線';
             cBadge.style.backgroundColor = 'var(--ok-bg)';
             cBadge.style.color = 'var(--ok-text)';
-            cDesc.textContent = `已登入 ${cloudSync.user.email || ''}，個人關鍵字僅存於雲端與分頁記憶體，登出即自動清空本機暫存。`;
+            cDesc.textContent = `Firebase 專案「${cfg.projectId}」運作中；全站已啟用強制 Google 登入、大頭貼與即時禁用控管（此區塊僅管理者可見）。`;
             cBtns.innerHTML = `
-              <button id="btn-cloud-sync-now" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">立即同步</button>
-              <button id="btn-cloud-signout" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="color: var(--err-text);">登出並清除暫存</button>
+              <button id="btn-cloud-config" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">⚙ 修改 Firebase 金鑰</button>
             `;
-            document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushCloudConfig(false));
-            document.getElementById('btn-cloud-signout').addEventListener('click', () => signOutGoogleCloud());
-          } else if (hasCfg) {
+            document.getElementById('btn-cloud-config').addEventListener('click', () => openFirebaseConfigModal());
+          } else if (cfg) {
             cBadge.textContent = cloudSync.status === 'error' ? '連線異常' : '已就緒';
             cBadge.style.backgroundColor = cloudSync.status === 'error' ? 'var(--cw-red-soft-bg)' : 'var(--info-bg)';
             cBadge.style.color = cloudSync.status === 'error' ? 'var(--err-text)' : 'var(--info-text)';
             cDesc.textContent = cloudSync.status === 'error' && cloudSync.lastError
               ? `Firebase 狀態異常：${cloudSync.lastError}`
-              : 'Firebase 雲端同步已設定完成！點擊右側用你的 Google 帳號登入，即可跨手機與電腦同步個人設定。';
+              : `Firebase 專案「${cfg.projectId}」已設定完成。`;
             cBtns.innerHTML = `
-              <button id="btn-cloud-signin" type="button" class="cw-btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">G 使用 Google 登入同步</button>
-              <button id="btn-cloud-config" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-xl text-xs font-medium cursor-pointer">設定金鑰</button>
+              <button id="btn-cloud-config" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">⚙ 修改 Firebase 金鑰</button>
             `;
-            document.getElementById('btn-cloud-signin').addEventListener('click', () => signInWithGoogleCloud());
             document.getElementById('btn-cloud-config').addEventListener('click', () => openFirebaseConfigModal());
           } else {
             cBadge.textContent = '尚未設定金鑰';
             cBadge.style.backgroundColor = 'var(--bg-card)';
             cBadge.style.color = 'var(--text-muted)';
-            cDesc.textContent = '目前使用本機多使用者獨立儲存（立即可用）。上線後於 firebase-config.js 或點右側貼上免費 Firebase 金鑰，即啟用 Google 一鍵登入與跨裝置同步。';
+            cDesc.textContent = '僅網站管理者可見。於 firebase-config.js 或點右側貼上免費 Firebase 金鑰，即可啟用全站強制 Google 登入與真人名單管理。';
             cBtns.innerHTML = `
-              <button id="btn-cloud-config" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">⚙ 設定 Firebase 金鑰</button>
+              <button id="btn-cloud-config" type="button" class="cw-btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⚙ 設定 Firebase 金鑰</button>
             `;
             document.getElementById('btn-cloud-config').addEventListener('click', () => openFirebaseConfigModal());
           }
@@ -7137,109 +7672,65 @@
       }
 
       function openUserSwitcherModal() {
-        if (cloudSync.user) {
-          const modalPhotoUrl = getGooglePhotoUrl(cloudSync.user);
-          const modalName = cloudSync.user.displayName || cloudSync.user.email || 'Google 帳號';
-          const modalInitial = getProfileInitial(modalName);
-          openModal('Google 雲端帳號狀態', `
-            <div class="space-y-3">
-              <div class="text-xs px-3.5 py-3 rounded-xl flex items-center gap-3" style="background: var(--ok-bg); color: var(--ok-text);">
-                <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 text-white font-bold text-sm" style="background-color: ${modalPhotoUrl ? 'transparent' : PROFILE_COLORS[0]};">
-                  ${modalPhotoUrl
-                    ? `<img src="${escapeHtml(modalPhotoUrl)}" alt="${escapeHtml(modalName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full block" />`
-                    : escapeHtml(modalInitial)}
-                </div>
-                <div class="min-w-0 space-y-0.5">
-                  <div class="font-bold truncate">☁️ 已登入：${escapeHtml(modalName)}</div>
-                  <div class="opacity-90 truncate">${escapeHtml(cloudSync.user.email || '')}</div>
-                </div>
-              </div>
-              <p class="text-xs cw-muted leading-relaxed">
-                你的關鍵字、追蹤網站與記者名冊已與其他使用者完全隔離，且不寫入本機永久儲存。在共用電腦使用完畢後，請點擊下方「安全登出並清除暫存」，畫面與本機暫存會立即清空。
-              </p>
-            </div>
-          `, [
-            {
-              label: '立即同步',
-              onClick: async () => {
-                await pushCloudConfig(false);
-              }
-            },
-            {
-              label: '安全登出並清除暫存',
-              onClick: async () => {
-                closeModal();
-                await signOutGoogleCloud();
-              }
-            },
-            { label: '關閉', primary: true, onClick: closeModal }
-          ]);
-          return;
-        }
+        const isCloudSignedIn = Boolean(cloudSync.user);
+        const isAdmin = isCurrentUserAdmin();
+        const modalPhotoUrl = isCloudSignedIn ? getGooglePhotoUrl(cloudSync.user) : '';
+        const modalName = isCloudSignedIn
+          ? (cloudSync.user.displayName || cloudSync.user.email || 'Google 帳號')
+          : '網站管理者（預覽模式）';
+        const modalEmail = isCloudSignedIn ? (cloudSync.user.email || '') : getAdminEmail();
+        const modalInitial = getProfileInitial(modalName);
 
-        const activeId = profileRegistry.activeProfileId;
-        const rowsHtml = profileRegistry.profiles.map(p => {
-          const isActive = p.id === activeId;
-          return `
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cw-border ${isActive ? 'cw-btn-active' : 'cw-elevated'}">
-              <button type="button" data-modal-switch="${escapeHtml(p.id)}" class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer">
-                <span class="w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center text-white shrink-0" style="background-color: ${escapeHtml(p.color || PROFILE_COLORS[0])};">${escapeHtml(getProfileInitial(p.name))}</span>
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold truncate">${escapeHtml(p.name)} ${isActive ? '<span class="text-xs font-normal opacity-80">（使用中）</span>' : ''}</div>
-                  <div class="text-[11px] cw-muted truncate">${escapeHtml(p.role || '獨立新聞雷達空間')}</div>
-                </div>
-              </button>
-              <div class="flex items-center gap-1 shrink-0">
-                ${isActive ? '' : `<button type="button" data-modal-switch="${escapeHtml(p.id)}" class="cw-btn-primary px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer">切換</button>`}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        const hasCfg = Boolean(getFirebaseConfig());
-        const cloudHint = hasCfg
-          ? `<button id="m-quick-google-signin" type="button" class="cw-btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">G 使用 Google 帳號登入並跨裝置同步</button>`
-          : `<div class="text-xs cw-muted px-3 py-2 rounded-xl cw-elevated border cw-border">提示：每位使用者都有獨立的關鍵字、網站與記者清單。需要手機／電腦自動同步與共用電腦登出清空保護時，可至「設定與備份」啟用 Firebase Google 登入。</div>`;
-
-        openModal(`切換使用者（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）`, `
-          <div class="space-y-3">
-            ${cloudHint}
-            <div class="space-y-2">${rowsHtml}</div>
-          </div>
-        `, [
-          {
-            label: '＋ 新增使用者',
-            onClick: () => {
-              closeModal();
-              openAddProfileModal();
+        const buttons = [];
+        if (isCloudSignedIn) {
+          buttons.push({
+            label: '立即同步',
+            onClick: async () => {
+              await pushCloudConfig(false);
             }
-          },
-          {
-            label: '前往帳號與同步設定',
+          });
+        }
+        if (isAdmin) {
+          buttons.push({
+            label: '前往管理者控制中心',
             onClick: () => {
               closeModal();
               state.activeTab = 'settings';
               renderTabsVisibility();
               renderSettingsTab();
             }
-          },
-          { label: '關閉', primary: true, onClick: closeModal }
-        ]);
-
-        modalBody.querySelectorAll('[data-modal-switch]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.dataset.modalSwitch;
-            closeModal();
-            switchUserProfile(targetId);
-          });
-        });
-        const quickGoogleBtn = document.getElementById('m-quick-google-signin');
-        if (quickGoogleBtn) {
-          quickGoogleBtn.addEventListener('click', () => {
-            closeModal();
-            signInWithGoogleCloud();
           });
         }
+        buttons.push({
+          label: isCloudSignedIn ? '安全登出' : '退出預覽模式',
+          onClick: async () => {
+            closeModal();
+            await signOutGoogleCloud();
+          }
+        });
+        buttons.push({ label: '關閉', primary: true, onClick: closeModal });
+
+        openModal(isAdmin ? '網站管理者帳號狀態' : 'Google 帳號狀態', `
+          <div class="space-y-3">
+            <div class="text-xs px-3.5 py-3 rounded-xl flex items-center gap-3" style="background: var(--ok-bg); color: var(--ok-text);">
+              <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 text-white font-bold text-sm" style="background-color: ${modalPhotoUrl ? 'transparent' : PROFILE_COLORS[0]};">
+                ${modalPhotoUrl
+                  ? `<img src="${escapeHtml(modalPhotoUrl)}" alt="${escapeHtml(modalName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full block" />`
+                  : escapeHtml(modalInitial)}
+              </div>
+              <div class="min-w-0 space-y-0.5">
+                <div class="font-bold truncate flex items-center gap-1.5">
+                  <span>${escapeHtml(modalName)}</span>
+                  ${isAdmin ? '<span class="px-1.5 py-0.5 rounded text-[10px]" style="background: rgba(200,16,46,0.22); color: #fecaca;">🛡 管理者</span>' : ''}
+                </div>
+                <div class="opacity-90 truncate">${escapeHtml(modalEmail)}</div>
+              </div>
+            </div>
+            <p class="text-xs cw-muted leading-relaxed">
+              你的關鍵字、追蹤網站與記者名冊僅自己可見且不與他人共用；離開共用電腦時點擊「安全登出」，畫面與本機暫存會立即清空。
+            </p>
+          </div>
+        `, buttons);
       }
 
       function openAddProfileModal() {
@@ -7483,11 +7974,15 @@
       }
 
       function openFirebaseConfigModal() {
+        if (cloudSync.user && !isCurrentUserAdmin()) {
+          showToast('僅網站管理者可修改 Firebase 設定');
+          return;
+        }
         const cur = getFirebaseConfig() || { apiKey: '', authDomain: '', projectId: '', appId: '' };
-        openModal('設定 Firebase 雲端同步金鑰（Google 登入）', `
+        openModal('Firebase 系統連線設定（僅網站管理者）', `
           <div class="space-y-3">
             <p class="text-xs cw-muted leading-relaxed">
-              將免費 Firebase 專案的 Web App 設定貼到下方，即可啟用 <strong>Google 帳號登入 ＋ 手機／電腦跨裝置自動同步</strong>（每位同事只會讀寫自己的個人清單）。部署上線時，也可直接寫入專案根目錄的 <code>firebase-config.js</code> 讓所有同事免設定直接使用。
+              貼上免費 Firebase 專案的 Web App 設定，即可啟用全站 <strong>強制 Google 登入、大頭貼顯示與管理者名單禁用控管</strong>（唯一管理者：<code>${escapeHtml(getAdminEmail())}</code>）。正式部署時，直接寫入專案根目錄的 <code>firebase-config.js</code> 並於 Firestore 套用 <code>firestore.rules</code>，即可讓所有同事開啟網址直接用 Google 登入。
             </p>
             <div class="space-y-1">
               <label class="text-xs cw-muted block">apiKey *</label>
@@ -7511,10 +8006,19 @@
             label: '清除本機金鑰',
             onClick: () => {
               try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (_) {}
+              cleanupCloudListeners();
+              cloudSync.app = null;
+              cloudSync.auth = null;
+              cloudSync.db = null;
+              cloudSync.user = null;
               cloudSync.configured = false;
               cloudSync.status = 'unconfigured';
-              renderUserIdentityUI();
               closeModal();
+              if (!getFirebaseConfig()) {
+                cloudSync.adminPreviewActive = false;
+                setAuthGateState('setup');
+              }
+              renderUserIdentityUI();
               showToast('已清除本機儲存的 Firebase 金鑰');
             }
           },
@@ -7535,9 +8039,17 @@
                 localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ apiKey, authDomain, projectId, appId }));
               } catch (_) {}
               closeModal();
+              cloudSync.adminPreviewActive = false;
+              cloudSync.app = null;
+              cloudSync.auth = null;
+              cloudSync.db = null;
+              setAuthGateState('loading');
               const ok = await ensureFirebaseInitialized();
+              if (ok && !cloudSync.user) {
+                setAuthGateState('login');
+              }
               renderUserIdentityUI();
-              showToast(ok ? 'Firebase 雲端同步已就緒，現在可用 Google 登入！' : '已儲存金鑰（請確認網路與 Firebase 設定）');
+              showToast(ok ? 'Firebase 連線已啟用，請使用 Google 帳號登入！' : '已儲存金鑰（請確認網路與 Firebase 設定）');
             }
           }
         ]);
@@ -8307,10 +8819,11 @@
         }
       }
 
-      // ---- Multi-User & Cloud Event Listeners ----
+      // ---- Account, Admin & Auth Gate Event Listeners ----
       document.getElementById('btn-user-switcher').addEventListener('click', openUserSwitcherModal);
-      document.getElementById('btn-add-profile').addEventListener('click', openAddProfileModal);
-      document.getElementById('btn-edit-profile').addEventListener('click', openEditProfileModal);
+      document.getElementById('btn-account-sync-now').addEventListener('click', () => pushCloudConfig(false));
+      document.getElementById('btn-account-signout').addEventListener('click', () => signOutGoogleCloud());
+      document.getElementById('btn-admin-refresh-users').addEventListener('click', () => refreshAdminUsersList());
       document.getElementById('btn-export-profile').addEventListener('click', exportCurrentProfileJson);
       document.getElementById('btn-import-profile').addEventListener('click', () => {
         const fileEl = document.getElementById('import-profile-file');
@@ -8322,198 +8835,50 @@
         if (file) handleImportProfileFile(file);
       });
 
-      // ---- First-Time Access Key Gate (Salted SHA-256, zero plaintext key in source) ----
-      const ACCESS_UNLOCK_KEY = 'cw_news_radar_access_unlock_v1';
-      const ACCESS_KEY_SALT = 'cw-radar-gate-2026::';
-      const ACCESS_KEY_HASH = '312e762e30b9efec16cbcca5ff7ba74c06fceae81a9590e65365b02598a36dc0';
-
-      function computeSaltedSha256(str) {
-        function rr(v, n) { return (v >>> n) | (v << (32 - n)); }
-        const utf8 = unescape(encodeURIComponent(String(str || '')));
-        const bitLen = utf8.length * 8;
-        const maxWord = Math.pow(2, 32);
-        const hash = [];
-        const k = [];
-        let pCount = 0;
-        const comp = {};
-        for (let c = 2; pCount < 64; c++) {
-          if (!comp[c]) {
-            for (let i = 0; i < 313; i += c) comp[i] = c;
-            hash[pCount] = (Math.pow(c, 0.5) * maxWord) | 0;
-            k[pCount++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
-          }
+      document.getElementById('btn-gate-google-signin').addEventListener('click', () => signInWithGoogleCloud());
+      document.getElementById('btn-gate-disabled-signout').addEventListener('click', () => signOutGoogleCloud());
+      document.getElementById('btn-gate-admin-firebase').addEventListener('click', () => openFirebaseConfigModal());
+      document.getElementById('btn-gate-admin-preview').addEventListener('click', () => {
+        if (getFirebaseConfig()) {
+          setAuthGateState('login');
+          return;
         }
-        let padded = utf8 + '\x80';
-        while (padded.length % 64 - 56) padded += '\x00';
-        const words = [];
-        for (let i = 0; i < padded.length; i++) {
-          words[i >> 2] |= padded.charCodeAt(i) << ((3 - i) % 4) * 8;
-        }
-        words[words.length] = (bitLen / maxWord) | 0;
-        words[words.length] = bitLen;
-        for (let j = 0; j < words.length;) {
-          const w = words.slice(j, j += 16);
-          const oldHash = hash.slice(0);
-          for (let i = 0; i < 64; i++) {
-            const w15 = w[i - 15], w2 = w[i - 2];
-            const a = hash[0], e = hash[4];
-            const t1 = hash[7]
-              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
-              + ((e & hash[5]) ^ ((~e) & hash[6]))
-              + k[i]
-              + (w[i] = (i < 16) ? w[i] : (
-                  w[i - 16]
-                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
-                  + w[i - 7]
-                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
-                ) | 0);
-            const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
-              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash.unshift((t1 + t2) | 0);
-            hash[4] = (hash[4] + t1) | 0;
-            hash.pop();
-          }
-          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-        }
-        let hex = '';
-        for (let i = 0; i < 8; i++) {
-          for (let b = 3; b >= 0; b--) {
-            const byte = (hash[i] >> (b * 8)) & 255;
-            hex += (byte < 16 ? '0' : '') + byte.toString(16);
-          }
-        }
-        return hex;
-      }
+        cloudSync.adminPreviewActive = true;
+        setAuthGateState('hidden');
+        startAppOnce();
+        renderUserIdentityUI();
+        showToast(`已進入管理者預覽模式（${getAdminEmail()}）`);
+      });
 
       let appBootstrapped = false;
       function startAppOnce() {
         if (appBootstrapped) return;
         appBootstrapped = true;
         initPwaSupport();
-        ensureFirebaseInitialized();
         setupAutoRefresh();
         syncNews(false);
       }
 
-      function isDeviceUnlocked() {
-        try {
-          return localStorage.getItem(ACCESS_UNLOCK_KEY) === ACCESS_KEY_HASH;
-        } catch (_) {
-          return false;
+      async function initMandatoryAuthGate() {
+        // Clear any legacy access-key unlock token from earlier version
+        try { localStorage.removeItem('cw_news_radar_access_unlock_v1'); } catch (_) {}
+
+        const cfg = getFirebaseConfig();
+        if (!cfg) {
+          setAuthGateState('setup');
+          renderUserIdentityUI();
+          return;
         }
-      }
-
-      function initAccessGate() {
-        const overlay = document.getElementById('access-gate-overlay');
-        const gateCard = document.getElementById('access-gate-card');
-        const gateLogo = document.getElementById('access-gate-logo');
-        const form = document.getElementById('access-gate-form');
-        const input = document.getElementById('access-gate-input');
-        const toggleVis = document.getElementById('access-gate-toggle-vis');
-        const errEl = document.getElementById('access-gate-error');
-        const lockBtn = document.getElementById('btn-lock-app-now');
-        const statusBadge = document.getElementById('access-lock-status');
-
-        // Reuse embedded CommonWealth logo from header without duplicating base64 payload
-        const headerLogo = document.querySelector('header img');
-        if (gateLogo && headerLogo && headerLogo.src) {
-          gateLogo.src = headerLogo.src;
-          gateLogo.classList.remove('hidden');
-        }
-
-        let failedCount = 0;
-        let lockedUntil = 0;
-
-        function showGate() {
-          overlay.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
-          if (input) {
-            input.value = '';
-            setTimeout(() => input.focus(), 60);
-          }
-          if (errEl) errEl.classList.add('hidden');
-        }
-
-        function hideGate() {
-          overlay.classList.add('hidden');
-          document.body.style.overflow = '';
-          if (statusBadge) {
-            statusBadge.textContent = '✓ 本裝置已解鎖';
-          }
-        }
-
-        if (toggleVis && input) {
-          toggleVis.addEventListener('click', () => {
-            input.type = input.type === 'password' ? 'text' : 'password';
-            input.focus();
-          });
-        }
-
-        if (form) {
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const now = Date.now();
-            if (now < lockedUntil) {
-              const sec = Math.ceil((lockedUntil - now) / 1000);
-              errEl.textContent = `錯誤次數過多，請於 ${sec} 秒後再試`;
-              errEl.classList.remove('hidden');
-              return;
-            }
-            const candidate = (input.value || '').trim();
-            if (!candidate) {
-              errEl.textContent = '請輸入使用金鑰';
-              errEl.classList.remove('hidden');
-              return;
-            }
-            const digest = computeSaltedSha256(ACCESS_KEY_SALT + candidate);
-            if (digest === ACCESS_KEY_HASH) {
-              failedCount = 0;
-              lockedUntil = 0;
-              try {
-                localStorage.setItem(ACCESS_UNLOCK_KEY, ACCESS_KEY_HASH);
-              } catch (_) {}
-              hideGate();
-              startAppOnce();
-              showToast('驗證成功，歡迎使用天下新聞雷達');
-            } else {
-              failedCount++;
-              if (failedCount >= 5) {
-                lockedUntil = Date.now() + 15000;
-                failedCount = 0;
-                errEl.textContent = '連續輸入錯誤，請 15 秒後再試';
-              } else {
-                errEl.textContent = '使用金鑰不正確，請重新輸入';
-              }
-              errEl.classList.remove('hidden');
-              gateCard.classList.remove('gate-shake');
-              void gateCard.offsetWidth;
-              gateCard.classList.add('gate-shake');
-              input.select();
-            }
-          });
-        }
-
-        if (lockBtn) {
-          lockBtn.addEventListener('click', () => {
-            try {
-              localStorage.removeItem(ACCESS_UNLOCK_KEY);
-            } catch (_) {}
-            showGate();
-            showToast('已重新鎖定此裝置，下次進入需重新輸入使用金鑰');
-          });
-        }
-
-        if (isDeviceUnlocked()) {
-          hideGate();
-          startAppOnce();
-        } else {
-          showGate();
+        setAuthGateState('loading');
+        const ok = await ensureFirebaseInitialized();
+        if (!ok) {
+          setAuthGateState('login', '無法連線至 Google 登入服務，請稍後再試或請管理者檢查 Firebase 設定。');
         }
       }
 
       // ---- Init ----
       applyTheme();
-      initAccessGate();
+      initMandatoryAuthGate();
     })();
   </script>
 </body>

@@ -1,19 +1,50 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 嚴格隔離：每位登入者只能讀寫自己 Google UID 下的個人雷達設定檔
-    // （選用）若只想開放公司網域或特定 10 位以下同事，可取消下方 allowlist 註解：
-    function isAllowedUser() {
+    function isSignedIn() {
       return request.auth != null
         && request.auth.token.email_verified == true;
-      // 若限公司網域，改成：
-      // && request.auth.token.email.matches('.*@cw\\.com\\.tw$');
-      // 或限特定 10 人名單，改成：
-      // && request.auth.token.email in ['colleague1@gmail.com', 'colleague2@gmail.com'];
     }
 
-    match /users/{userId}/radar/{docId} {
-      allow read, write: if isAllowedUser() && request.auth.uid == userId;
+    // 唯一網站管理者（僅此 Google 信箱可檢視使用者清單與禁用／啟用使用者）
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email.lower() == 'emailfly2011@gmail.com';
+    }
+
+    // 確認該使用者未被管理者禁用
+    function isNotDisabled(userId) {
+      return !exists(/databases/$(database)/documents/users/$(userId))
+        || get(/databases/$(database)/documents/users/$(userId)).data.disabled != true;
+    }
+
+    // 使用者名單與權限狀態（僅存放頭像、姓名、信箱、最後上線時間與 disabled 狀態）
+    match /users/{userId} {
+      // 管理者可檢視全體使用者；一般使用者僅能讀取自己的狀態
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+
+      // 首次登入建立基本資料（一般使用者建立時 disabled 必須為 false）
+      allow create: if isAdmin()
+        || (isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.disabled == false);
+
+      // 管理者可隨時修改 disabled 狀態；一般使用者僅能更新最後上線時間等基本資料，絕不可自行解除禁用
+      allow update: if isAdmin()
+        || (isSignedIn()
+          && request.auth.uid == userId
+          && resource.data.disabled != true
+          && request.resource.data.disabled == false);
+
+      // 僅管理者可刪除使用者紀錄
+      allow delete: if isAdmin();
+
+      // 嚴格隱私隔離：個人關鍵字／追蹤網站／記者名冊僅本人（且未被禁用）可讀寫
+      match /radar/{docId} {
+        allow read, write: if isSignedIn()
+          && request.auth.uid == userId
+          && (isAdmin() || isNotDisabled(userId));
+      }
     }
 
     // 預設拒絕其他所有集合存取
