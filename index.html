@@ -735,11 +735,14 @@
 
           <div id="lab-modules-body" class="space-y-4">
             <!-- MODULE 1: Editorial KPI Pulse -->
-            <section id="lab-mod-1" class="cw-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold">編輯台關鍵指標總覽（KPI Pulse）</h3>
-                  <p class="text-xs cw-muted">快速掌握本時段命中總量、聲量第一企業、最熱議題與最高產媒體</p>
+            <section id="lab-mod-1" data-lab-mod-id="1" data-lab-mod-title="編輯台關鍵指標總覽（KPI Pulse）" class="lab-mod-card cw-card rounded-2xl p-4 space-y-3 transition">
+              <div class="lab-mod-header flex items-start justify-between gap-2 select-none">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <span class="lab-mod-drag-handle src-drag-handle shrink-0 select-none text-base leading-none mt-0.5" title="按住上下拖拉調整模組排序" aria-label="拖拉調整模組排序">⋮⋮</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm sm:text-base font-bold">編輯台關鍵指標總覽（KPI Pulse）</h3>
+                    <p class="text-xs cw-muted">快速掌握本時段命中總量、聲量第一企業、最熱議題與最高產媒體</p>
+                  </div>
                 </div>
                 <button type="button" data-lab-hide="1" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
                   收合
@@ -748,53 +751,59 @@
               <div id="lab-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
             </section>
 
-            <!-- ROW: MODULE 2 (Keyword Ranking) + MODULE 3 (7-Day Trend) -->
-            <div id="lab-row-2-3" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <!-- MODULE 2: Keyword Buzz Leaderboard -->
-              <section id="lab-mod-2" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
-                <div class="space-y-3">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 class="text-sm sm:text-base font-bold">關鍵字聲量排行榜（Top 8）</h3>
+            <!-- MODULE 2: Keyword Buzz Leaderboard (Top 10) -->
+            <section id="lab-mod-2" data-lab-mod-id="2" data-lab-mod-title="關鍵字聲量排行榜（Top 10）" class="lab-mod-card cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between transition">
+              <div class="space-y-3">
+                <div class="lab-mod-header flex items-start justify-between gap-2 select-none">
+                  <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                    <span class="lab-mod-drag-handle src-drag-handle shrink-0 select-none text-base leading-none mt-0.5" title="按住上下拖拉調整模組排序" aria-label="拖拉調整模組排序">⋮⋮</span>
+                    <div class="min-w-0">
+                      <h3 class="text-sm sm:text-base font-bold">關鍵字聲量排行榜（Top 10）</h3>
                       <p class="text-xs cw-muted">按分組篩選本時段討論度最高的企業或議題，點擊長條看代表新聞</p>
                     </div>
-                    <button type="button" data-lab-hide="2" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                      收合
-                    </button>
                   </div>
-                  <div id="lab-rank-group-tabs" class="flex flex-wrap items-center gap-1.5"></div>
-                  <div id="lab-rank-bars" class="space-y-2.5"></div>
+                  <button type="button" data-lab-hide="2" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                    收合
+                  </button>
                 </div>
-                <div id="lab-rank-drill" class="text-xs cw-muted pt-2 border-t cw-border">
-                  點擊任一長條可快速查看該關鍵字本時段代表新聞
-                </div>
-              </section>
+                <div id="lab-rank-group-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+                <div id="lab-rank-bars" class="space-y-2.5"></div>
+              </div>
+              <div id="lab-rank-drill" class="text-xs cw-muted pt-2 border-t cw-border">
+                點擊任一長條可快速查看該關鍵字本時段代表新聞
+              </div>
+            </section>
 
-              <!-- MODULE 3: 7-Day Multi-Group Trend & Spike Detection -->
-              <section id="lab-mod-3" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
-                <div class="space-y-3">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
+            <!-- MODULE 3: 7-Day Multi-Group Trend & Spike Detection -->
+            <section id="lab-mod-3" data-lab-mod-id="3" data-lab-mod-title="近 7 日分組聲量趨勢與異常突波" class="lab-mod-card cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between transition">
+              <div class="space-y-3">
+                <div class="lab-mod-header flex items-start justify-between gap-2 select-none">
+                  <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                    <span class="lab-mod-drag-handle src-drag-handle shrink-0 select-none text-base leading-none mt-0.5" title="按住上下拖拉調整模組排序" aria-label="拖拉調整模組排序">⋮⋮</span>
+                    <div class="min-w-0">
                       <h3 class="text-sm sm:text-base font-bold">近 7 日分組聲量趨勢與異常突波</h3>
                       <p class="text-xs cw-muted">自動比對近 7 日各分組新聞量並標示異常升溫日（🔥），可點擊圖例開關曲線</p>
                     </div>
-                    <button type="button" data-lab-hide="3" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
-                      收合
-                    </button>
                   </div>
-                  <div id="lab-trend-legend" class="flex flex-wrap items-center gap-2 text-xs"></div>
-                  <div id="lab-trend-chart-wrap" class="w-full overflow-x-auto"></div>
+                  <button type="button" data-lab-hide="3" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                    收合
+                  </button>
                 </div>
-                <div id="lab-trend-note" class="text-xs px-3 py-2 rounded-xl flex items-center justify-between gap-2" style="background: var(--warn-bg); color: var(--warn-text);"></div>
-              </section>
-            </div>
+                <div id="lab-trend-legend" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                <div id="lab-trend-chart-wrap" class="w-full overflow-x-auto"></div>
+              </div>
+              <div id="lab-trend-note" class="text-xs px-3 py-2 rounded-xl flex items-center justify-between gap-2" style="background: var(--warn-bg); color: var(--warn-text);"></div>
+            </section>
 
             <!-- MODULE 4: Company × Issue Co-occurrence Heatmap -->
-            <section id="lab-mod-4" class="cw-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold">「企業 × 關鍵議題」交叉熱力圖（選題雷達）</h3>
-                  <p class="text-xs cw-muted">找出同一篇新聞同時命中某企業與某議題的焦點交集；點任意亮格看對應報導</p>
+            <section id="lab-mod-4" data-lab-mod-id="4" data-lab-mod-title="「企業 × 關鍵議題」交叉熱力圖（選題雷達）" class="lab-mod-card cw-card rounded-2xl p-4 space-y-3 transition">
+              <div class="lab-mod-header flex items-start justify-between gap-2 select-none">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <span class="lab-mod-drag-handle src-drag-handle shrink-0 select-none text-base leading-none mt-0.5" title="按住上下拖拉調整模組排序" aria-label="拖拉調整模組排序">⋮⋮</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm sm:text-base font-bold">「企業 × 關鍵議題」交叉熱力圖（選題雷達）</h3>
+                    <p class="text-xs cw-muted">找出同一篇新聞同時命中某企業與某議題的焦點交集；點任意亮格看對應報導</p>
+                  </div>
                 </div>
                 <button type="button" data-lab-hide="4" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
                   收合
@@ -809,11 +818,14 @@
             </section>
 
             <!-- MODULE 5: Media Source Yield & Silent Sites Checkup -->
-            <section id="lab-mod-5" class="cw-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold">追蹤媒體貢獻度與靜默站點健檢</h3>
-                  <p class="text-xs cw-muted">檢視各網站分組命中佔比、最高產媒體排行，並自動列出近 7 天零命中站點</p>
+            <section id="lab-mod-5" data-lab-mod-id="5" data-lab-mod-title="追蹤媒體貢獻度與靜默站點健檢" class="lab-mod-card cw-card rounded-2xl p-4 space-y-3 transition">
+              <div class="lab-mod-header flex items-start justify-between gap-2 select-none">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <span class="lab-mod-drag-handle src-drag-handle shrink-0 select-none text-base leading-none mt-0.5" title="按住上下拖拉調整模組排序" aria-label="拖拉調整模組排序">⋮⋮</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm sm:text-base font-bold">追蹤媒體貢獻度與靜默站點健檢</h3>
+                    <p class="text-xs cw-muted">檢視各網站分組命中佔比、最高產媒體排行，並自動列出近 7 天零命中站點</p>
+                  </div>
                 </div>
                 <button type="button" data-lab-hide="5" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
                   收合
@@ -1855,6 +1867,7 @@
               expandedReporterGroups: new Set(),
               labModules: savedLab,
               labExpanded: Boolean(parsed.labExpanded),
+              labModuleOrder: Array.isArray(parsed.labModuleOrder) ? parsed.labModuleOrder : ['1', '2', '3', '4', '5'],
               labRankGroup: '',
               labHiddenSeries: new Set(),
               labSelectedHeatmapCell: null,
@@ -1904,6 +1917,7 @@
           expandedReporterGroups: new Set(),
           labModules: { '1': true, '2': true, '3': true, '4': true, '5': true },
           labExpanded: false,
+          labModuleOrder: ['1', '2', '3', '4', '5'],
           labRankGroup: '',
           labHiddenSeries: new Set(),
           labSelectedHeatmapCell: null,
@@ -1945,6 +1959,7 @@
             reporters: state.reporters,
             labModules: state.labModules,
             labExpanded: state.labExpanded,
+            labModuleOrder: state.labModuleOrder,
             customGroups: state.customGroups,
             keywordGroupOrder: state.keywordGroupOrder,
             customSourceGroups: state.customSourceGroups,
@@ -5705,7 +5720,7 @@
           }
         }
 
-        const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
         const maxVal = top.length ? top[0][1] : 1;
 
         if (!top.length) {
@@ -6111,12 +6126,209 @@
         }
       }
 
+      function getOrderedLabModules() {
+        const metaMap = new Map(LAB_MODULE_META.map(m => [m.id, m]));
+        const ordered = [];
+        const seen = new Set();
+        for (const id of (state.labModuleOrder || [])) {
+          const k = String(id);
+          if (metaMap.has(k) && !seen.has(k)) {
+            seen.add(k);
+            ordered.push(metaMap.get(k));
+          }
+        }
+        for (const m of LAB_MODULE_META) {
+          if (!seen.has(m.id)) {
+            seen.add(m.id);
+            ordered.push(m);
+          }
+        }
+        return ordered;
+      }
+
+      // ---- Long-Press Vertical Drag-and-Drop for Lab Modules ----
+      let activeLabModDrag = null;
+
+      function cleanupLabModDrag() {
+        if (!activeLabModDrag) return;
+        clearTimeout(activeLabModDrag.pressTimer);
+        if (activeLabModDrag.rafId) cancelAnimationFrame(activeLabModDrag.rafId);
+        if (activeLabModDrag.ghostEl && activeLabModDrag.ghostEl.parentNode) {
+          activeLabModDrag.ghostEl.parentNode.removeChild(activeLabModDrag.ghostEl);
+        }
+        if (activeLabModDrag.modEl) {
+          activeLabModDrag.modEl.classList.remove('src-drag-placeholder');
+        }
+        document.body.classList.remove('is-source-dragging');
+        activeLabModDrag = null;
+      }
+
+      function initLabModDragListenersOnce() {
+        if (window.__cwLabModDragBound) return;
+        window.__cwLabModDragBound = true;
+
+        function updateLabModAutoScroll() {
+          if (!activeLabModDrag || !activeLabModDrag.started) return;
+          const y = activeLabModDrag.lastY;
+          const edge = 74;
+          const vh = window.innerHeight;
+          let delta = 0;
+          if (y < edge) delta = -Math.ceil(((edge - y) / edge) * 16);
+          else if (y > vh - edge) delta = Math.ceil(((y - (vh - edge)) / edge) * 16);
+          if (delta !== 0) {
+            window.scrollBy(0, delta);
+            updateLabModDragPosition(activeLabModDrag.lastX, activeLabModDrag.lastY);
+          }
+          activeLabModDrag.rafId = requestAnimationFrame(updateLabModAutoScroll);
+        }
+
+        function updateLabModDragPosition(clientX, clientY) {
+          if (!activeLabModDrag || !activeLabModDrag.started) return;
+          const { ghostEl, modEl, offsetX, offsetY } = activeLabModDrag;
+          ghostEl.style.left = (clientX - offsetX) + 'px';
+          ghostEl.style.top = (clientY - offsetY) + 'px';
+
+          const listContainer = document.getElementById('lab-modules-body');
+          if (!listContainer) return;
+          const siblings = Array.from(listContainer.querySelectorAll('.lab-mod-card'))
+            .filter(el => el !== modEl && !el.classList.contains('hidden'));
+          let insertBeforeEl = null;
+          for (const sib of siblings) {
+            const r = sib.getBoundingClientRect();
+            if (clientY < r.top + r.height / 2) {
+              insertBeforeEl = sib;
+              break;
+            }
+          }
+          if (insertBeforeEl) {
+            if (modEl.nextSibling !== insertBeforeEl) {
+              listContainer.insertBefore(modEl, insertBeforeEl);
+            }
+          } else {
+            const emptyHint = document.getElementById('lab-all-hidden-hint');
+            if (emptyHint && emptyHint.parentNode === listContainer) {
+              if (modEl.nextSibling !== emptyHint) listContainer.insertBefore(modEl, emptyHint);
+            } else if (listContainer.lastElementChild !== modEl) {
+              listContainer.appendChild(modEl);
+            }
+          }
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          if (!activeLabModDrag) return;
+          activeLabModDrag.lastX = e.clientX;
+          activeLabModDrag.lastY = e.clientY;
+          if (!activeLabModDrag.started) {
+            const dist = Math.hypot(e.clientX - activeLabModDrag.startX, e.clientY - activeLabModDrag.startY);
+            if (dist > 8) cleanupLabModDrag();
+            return;
+          }
+          e.preventDefault();
+          updateLabModDragPosition(e.clientX, e.clientY);
+        }, { passive: false });
+
+        function commitLabModDrop() {
+          if (!activeLabModDrag) return;
+          if (!activeLabModDrag.started) {
+            cleanupLabModDrag();
+            return;
+          }
+          const listContainer = document.getElementById('lab-modules-body');
+          const newOrder = listContainer
+            ? Array.from(listContainer.querySelectorAll('.lab-mod-card')).map(el => el.dataset.labModId).filter(Boolean)
+            : [];
+          cleanupLabModDrag();
+          if (newOrder.length > 0) {
+            state.labModuleOrder = newOrder;
+            persistState();
+            renderLabSection();
+            showToast('已更新 Lab 模組排序');
+          }
+        }
+
+        window.addEventListener('pointerup', commitLabModDrop);
+        window.addEventListener('pointercancel', () => {
+          const wasStarted = activeLabModDrag && activeLabModDrag.started;
+          cleanupLabModDrag();
+          if (wasStarted) renderLabSection();
+        });
+        window.addEventListener('blur', () => {
+          const wasStarted = activeLabModDrag && activeLabModDrag.started;
+          cleanupLabModDrag();
+          if (wasStarted) renderLabSection();
+        });
+
+        window.__cwStartLabModDrag = function (modEl, titleText, e, isHandle) {
+          cleanupLabModDrag();
+          const headerEl = modEl.querySelector('.lab-mod-header') || modEl;
+          const rect = headerEl.getBoundingClientRect();
+          const dragObj = {
+            modEl,
+            ghostEl: null,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            offsetX: e.clientX - rect.left,
+            offsetY: e.clientY - rect.top,
+            started: false,
+            pressTimer: null,
+            rafId: null
+          };
+          activeLabModDrag = dragObj;
+
+          const delay = isHandle ? 90 : 240;
+          dragObj.pressTimer = setTimeout(() => {
+            if (activeLabModDrag !== dragObj) return;
+            dragObj.started = true;
+            if (navigator.vibrate) {
+              try { navigator.vibrate(18); } catch (_) {}
+            }
+
+            const ghost = document.createElement('div');
+            ghost.className = 'src-drag-ghost px-4 py-3 flex items-center justify-between gap-3';
+            ghost.style.width = rect.width + 'px';
+            ghost.style.left = (dragObj.lastX - dragObj.offsetX) + 'px';
+            ghost.style.top = (dragObj.lastY - dragObj.offsetY) + 'px';
+            ghost.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm cw-muted">⋮⋮</span>
+                <span class="text-sm font-bold truncate">${escapeHtml(titleText)}</span>
+              </div>
+              <span class="text-xs cw-muted shrink-0">拖拉排序</span>
+            `;
+            document.body.appendChild(ghost);
+            dragObj.ghostEl = ghost;
+
+            modEl.classList.add('src-drag-placeholder');
+            document.body.classList.add('is-source-dragging');
+            updateLabModDragPosition(dragObj.lastX, dragObj.lastY);
+            dragObj.rafId = requestAnimationFrame(updateLabModAutoScroll);
+          }, delay);
+        };
+
+        // Bind pointerdown once on all static Lab module headers
+        document.querySelectorAll('.lab-mod-header').forEach(headerEl => {
+          headerEl.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            if (e.target.closest('button, label, input, a')) return;
+            const modEl = headerEl.closest('.lab-mod-card');
+            if (!modEl) return;
+            const isHandle = Boolean(e.target.closest('.lab-mod-drag-handle'));
+            if (isHandle) e.preventDefault();
+            window.__cwStartLabModDrag(modEl, modEl.dataset.labModTitle || '', e, isHandle);
+          });
+        });
+      }
+
       function renderLabSection() {
+        initLabModDragListenersOnce();
         initGlassTimeRangeSlider('lab-time-range-bar', 'lab-time-range-thumb');
         if (!state.labModules || typeof state.labModules !== 'object') {
           state.labModules = { '1': true, '2': true, '3': true, '4': true, '5': true };
         }
 
+        const orderedMeta = getOrderedLabModules();
         const allEnriched = getEnrichedArticles();
         const now = Date.now();
         const rangeObj = getRangeObj(state.selectedRange);
@@ -6158,20 +6370,20 @@
         // Sync frosted-glass time slider counts
         updateGlassTimeRangeSlider('lab-time-range-bar', 'lab-time-range-thumb', getRangeBucketCounts(allEnriched));
 
-        // Render Lab module toggle pills
-        const enabledCount = LAB_MODULE_META.filter(m => state.labModules[m.id]).length;
+        // Render Lab module summary
+        const enabledCount = orderedMeta.filter(m => state.labModules[m.id]).length;
         const summaryEl = document.getElementById('lab-summary-label');
         if (summaryEl) {
           summaryEl.textContent = `實驗室功能 · 已開啟 ${enabledCount} / 5 個模組 · ${rangeObj.label}命中 ${activeList.length} 則`;
         }
 
         if (toggleAllBtn) {
-          const allOn = enabledCount === LAB_MODULE_META.length;
+          const allOn = enabledCount === orderedMeta.length;
           toggleAllBtn.textContent = allOn ? '全部收合模組' : '全部開啟模組';
           toggleAllBtn.onclick = (e) => {
             e.stopPropagation();
             const nextVal = !allOn;
-            LAB_MODULE_META.forEach(m => { state.labModules[m.id] = nextVal; });
+            orderedMeta.forEach(m => { state.labModules[m.id] = nextVal; });
             persistState();
             renderLabSection();
           };
@@ -6179,9 +6391,10 @@
 
         if (!isLabOpen) return;
 
+        // Render toggle pills in custom drag order
         const togglesEl = document.getElementById('lab-module-toggles');
         if (togglesEl) {
-          togglesEl.innerHTML = LAB_MODULE_META.map(m => {
+          togglesEl.innerHTML = orderedMeta.map(m => {
             const on = Boolean(state.labModules[m.id]);
             return `
               <button type="button" data-lab-mod-toggle="${m.id}"
@@ -6210,22 +6423,20 @@
           };
         });
 
-        // Show/hide each module card + row container
-        LAB_MODULE_META.forEach(m => {
-          const el = document.getElementById('lab-mod-' + m.id);
-          if (el) el.classList.toggle('hidden', !state.labModules[m.id]);
-        });
-        const row23 = document.getElementById('lab-row-2-3');
-        if (row23) {
-          const has2 = Boolean(state.labModules['2']);
-          const has3 = Boolean(state.labModules['3']);
-          row23.classList.toggle('hidden', !has2 && !has3);
-          const m2 = document.getElementById('lab-mod-2');
-          const m3 = document.getElementById('lab-mod-3');
-          if (m2) m2.classList.toggle('lg:col-span-2', has2 && !has3);
-          if (m3) m3.classList.toggle('lg:col-span-2', has3 && !has2);
-        }
+        // Apply persisted vertical order & visibility to DOM cards inside #lab-modules-body
         const emptyHint = document.getElementById('lab-all-hidden-hint');
+        if (modulesBody) {
+          for (const m of orderedMeta) {
+            const el = document.getElementById('lab-mod-' + m.id);
+            if (!el) continue;
+            el.classList.toggle('hidden', !state.labModules[m.id]);
+            if (emptyHint && emptyHint.parentNode === modulesBody) {
+              modulesBody.insertBefore(el, emptyHint);
+            } else {
+              modulesBody.appendChild(el);
+            }
+          }
+        }
         if (emptyHint) emptyHint.classList.toggle('hidden', enabledCount > 0);
 
         // Render active modules with live data
