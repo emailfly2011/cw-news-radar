@@ -280,6 +280,28 @@
       "rssUrls": [],
       "gnewsQuery": "site:businesstoday.com.tw",
       "htmlFallback": false
+    },
+    {
+      "id": "s29",
+      "name": "公開資訊觀測站（上市重大訊息）",
+      "domain": "mops.twse.com.tw",
+      "url": "https://mops.twse.com.tw/mops/#/web/t05sr01_1",
+      "mopsApi": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L",
+      "mopsMarket": "上市",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": false
+    },
+    {
+      "id": "s30",
+      "name": "公開資訊觀測站（上櫃重大訊息）",
+      "domain": "tpex.org.tw",
+      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
+      "mopsApi": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O",
+      "mopsMarket": "上櫃",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": false
     }
   ]
 }

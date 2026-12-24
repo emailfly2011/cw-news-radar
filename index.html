@@ -1077,6 +1077,8 @@
           { id: 's9', name: '網路溫度計 DailyView（總覽）', urlOrDomain: 'https://dailyview.tw/history', type: 'WEB_SECTION', groupName: '產業公會與輿情', tag: '輿情趨勢', enabled: true, lastCount: 0, lastError: null },
           { id: 's6', name: '民報（專欄作者 hsuan）', urlOrDomain: 'https://www.peoplenews.tw/articles/author/hsuan', type: 'WEB_SECTION', groupName: '產業公會與輿情', tag: '專欄評論', enabled: true, lastCount: 0, lastError: null },
           // Group 3: 台灣財經媒體
+          { id: 's29', name: '公開資訊觀測站（上市重大訊息）', urlOrDomain: 'https://mops.twse.com.tw/mops/#/web/t05sr01_1', type: 'WEB_SECTION', groupName: '台灣財經媒體', tag: '官方重訊', enabled: true, lastCount: 0, lastError: null },
+          { id: 's30', name: '公開資訊觀測站（上櫃重大訊息）', urlOrDomain: 'https://www.tpex.org.tw/zh-tw/announce/market/mops.html', type: 'WEB_SECTION', groupName: '台灣財經媒體', tag: '官方重訊', enabled: true, lastCount: 0, lastError: null },
           { id: 's13', name: '經濟日報（產業）', urlOrDomain: 'https://money.udn.com/money/cate/5591?from=edn_navibar', type: 'WEB_SECTION', groupName: '台灣財經媒體', tag: '財經媒體', enabled: true, lastCount: 0, lastError: null },
           { id: 's14', name: '經濟日報（證券）', urlOrDomain: 'https://money.udn.com/money/cate/5590?from=edn_navibar', type: 'WEB_SECTION', groupName: '台灣財經媒體', tag: '財經媒體', enabled: true, lastCount: 0, lastError: null },
           { id: 's15', name: '工商時報（產業）', urlOrDomain: 'https://www.ctee.com.tw/industry/i-prime', type: 'WEB_SECTION', groupName: '台灣財經媒體', tag: '財經媒體', enabled: true, lastCount: 0, lastError: null },
@@ -1417,6 +1419,24 @@
         const day = 24 * hr;
 
         const samples = [
+          {
+            title: '[上市重訊] 王品(2727)：公告本公司董事會決議通過新品牌展店計畫暨海外子公司增資案',
+            summary: '符合條款：第20款｜配合集團多角化營運與出海布局，擬投資設立新餐飲品牌門市並強化北美供應鏈據點。',
+            sourceName: '公開資訊觀測站（上市重大訊息）',
+            sourceDomain: 'mops.twse.com.tw',
+            author: '',
+            url: 'https://mops.twse.com.tw/mops/#/web/t05sr01_1',
+            ago: 22 * min
+          },
+          {
+            title: '[上櫃重訊] 瓦城(2729)：公告本公司受邀參加法人說明會，說明新品牌開幕與美國市場拓點進度',
+            summary: '符合條款：第12款｜會中將報告集團近期營運績效、跨界合作與海外展店自動化中央廚房進度。',
+            sourceName: '公開資訊觀測站（上櫃重大訊息）',
+            sourceDomain: 'tpex.org.tw',
+            author: '',
+            url: 'https://www.tpex.org.tw/zh-tw/announce/market/mops.html',
+            ago: 2.1 * hr
+          },
           {
             title: '王品、饗賓、漢來美食齊攻百貨高價位餐飲，缺工潮下如何靠數位點餐穩住毛利？',
             summary: '餐飲龍頭今年持續展店並強化石二鍋與頂級自助餐雙引擎布局，觀察內需聚餐與會員經濟成營收關鍵。',
@@ -1812,6 +1832,7 @@
       const SOURCE_GROUPS_PRESET_ID = 'source_groups_10x100_v1';
       const REPORTERS_ROSTER_17_V1 = 'reporters_roster_17_v1';
       const REPORTERS_ROSTER_24_V2 = 'reporters_roster_24_v2';
+      const MOPS_SOURCES_PRESET_V1 = 'mops_material_info_v1';
       const OLD_DEMO_GROUPS = new Set(['半導體', 'AI與科技', '總經與金融', '永續與產業']);
 
       function charLen(str) {
@@ -1821,6 +1842,7 @@
       function inferDefaultSourceTag(urlOrDomain, type) {
         if (type === 'DIRECT_RSS' || looksLikeRss(urlOrDomain || '')) return 'RSS';
         const lower = (urlOrDomain || '').toLowerCase();
+        if (lower.includes('mops.twse') || lower.includes('tpex.org.tw')) return '官方重訊';
         if (lower.includes('tcfa') || lower.includes('.org.tw')) return '產業公會';
         if (lower.includes('foodnext')) return '食農餐飲';
         if (lower.includes('mirai')) return '流通研究';
@@ -2053,7 +2075,8 @@
         CLEAN_DEMO_GROUPS_PRESET_ID,
         SOURCE_GROUPS_PRESET_ID,
         REPORTERS_ROSTER_17_V1,
-        REPORTERS_ROSTER_24_V2
+        REPORTERS_ROSTER_24_V2,
+        MOPS_SOURCES_PRESET_V1
       ];
 
       function profileStorageKey(profileId) {
@@ -2125,6 +2148,23 @@
           }
           if (!hasExplicitEmpty) {
             sourcesList = migrateSourceGroups(sourcesList, merged.appliedPresets);
+          }
+          if (!hasExplicitEmpty && !merged.appliedPresets.includes(MOPS_SOURCES_PRESET_V1)) {
+            const existingIds = new Set(sourcesList.map(s => s.id));
+            const existingUrls = new Set(sourcesList.map(s => (s.urlOrDomain || '').trim().toLowerCase()));
+            const mopsDefaults = defaultSources().filter(s => s.id === 's29' || s.id === 's30');
+            const toInsert = mopsDefaults.filter(
+              s => !existingIds.has(s.id) && !existingUrls.has((s.urlOrDomain || '').trim().toLowerCase())
+            );
+            if (toInsert.length > 0) {
+              const finIdx = sourcesList.findIndex(s => s.groupName === '台灣財經媒體');
+              if (finIdx >= 0) {
+                sourcesList = [...sourcesList.slice(0, finIdx), ...toInsert, ...sourcesList.slice(finIdx)];
+              } else {
+                sourcesList = [...sourcesList, ...toInsert];
+              }
+            }
+            merged.appliedPresets.push(MOPS_SOURCES_PRESET_V1);
           }
 
           let reportersList = Array.isArray(parsed.reporters) ? parsed.reporters : [];

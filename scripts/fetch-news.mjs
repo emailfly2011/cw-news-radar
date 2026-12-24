@@ -291,9 +291,95 @@ async function fetchHtmlListFallback(source) {
   return out;
 }
 
+function parseRocDateTimeMs(dateRaw, timeRaw, fallbackMs) {
+  const dStr = String(dateRaw || '').replace(/\D/g, '');
+  let year, month, day;
+  if (dStr.length === 7) {
+    // ROC format: e.g. 1151224 -> 2026-12-24
+    year = Number(dStr.slice(0, 3)) + 1911;
+    month = Number(dStr.slice(3, 5));
+    day = Number(dStr.slice(5, 7));
+  } else if (dStr.length === 8) {
+    year = Number(dStr.slice(0, 4));
+    month = Number(dStr.slice(4, 6));
+    day = Number(dStr.slice(6, 8));
+  } else {
+    return fallbackMs;
+  }
+
+  const tStr = String(timeRaw || '').replace(/\D/g, '').padStart(6, '0');
+  const hh = Number(tStr.slice(0, 2)) || 0;
+  const mm = Number(tStr.slice(2, 4)) || 0;
+  const ss = Number(tStr.slice(4, 6)) || 0;
+  // Taiwan Standard Time is UTC+8
+  const ts = Date.UTC(year, month - 1, day, hh - 8, mm, ss);
+  return Number.isNaN(ts) ? fallbackMs : ts;
+}
+
+function parseMopsRecords(rows, source) {
+  const now = Date.now();
+  const out = [];
+  if (!Array.isArray(rows)) return out;
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue;
+    const code = String(row['公司代號'] || row.SecuritiesCompanyCode || row.Code || '').trim();
+    const company = String(row['公司名稱'] || row.CompanyName || row.Name || '').trim();
+    const subject = stripHtml(row['主旨'] || row.Subject || row.Title || '');
+    if (!subject) continue;
+
+    const clause = String(row['符合條款'] || row.Clause || '').trim();
+    const desc = stripHtml(row['說明'] || row.Description || '');
+    const speakDate = row['發言日期'] || row.Date || row['出表日期'] || '';
+    const speakTime = row['發言時間'] || row.Time || '';
+    const publishedAt = parseRocDateTimeMs(speakDate, speakTime, now);
+
+    const marketLabel = source.mopsMarket ? `${source.mopsMarket}重訊` : '重訊';
+    const prefix = company
+      ? `[${marketLabel}] ${company}${code ? `(${code})` : ''}：`
+      : `[${marketLabel}] `;
+    const title = prefix + subject;
+
+    const summaryParts = [];
+    if (clause) summaryParts.push(`符合條款：${clause}`);
+    if (desc) summaryParts.push(desc);
+    const summary = summaryParts.join('｜').slice(0, 260);
+
+    const portalUrl = source.url || 'https://mops.twse.com.tw/mops/#/web/t05sr01_1';
+    out.push({
+      id: makeId(`${portalUrl}#${code}_${speakDate}_${speakTime}`, title),
+      channel: 'web',
+      title,
+      summary,
+      sourceName: source.name,
+      sourceDomain: source.domain,
+      author: '',
+      url: portalUrl,
+      publishedAt
+    });
+  }
+  return out;
+}
+
+async function fetchMopsOpenApi(source) {
+  if (!source.mopsApi) return [];
+  const raw = await fetchWithTimeout(source.mopsApi, 'application/json');
+  const rows = JSON.parse(raw);
+  return parseMopsRecords(rows, source);
+}
+
 async function crawlSource(source) {
   const collected = [];
   const errors = [];
+
+  // 0. Official TWSE / TPEx MOPS OpenAPI (Listed & OTC Material Information)
+  if (source.mopsApi) {
+    try {
+      const rows = await fetchMopsOpenApi(source);
+      collected.push(...rows);
+    } catch (err) {
+      errors.push(`mops-openapi: ${err.message}`);
+    }
+  }
 
   // 1. Anue JSON API
   if (source.cnyesCategory) {
