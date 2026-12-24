@@ -17,6 +17,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
 
+  <!-- Optional Firebase Cloud Sync config (empty by default; enables Google Sign-In when configured) -->
+  <script src="./firebase-config.js" defer></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -511,6 +513,11 @@
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="btn-user-switcher" type="button" class="cw-btn-secondary pl-1.5 pr-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 max-w-[116px] sm:max-w-[150px] cursor-pointer" title="切換使用者身分或雲端同步">
+            <span id="header-user-avatar" class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 text-white" style="background-color: #c8102e;">預</span>
+            <span id="header-user-name" class="truncate">預設使用者</span>
+            <span id="header-cloud-dot" class="hidden w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--ok-text);" title="已連結 Google 雲端同步"></span>
+          </button>
           <button id="btn-sync-now" type="button" class="cw-btn-primary px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5" title="立即抓取最新新聞">
             <svg id="sync-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
@@ -715,6 +722,66 @@
 
       <!-- TAB 5: SETTINGS & BACKUP -->
       <section id="tab-settings" class="hidden cw-desktop-settings space-y-4">
+        <!-- Multi-User Identity & Cloud Sync Card (Dual-Mode: Local Profiles + Firebase Google Sync) -->
+        <div id="user-account-card" class="cw-card rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="settings-user-avatar" class="w-10 h-10 rounded-full text-sm font-bold flex items-center justify-center shrink-0 text-white shadow-sm" style="background-color: #c8102e;">預</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="settings-user-name" class="text-sm sm:text-base font-bold truncate">預設使用者</h2>
+                  <span id="settings-user-role" class="px-2 py-0.5 rounded-md text-[11px] font-medium cw-elevated cw-muted">餐飲食品線</span>
+                  <span id="settings-sync-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold cw-elevated cw-muted">本機獨立空間</span>
+                </div>
+                <p id="settings-user-summary" class="text-xs cw-muted mt-0.5 truncate">
+                  每位使用者各自保存獨立的關鍵字、追蹤網站與記者名冊（上限 10 人）
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button id="btn-add-profile" type="button" class="cw-btn-primary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
+                ＋ 新增使用者
+              </button>
+              <button id="btn-edit-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
+                編輯身分
+              </button>
+              <button id="btn-export-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
+                匯出設定
+              </button>
+              <button id="btn-import-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
+                匯入設定
+              </button>
+              <input id="import-profile-file" type="file" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Local Multi-User Switcher Strip -->
+          <div class="pt-2.5 border-t cw-border space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] cw-muted">
+              <span id="settings-profiles-count">本機使用者清單（1 / 10）· 點擊即可切換專屬追蹤環境</span>
+            </div>
+            <div id="settings-profile-chips" class="flex flex-wrap items-center gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Dual-Mode Cloud Sync Bar (Google Sign-In + Firestore) -->
+          <div id="cloud-sync-bar" class="cw-elevated rounded-xl px-3.5 py-2.5 border cw-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold">Google 帳號跨裝置雲端同步（Firebase）</span>
+                <span id="cloud-status-badge" class="px-1.5 py-0.5 rounded text-[10px] font-semibold cw-card cw-muted">尚未啟用</span>
+              </div>
+              <p id="cloud-status-desc" class="text-[11px] cw-muted leading-relaxed">
+                填入免費 Firebase 專案金鑰即可啟用 Google 登入，讓每位同事的手機與電腦自動即時同步個人設定。
+              </p>
+            </div>
+            <div id="cloud-action-btns" class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Theme Settings -->
           <div class="cw-card rounded-2xl p-4 space-y-3">
@@ -932,6 +999,10 @@
   <script>
     (function () {
       const STORAGE_KEY = 'cw_news_radar_web_v1';
+      const PROFILES_INDEX_KEY = 'cw_news_radar_profiles_v1';
+      const CLOUD_CFG_KEY = 'cw_news_radar_firebase_cfg_v1';
+      const MAX_USER_PROFILES = 10;
+      const PROFILE_COLORS = ['#c8102e', '#0284c7', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#4f46e5'];
 
       const TIME_RANGES = [
         { key: '0_1h', label: '1小時內', short: '1小時內', minMs: 0, maxMs: 60 * 60 * 1000 },
@@ -1973,89 +2044,154 @@
         return { keywords: list, appliedPresets: applied };
       }
 
-      function loadState() {
+      // ---- Multi-User Profile Registry (Up to 10 Isolated Profiles) ----
+      const ALL_PRESET_IDS = [
+        DINING_PRESET_ID,
+        FOOD_PRESET_ID,
+        KEY_ISSUES_PRESET_ID,
+        USER_SOURCES_PRESET_ID,
+        CLEAN_DEMO_GROUPS_PRESET_ID,
+        SOURCE_GROUPS_PRESET_ID,
+        REPORTERS_ROSTER_17_V1,
+        REPORTERS_ROSTER_24_V2
+      ];
+
+      function profileStorageKey(profileId) {
+        return !profileId || profileId === 'prof_default'
+          ? STORAGE_KEY
+          : 'cw_news_radar_profile_' + profileId;
+      }
+
+      function loadProfilesRegistry() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(PROFILES_INDEX_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            const baseKeywords = Array.isArray(parsed.keywords) && parsed.keywords.length
-              ? parsed.keywords
-              : defaultKeywords();
-            const merged = mergeKeywordPresets(baseKeywords, parsed.appliedPresets);
-            let sourcesList = Array.isArray(parsed.sources) && parsed.sources.length
-              ? parsed.sources
-              : defaultSources();
-            if (!merged.appliedPresets.includes(USER_SOURCES_PRESET_ID)) {
-              sourcesList = defaultSources();
-              merged.appliedPresets.push(USER_SOURCES_PRESET_ID);
+            if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+              const validActive = parsed.profiles.some(p => p.id === parsed.activeProfileId)
+                ? parsed.activeProfileId
+                : parsed.profiles[0].id;
+              return { activeProfileId: validActive, profiles: parsed.profiles.slice(0, MAX_USER_PROFILES) };
             }
-            sourcesList = migrateSourceGroups(sourcesList, merged.appliedPresets);
-
-            let reportersList = Array.isArray(parsed.reporters) ? parsed.reporters : [];
-            if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1) || !merged.appliedPresets.includes(REPORTERS_ROSTER_24_V2)) {
-              const existingRepKey = new Set(reportersList.map(r => normalizeText(r.name) + '::' + normalizeText(r.siteDomain || '')));
-              for (const defRep of defaultReporters()) {
-                const k = normalizeText(defRep.name) + '::' + normalizeText(defRep.siteDomain || '');
-                if (!existingRepKey.has(k)) {
-                  existingRepKey.add(k);
-                  reportersList.push(defRep);
-                }
-              }
-              if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1)) merged.appliedPresets.push(REPORTERS_ROSTER_17_V1);
-              if (!merged.appliedPresets.includes(REPORTERS_ROSTER_24_V2)) merged.appliedPresets.push(REPORTERS_ROSTER_24_V2);
-            }
-
-            const defaultLab = { '1': true, '2': true, '3': true, '4': true };
-            const savedLab = parsed.labModules && typeof parsed.labModules === 'object'
-              ? { ...defaultLab, ...parsed.labModules }
-              : defaultLab;
-
-            return {
-              theme: parsed.theme || 'dark',
-              activeTab: 'news',
-              selectedRange: normalizeRangeKey(parsed.selectedRange),
-              selectedGroup: '',
-              selectedSourceName: '',
-              sortBy: 'most_hits',
-              searchQuery: '',
-              kwSearch: '',
-              kwOnlyHits: false,
-              expandedKeywordIds: new Set(),
-              expandedKeywordGroups: new Set(),
-              srcSearch: '',
-              srcOnlyHits: false,
-              expandedSourceIds: new Set(),
-              expandedSourceGroups: new Set(),
-              repSearch: '',
-              repOnlyHits: false,
-              expandedReporterIds: new Set(),
-              expandedReporterGroups: new Set(),
-              labModules: savedLab,
-              labExpanded: Boolean(parsed.labExpanded),
-              labModuleOrder: Array.isArray(parsed.labModuleOrder) ? parsed.labModuleOrder : ['1', '2', '3', '4'],
-              labRankGroup: '',
-              labHiddenSeries: new Set(),
-              labSelectedHeatmapCell: null,
-              syncIntervalMinutes: parsed.syncIntervalMinutes ?? 30,
-              dataMode: parsed.dataMode || 'demo',
-              customProxy: parsed.customProxy || '',
-              sources: sourcesList,
-              keywords: merged.keywords,
-              reporters: reportersList,
-              customGroups: Array.isArray(parsed.customGroups) ? parsed.customGroups.filter(g => !OLD_DEMO_GROUPS.has(g)) : [],
-              keywordGroupOrder: Array.isArray(parsed.keywordGroupOrder) ? parsed.keywordGroupOrder : [],
-              customSourceGroups: Array.isArray(parsed.customSourceGroups) ? parsed.customSourceGroups : [],
-              sourceGroupOrder: Array.isArray(parsed.sourceGroupOrder) ? parsed.sourceGroupOrder : [],
-              customReporterGroups: Array.isArray(parsed.customReporterGroups) ? parsed.customReporterGroups : [],
-              reporterGroupOrder: Array.isArray(parsed.reporterGroupOrder) ? parsed.reporterGroupOrder : [],
-              appliedPresets: merged.appliedPresets,
-              articles: [],
-              isSyncing: false,
-              lastSyncAt: 0,
-              syncMessage: ''
-            };
           }
         } catch (_) {}
+        return {
+          activeProfileId: 'prof_default',
+          profiles: [
+            {
+              id: 'prof_default',
+              name: '預設使用者',
+              role: '餐飲食品線',
+              color: PROFILE_COLORS[0],
+              createdAt: Date.now()
+            }
+          ]
+        };
+      }
+
+      const profileRegistry = loadProfilesRegistry();
+
+      function saveProfilesRegistry() {
+        try {
+          localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(profileRegistry));
+        } catch (_) {}
+      }
+
+      function getActiveProfile() {
+        return profileRegistry.profiles.find(p => p.id === profileRegistry.activeProfileId) || profileRegistry.profiles[0];
+      }
+
+      function getProfileInitial(name) {
+        const clean = (name || '使').trim();
+        return Array.from(clean)[0] || '使';
+      }
+
+      function buildStateFromParsed(parsed) {
+        if (parsed && typeof parsed === 'object') {
+          const hasExplicitEmpty = parsed.isCustomProfile === true;
+          const baseKeywords = Array.isArray(parsed.keywords)
+            ? (parsed.keywords.length || hasExplicitEmpty ? parsed.keywords : defaultKeywords())
+            : defaultKeywords();
+          const merged = hasExplicitEmpty
+            ? { keywords: baseKeywords, appliedPresets: Array.isArray(parsed.appliedPresets) ? parsed.appliedPresets : [...ALL_PRESET_IDS] }
+            : mergeKeywordPresets(baseKeywords, parsed.appliedPresets);
+
+          let sourcesList = Array.isArray(parsed.sources)
+            ? (parsed.sources.length || hasExplicitEmpty ? parsed.sources : defaultSources())
+            : defaultSources();
+          if (!hasExplicitEmpty && !merged.appliedPresets.includes(USER_SOURCES_PRESET_ID)) {
+            sourcesList = defaultSources();
+            merged.appliedPresets.push(USER_SOURCES_PRESET_ID);
+          }
+          if (!hasExplicitEmpty) {
+            sourcesList = migrateSourceGroups(sourcesList, merged.appliedPresets);
+          }
+
+          let reportersList = Array.isArray(parsed.reporters) ? parsed.reporters : [];
+          if (!hasExplicitEmpty && (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1) || !merged.appliedPresets.includes(REPORTERS_ROSTER_24_V2))) {
+            const existingRepKey = new Set(reportersList.map(r => normalizeText(r.name) + '::' + normalizeText(r.siteDomain || '')));
+            for (const defRep of defaultReporters()) {
+              const k = normalizeText(defRep.name) + '::' + normalizeText(defRep.siteDomain || '');
+              if (!existingRepKey.has(k)) {
+                existingRepKey.add(k);
+                reportersList.push(defRep);
+              }
+            }
+            if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1)) merged.appliedPresets.push(REPORTERS_ROSTER_17_V1);
+            if (!merged.appliedPresets.includes(REPORTERS_ROSTER_24_V2)) merged.appliedPresets.push(REPORTERS_ROSTER_24_V2);
+          }
+
+          const defaultLab = { '1': true, '2': true, '3': true, '4': true };
+          const savedLab = parsed.labModules && typeof parsed.labModules === 'object'
+            ? { ...defaultLab, ...parsed.labModules }
+            : defaultLab;
+
+          return {
+            theme: parsed.theme || 'dark',
+            activeTab: 'news',
+            selectedRange: normalizeRangeKey(parsed.selectedRange),
+            selectedGroup: '',
+            selectedSourceName: '',
+            sortBy: 'most_hits',
+            searchQuery: '',
+            kwSearch: '',
+            kwOnlyHits: false,
+            expandedKeywordIds: new Set(),
+            expandedKeywordGroups: new Set(),
+            srcSearch: '',
+            srcOnlyHits: false,
+            expandedSourceIds: new Set(),
+            expandedSourceGroups: new Set(),
+            repSearch: '',
+            repOnlyHits: false,
+            expandedReporterIds: new Set(),
+            expandedReporterGroups: new Set(),
+            labModules: savedLab,
+            labExpanded: Boolean(parsed.labExpanded),
+            labModuleOrder: Array.isArray(parsed.labModuleOrder) ? parsed.labModuleOrder : ['1', '2', '3', '4'],
+            labRankGroup: '',
+            labHiddenSeries: new Set(),
+            labSelectedHeatmapCell: null,
+            syncIntervalMinutes: parsed.syncIntervalMinutes ?? 30,
+            dataMode: parsed.dataMode || 'demo',
+            customProxy: parsed.customProxy || '',
+            sources: sourcesList,
+            keywords: merged.keywords,
+            reporters: reportersList,
+            customGroups: Array.isArray(parsed.customGroups) ? parsed.customGroups.filter(g => !OLD_DEMO_GROUPS.has(g)) : [],
+            keywordGroupOrder: Array.isArray(parsed.keywordGroupOrder) ? parsed.keywordGroupOrder : [],
+            customSourceGroups: Array.isArray(parsed.customSourceGroups) ? parsed.customSourceGroups : [],
+            sourceGroupOrder: Array.isArray(parsed.sourceGroupOrder) ? parsed.sourceGroupOrder : [],
+            customReporterGroups: Array.isArray(parsed.customReporterGroups) ? parsed.customReporterGroups : [],
+            reporterGroupOrder: Array.isArray(parsed.reporterGroupOrder) ? parsed.reporterGroupOrder : [],
+            appliedPresets: merged.appliedPresets,
+            isCustomProfile: Boolean(parsed.isCustomProfile),
+            articles: [],
+            isSyncing: false,
+            lastSyncAt: 0,
+            syncMessage: ''
+          };
+        }
 
         return {
           theme: 'dark',
@@ -2095,7 +2231,8 @@
           sourceGroupOrder: [],
           customReporterGroups: [],
           reporterGroupOrder: [],
-          appliedPresets: [DINING_PRESET_ID, FOOD_PRESET_ID, KEY_ISSUES_PRESET_ID, USER_SOURCES_PRESET_ID, CLEAN_DEMO_GROUPS_PRESET_ID, SOURCE_GROUPS_PRESET_ID, REPORTERS_ROSTER_17_V1, REPORTERS_ROSTER_24_V2],
+          appliedPresets: [...ALL_PRESET_IDS],
+          isCustomProfile: false,
           articles: [],
           isSyncing: false,
           lastSyncAt: 0,
@@ -2103,32 +2240,263 @@
         };
       }
 
-      const state = loadState();
+      function loadState(profileId) {
+        const pid = profileId || profileRegistry.activeProfileId;
+        try {
+          const raw = localStorage.getItem(profileStorageKey(pid));
+          if (raw) return buildStateFromParsed(JSON.parse(raw));
+        } catch (_) {}
+        return buildStateFromParsed(null);
+      }
+
+      const state = loadState(profileRegistry.activeProfileId);
       let autoRefreshTimer = null;
 
-      function persistState() {
+      function serializeUserConfig(st) {
+        const prof = getActiveProfile();
+        return {
+          schemaVersion: 2,
+          profileMeta: {
+            name: prof?.name || '預設使用者',
+            role: prof?.role || '',
+            color: prof?.color || PROFILE_COLORS[0]
+          },
+          updatedAt: Date.now(),
+          isCustomProfile: Boolean(st.isCustomProfile),
+          theme: st.theme,
+          selectedRange: st.selectedRange,
+          syncIntervalMinutes: st.syncIntervalMinutes,
+          dataMode: st.dataMode,
+          customProxy: st.customProxy,
+          sources: st.sources,
+          keywords: st.keywords,
+          reporters: st.reporters,
+          labModules: st.labModules,
+          labExpanded: st.labExpanded,
+          labModuleOrder: st.labModuleOrder,
+          customGroups: st.customGroups,
+          keywordGroupOrder: st.keywordGroupOrder,
+          customSourceGroups: st.customSourceGroups,
+          sourceGroupOrder: st.sourceGroupOrder,
+          customReporterGroups: st.customReporterGroups,
+          reporterGroupOrder: st.reporterGroupOrder,
+          appliedPresets: st.appliedPresets
+        };
+      }
+
+      function applySerializedConfigToState(parsed) {
+        const next = buildStateFromParsed(parsed);
+        const keepArticles = state.articles;
+        const keepLastSyncAt = state.lastSyncAt;
+        const keepDataMode = state.dataMode;
+        const keepSyncMsg = state.syncMessage;
+        const keepTab = state.activeTab;
+
+        Object.assign(state, next, {
+          activeTab: keepTab,
+          articles: keepArticles,
+          lastSyncAt: keepLastSyncAt,
+          dataMode: keepDataMode,
+          syncMessage: keepSyncMsg,
+          isSyncing: false
+        });
+      }
+
+      function persistState(skipCloud) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            theme: state.theme,
-            selectedRange: state.selectedRange,
-            syncIntervalMinutes: state.syncIntervalMinutes,
-            dataMode: state.dataMode,
-            customProxy: state.customProxy,
-            sources: state.sources,
-            keywords: state.keywords,
-            reporters: state.reporters,
-            labModules: state.labModules,
-            labExpanded: state.labExpanded,
-            labModuleOrder: state.labModuleOrder,
-            customGroups: state.customGroups,
-            keywordGroupOrder: state.keywordGroupOrder,
-            customSourceGroups: state.customSourceGroups,
-            sourceGroupOrder: state.sourceGroupOrder,
-            customReporterGroups: state.customReporterGroups,
-            reporterGroupOrder: state.reporterGroupOrder,
-            appliedPresets: state.appliedPresets
-          }));
+          const payload = serializeUserConfig(state);
+          localStorage.setItem(profileStorageKey(profileRegistry.activeProfileId), JSON.stringify(payload));
+          if (!skipCloud && typeof scheduleCloudPush === 'function') {
+            scheduleCloudPush();
+          }
         } catch (_) {}
+      }
+
+      // ---- Optional Firebase Cloud Sync Engine (Google Sign-In + Firestore) ----
+      const cloudSync = {
+        sdk: null,
+        app: null,
+        auth: null,
+        db: null,
+        user: null,
+        configured: false,
+        status: 'unconfigured', // unconfigured | ready | signing_in | signed_in | syncing | error
+        lastSyncedAt: 0,
+        lastError: '',
+        pushTimer: null
+      };
+
+      function getFirebaseConfig() {
+        const fromFile = window.CW_FIREBASE_CONFIG;
+        if (fromFile && fromFile.apiKey && fromFile.projectId) return fromFile;
+        try {
+          const raw = localStorage.getItem(CLOUD_CFG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      async function ensureFirebaseInitialized() {
+        const cfg = getFirebaseConfig();
+        if (!cfg) {
+          cloudSync.configured = false;
+          cloudSync.status = 'unconfigured';
+          return false;
+        }
+        cloudSync.configured = true;
+        if (cloudSync.auth && cloudSync.db) return true;
+
+        try {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')
+          ]);
+          cloudSync.sdk = { appMod, authMod, fsMod };
+          cloudSync.app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+          cloudSync.auth = authMod.getAuth(cloudSync.app);
+          cloudSync.db = fsMod.getFirestore(cloudSync.app);
+          cloudSync.status = 'ready';
+
+          authMod.onAuthStateChanged(cloudSync.auth, async (user) => {
+            cloudSync.user = user || null;
+            if (user) {
+              cloudSync.status = 'syncing';
+              renderUserIdentityUI();
+              await pullCloudConfig(true);
+            } else {
+              cloudSync.status = 'ready';
+              cloudSync.lastSyncedAt = 0;
+              renderUserIdentityUI();
+            }
+          });
+
+          // Handle redirect result (for iOS standalone PWA)
+          authMod.getRedirectResult(cloudSync.auth).catch(() => {});
+          return true;
+        } catch (err) {
+          cloudSync.status = 'error';
+          cloudSync.lastError = err?.message || 'Firebase 初始化失敗';
+          renderUserIdentityUI();
+          return false;
+        }
+      }
+
+      async function pullCloudConfig(silent) {
+        if (!cloudSync.user || !cloudSync.db || !cloudSync.sdk) return;
+        const { doc, getDoc } = cloudSync.sdk.fsMod;
+        cloudSync.status = 'syncing';
+        renderUserIdentityUI();
+        try {
+          const ref = doc(cloudSync.db, 'users', cloudSync.user.uid, 'radar', 'config');
+          const snap = await getDoc(ref);
+          if (snap.exists()) {
+            const remoteData = snap.data();
+            applySerializedConfigToState(remoteData);
+            persistState(true);
+            setupAutoRefresh();
+            renderAll();
+            cloudSync.lastSyncedAt = Date.now();
+            cloudSync.status = 'signed_in';
+            if (!silent) showToast('已從 Google 雲端同步個人設定');
+          } else {
+            // First login for this Google user: seed cloud with current local settings
+            await pushCloudConfig(true);
+            if (!silent) showToast('已建立你的個人雲端設定空間');
+          }
+        } catch (err) {
+          cloudSync.status = 'error';
+          cloudSync.lastError = err?.message || '雲端讀取失敗';
+          if (!silent) showToast('雲端同步失敗：' + cloudSync.lastError);
+        }
+        renderUserIdentityUI();
+      }
+
+      async function pushCloudConfig(silent) {
+        if (!cloudSync.user || !cloudSync.db || !cloudSync.sdk) return;
+        const { doc, setDoc } = cloudSync.sdk.fsMod;
+        try {
+          const ref = doc(cloudSync.db, 'users', cloudSync.user.uid, 'radar', 'config');
+          const payload = serializeUserConfig(state);
+          payload.ownerEmail = cloudSync.user.email || '';
+          payload.ownerName = cloudSync.user.displayName || '';
+          await setDoc(ref, payload, { merge: true });
+          cloudSync.lastSyncedAt = Date.now();
+          cloudSync.status = 'signed_in';
+          cloudSync.lastError = '';
+          if (!silent) showToast('已儲存至 Google 雲端');
+        } catch (err) {
+          cloudSync.status = 'error';
+          cloudSync.lastError = err?.message || '雲端寫入失敗';
+          if (!silent) showToast('雲端寫入失敗：' + cloudSync.lastError);
+        }
+        renderUserIdentityUI();
+      }
+
+      function scheduleCloudPush() {
+        if (!cloudSync.user || !cloudSync.db) return;
+        clearTimeout(cloudSync.pushTimer);
+        cloudSync.pushTimer = setTimeout(() => {
+          pushCloudConfig(true);
+        }, 800);
+      }
+
+      async function signInWithGoogleCloud() {
+        const ok = await ensureFirebaseInitialized();
+        if (!ok || !cloudSync.auth || !cloudSync.sdk) {
+          openFirebaseConfigModal();
+          return;
+        }
+        const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = cloudSync.sdk.authMod;
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        cloudSync.status = 'signing_in';
+        renderUserIdentityUI();
+        try {
+          await signInWithPopup(cloudSync.auth, provider);
+          showToast('Google 登入成功，正在同步個人設定...');
+        } catch (err) {
+          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+            await signInWithRedirect(cloudSync.auth, provider);
+            return;
+          }
+          cloudSync.status = 'ready';
+          cloudSync.lastError = err?.message || '登入已取消';
+          showToast('Google 登入未完成');
+          renderUserIdentityUI();
+        }
+      }
+
+      async function signOutGoogleCloud() {
+        if (!cloudSync.auth || !cloudSync.sdk) return;
+        try {
+          await cloudSync.sdk.authMod.signOut(cloudSync.auth);
+          cloudSync.user = null;
+          cloudSync.status = 'ready';
+          cloudSync.lastSyncedAt = 0;
+          showToast('已登出 Google 雲端帳號，切回本機設定檔');
+          applySerializedConfigToState(loadState(profileRegistry.activeProfileId));
+          setupAutoRefresh();
+          renderAll();
+        } catch (_) {}
+      }
+
+      function switchUserProfile(targetProfileId) {
+        if (targetProfileId === profileRegistry.activeProfileId) return;
+        const found = profileRegistry.profiles.find(p => p.id === targetProfileId);
+        if (!found) return;
+        // Persist current profile before switching
+        persistState(true);
+        profileRegistry.activeProfileId = found.id;
+        saveProfilesRegistry();
+        const nextState = loadState(found.id);
+        applySerializedConfigToState(nextState);
+        setupAutoRefresh();
+        renderAll();
+        showToast(`已切換使用者：${found.name}`);
       }
 
       // ---- Toast & One-Click Share URL Copy ----
@@ -2267,6 +2635,28 @@
         }
       }
 
+      async function fetchSchemeAStaticFeed() {
+        if (!location.protocol.startsWith('http')) return null;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+          const res = await fetch(`./data/articles.json?t=${Date.now()}`, {
+            cache: 'no-store',
+            signal: controller.signal
+          });
+          if (!res.ok) return null;
+          const json = await res.json();
+          if (json && json.mode === 'live' && Array.isArray(json.articles) && json.articles.length > 0) {
+            return json;
+          }
+          return null;
+        } catch (_) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function syncNews(preferLive) {
         if (state.isSyncing) return;
         state.isSyncing = true;
@@ -2275,27 +2665,60 @@
         const enabledSources = state.sources.filter(s => s.enabled);
         const enabledKeywords = state.keywords.filter(k => k.enabled);
 
+        // Priority 1: Scheme A GitHub Actions 30-min static pool (./data/articles.json)
+        const staticFeed = await fetchSchemeAStaticFeed();
+        if (staticFeed) {
+          const normalized = staticFeed.articles.map((a, idx) => ({
+            id: a.id || ('web_' + idx),
+            channel: a.channel || 'web',
+            title: a.title || '',
+            summary: a.summary || '',
+            sourceName: a.sourceName || a.sourceDomain || '未知來源',
+            sourceDomain: (a.sourceDomain || '').toLowerCase(),
+            author: a.author || '',
+            url: a.url || '',
+            publishedAt: Number(a.publishedAt) || Date.now()
+          })).filter(a => a.title && a.url);
+
+          state.articles = normalized;
+          state.dataMode = 'live';
+          state.lastSyncAt = staticFeed.generatedAt || Date.now();
+          const statsById = new Map((staticFeed.sourceStats || []).map(st => [st.id, st]));
+          state.sources.forEach(s => {
+            const dom = extractDomain(s.urlOrDomain);
+            const stat = statsById.get(s.id);
+            const matchedCount = normalized.filter(a => a.sourceName === s.name || (dom && a.sourceDomain === dom)).length;
+            s.lastCount = matchedCount;
+            s.lastError = stat && !stat.ok && matchedCount === 0 ? '本次排程暫無新文章' : null;
+          });
+          state.syncMessage = `方案 A 自動排程同步（${staticFeed.okSources || enabledSources.length}/${staticFeed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`;
+          state.isSyncing = false;
+          persistState(true);
+          renderAll();
+          if (preferLive) showToast(`已更新最新新聞池（共 ${normalized.length} 則）`);
+          return;
+        }
+
         if (!preferLive) {
           await new Promise(r => setTimeout(r, 240));
-          const demo = buildSampleArticles();
+          const demo = buildSampleArticles().map(a => ({ ...a, channel: a.channel || 'web' }));
           state.articles = demo;
           state.dataMode = 'demo';
           state.lastSyncAt = Date.now();
-          state.syncMessage = '目前顯示內建天下雜誌與財經媒體範例新聞（支援所有篩選、關鍵字比對與記者追蹤操作）。';
+          state.syncMessage = '目前顯示內建天下雜誌與財經媒體範例新聞（部署並執行方案 A 排程後將自動切換為每 30 分鐘即時新聞）。';
           state.sources.forEach(s => {
             s.lastCount = demo.filter(a => a.sourceName === s.name || extractDomain(s.urlOrDomain) === a.sourceDomain).length;
             s.lastError = null;
           });
           state.isSyncing = false;
-          persistState();
+          persistState(true);
           renderAll();
           return;
         }
 
-        // Live fetch mode
+        // Priority 2: Direct RSS fallback when static pool is not yet populated
         const fetched = [];
         let okCount = 0;
-        let failCount = 0;
 
         await Promise.all(enabledSources.map(async (src) => {
           const urls = buildFeedUrlForSource(src, enabledKeywords);
@@ -2305,11 +2728,10 @@
             src.lastCount = items.length;
             src.lastError = null;
             okCount++;
-            fetched.push(...items);
+            fetched.push(...items.map(it => ({ ...it, channel: 'web' })));
           } catch (err) {
             src.lastCount = 0;
             src.lastError = '跨站連線受限 (CORS/CSP)';
-            failCount++;
           }
         }));
 
@@ -2317,7 +2739,6 @@
         state.lastSyncAt = Date.now();
 
         if (okCount > 0 && fetched.length > 0) {
-          // Deduplicate by normalized title + source
           const map = new Map();
           for (const a of fetched) {
             const key = normalizeText(a.title) + '::' + normalizeText(a.sourceName);
@@ -2328,15 +2749,14 @@
           state.syncMessage = `即時 RSS 連線成功：完成 ${okCount}/${enabledSources.length} 站，共取得 ${state.articles.length} 則新聞。`;
           showToast(`即時更新完成（${okCount}/${enabledSources.length} 站）`);
         } else {
-          // Graceful fallback to sample data when inside CSP sandbox
           if (state.articles.length === 0) {
-            state.articles = buildSampleArticles();
+            state.articles = buildSampleArticles().map(a => ({ ...a, channel: 'web' }));
           }
           state.dataMode = 'demo';
-          state.syncMessage = '目前預覽視窗受限於瀏覽器跨站安全政策（CSP/CORS），無法直接連往外部新聞 RSS；已自動保持範例新聞供完整操作測試。';
-          showToast('預覽環境限制跨站 RSS，已維持範例資料模式');
+          state.syncMessage = '目前尚未偵測到方案 A 真實新聞檔（或預覽環境受 CORS 限制），已維持互動範例新聞供完整測試。';
+          showToast('尚未連線至方案 A 新聞池，維持互動範例模式');
         }
-        persistState();
+        persistState(true);
         renderAll();
       }
 
@@ -6411,7 +6831,506 @@
         if (state.labModules['4']) renderLabModule4(activeList, allEnriched, termToGroup);
       }
 
+      // ---- Multi-User Identity UI & Modals ----
+      function renderUserIdentityUI() {
+        const prof = getActiveProfile();
+        const isCloudSignedIn = Boolean(cloudSync.user);
+        const displayName = isCloudSignedIn
+          ? (cloudSync.user.displayName || cloudSync.user.email || prof.name)
+          : prof.name;
+        const displayRole = isCloudSignedIn
+          ? (cloudSync.user.email || prof.role || 'Google 帳號')
+          : (prof.role || '本機使用者');
+        const initial = getProfileInitial(displayName);
+        const color = prof.color || PROFILE_COLORS[0];
+
+        // 1. Header pill
+        const hAvatar = document.getElementById('header-user-avatar');
+        const hName = document.getElementById('header-user-name');
+        const hDot = document.getElementById('header-cloud-dot');
+        if (hAvatar) {
+          hAvatar.textContent = initial;
+          hAvatar.style.backgroundColor = color;
+        }
+        if (hName) hName.textContent = displayName;
+        if (hDot) hDot.classList.toggle('hidden', !isCloudSignedIn);
+
+        // 2. Settings card header
+        const sAvatar = document.getElementById('settings-user-avatar');
+        const sName = document.getElementById('settings-user-name');
+        const sRole = document.getElementById('settings-user-role');
+        const sPill = document.getElementById('settings-sync-pill');
+        const sSummary = document.getElementById('settings-user-summary');
+        const sCount = document.getElementById('settings-profiles-count');
+        const chipsBox = document.getElementById('settings-profile-chips');
+
+        if (sAvatar) {
+          sAvatar.textContent = initial;
+          sAvatar.style.backgroundColor = color;
+        }
+        if (sName) sName.textContent = displayName;
+        if (sRole) sRole.textContent = displayRole;
+        if (sPill) {
+          if (isCloudSignedIn) {
+            sPill.textContent = cloudSync.status === 'syncing'
+              ? '☁️ 同步中...'
+              : (cloudSync.lastSyncedAt ? `☁️ Google 已同步 ${formatClock(cloudSync.lastSyncedAt)}` : '☁️ Google 已登入');
+            sPill.style.backgroundColor = 'var(--ok-bg)';
+            sPill.style.color = 'var(--ok-text)';
+          } else {
+            sPill.textContent = '本機獨立空間';
+            sPill.style.backgroundColor = 'var(--bg-elevated)';
+            sPill.style.color = 'var(--text-muted)';
+          }
+        }
+        if (sSummary) {
+          const enSrc = state.sources.filter(s => s.enabled).length;
+          const enKw = state.keywords.filter(k => k.enabled).length;
+          const enRep = (state.reporters || []).filter(r => r.enabled).length;
+          sSummary.textContent = `目前設定：${enSrc}/${state.sources.length} 追蹤網站 · ${enKw}/${state.keywords.length} 關鍵字 · ${enRep}/${(state.reporters || []).length} 位記者`;
+        }
+        if (sCount) {
+          sCount.textContent = `本機使用者清單（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）· 點擊即可切換專屬追蹤環境`;
+        }
+
+        // 3. Profile switcher chips
+        if (chipsBox) {
+          chipsBox.innerHTML = profileRegistry.profiles.map(p => {
+            const active = p.id === profileRegistry.activeProfileId;
+            return `
+              <button type="button" data-switch-prof="${escapeHtml(p.id)}"
+                class="prof-chip-btn inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-xl text-xs font-medium transition cursor-pointer ${active ? 'cw-btn-active' : 'cw-btn-secondary'}">
+                <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center text-white shrink-0" style="background-color: ${escapeHtml(p.color || PROFILE_COLORS[0])};">${escapeHtml(getProfileInitial(p.name))}</span>
+                <span>${escapeHtml(p.name)}</span>
+                ${p.role ? `<span class="text-[10px] opacity-75">· ${escapeHtml(p.role)}</span>` : ''}
+                ${active ? '<span class="text-[10px]">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+
+          chipsBox.querySelectorAll('.prof-chip-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              switchUserProfile(btn.dataset.switchProf);
+            });
+          });
+        }
+
+        // 4. Firebase Cloud Sync Bar
+        const cBadge = document.getElementById('cloud-status-badge');
+        const cDesc = document.getElementById('cloud-status-desc');
+        const cBtns = document.getElementById('cloud-action-btns');
+        const hasCfg = Boolean(getFirebaseConfig());
+
+        if (cBadge && cDesc && cBtns) {
+          if (isCloudSignedIn) {
+            cBadge.textContent = cloudSync.status === 'syncing' ? '同步中' : '已連結';
+            cBadge.style.backgroundColor = 'var(--ok-bg)';
+            cBadge.style.color = 'var(--ok-text)';
+            cDesc.textContent = `已登入 ${cloudSync.user.email || ''}，你的關鍵字、追蹤網站、記者名冊與主題偏好會自動同步至個人雲端空間。`;
+            cBtns.innerHTML = `
+              <button id="btn-cloud-sync-now" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">立即同步</button>
+              <button id="btn-cloud-signout" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="color: var(--err-text);">登出</button>
+            `;
+            document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushCloudConfig(false));
+            document.getElementById('btn-cloud-signout').addEventListener('click', () => signOutGoogleCloud());
+          } else if (hasCfg) {
+            cBadge.textContent = cloudSync.status === 'error' ? '連線異常' : '已就緒';
+            cBadge.style.backgroundColor = cloudSync.status === 'error' ? 'var(--cw-red-soft-bg)' : 'var(--info-bg)';
+            cBadge.style.color = cloudSync.status === 'error' ? 'var(--err-text)' : 'var(--info-text)';
+            cDesc.textContent = cloudSync.status === 'error' && cloudSync.lastError
+              ? `Firebase 狀態異常：${cloudSync.lastError}`
+              : 'Firebase 雲端同步已設定完成！點擊右側用你的 Google 帳號登入，即可跨手機與電腦同步個人設定。';
+            cBtns.innerHTML = `
+              <button id="btn-cloud-signin" type="button" class="cw-btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">G 使用 Google 登入同步</button>
+              <button id="btn-cloud-config" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-xl text-xs font-medium cursor-pointer">設定金鑰</button>
+            `;
+            document.getElementById('btn-cloud-signin').addEventListener('click', () => signInWithGoogleCloud());
+            document.getElementById('btn-cloud-config').addEventListener('click', () => openFirebaseConfigModal());
+          } else {
+            cBadge.textContent = '尚未設定金鑰';
+            cBadge.style.backgroundColor = 'var(--bg-card)';
+            cBadge.style.color = 'var(--text-muted)';
+            cDesc.textContent = '目前使用本機多使用者獨立儲存（立即可用）。上線後於 firebase-config.js 或點右側貼上免費 Firebase 金鑰，即啟用 Google 一鍵登入與跨裝置同步。';
+            cBtns.innerHTML = `
+              <button id="btn-cloud-config" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">⚙ 設定 Firebase 金鑰</button>
+            `;
+            document.getElementById('btn-cloud-config').addEventListener('click', () => openFirebaseConfigModal());
+          }
+        }
+      }
+
+      function openUserSwitcherModal() {
+        const activeId = profileRegistry.activeProfileId;
+        const rowsHtml = profileRegistry.profiles.map(p => {
+          const isActive = p.id === activeId;
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cw-border ${isActive ? 'cw-btn-active' : 'cw-elevated'}">
+              <button type="button" data-modal-switch="${escapeHtml(p.id)}" class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer">
+                <span class="w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center text-white shrink-0" style="background-color: ${escapeHtml(p.color || PROFILE_COLORS[0])};">${escapeHtml(getProfileInitial(p.name))}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold truncate">${escapeHtml(p.name)} ${isActive ? '<span class="text-xs font-normal opacity-80">（使用中）</span>' : ''}</div>
+                  <div class="text-[11px] cw-muted truncate">${escapeHtml(p.role || '獨立新聞雷達空間')}</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                ${isActive ? '' : `<button type="button" data-modal-switch="${escapeHtml(p.id)}" class="cw-btn-primary px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer">切換</button>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const hasCfg = Boolean(getFirebaseConfig());
+        const cloudHint = cloudSync.user
+          ? `<div class="text-xs px-3 py-2 rounded-xl" style="background: var(--ok-bg); color: var(--ok-text);">☁️ 已登入 Google：${escapeHtml(cloudSync.user.email || '')}</div>`
+          : (hasCfg
+              ? `<button id="m-quick-google-signin" type="button" class="cw-btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">G 使用 Google 帳號登入並跨裝置同步</button>`
+              : `<div class="text-xs cw-muted px-3 py-2 rounded-xl cw-elevated border cw-border">提示：每位使用者都有獨立的關鍵字、網站與記者清單。需要手機／電腦自動同步時，可至「設定與備份」啟用 Firebase Google 登入。</div>`);
+
+        openModal(`切換使用者（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）`, `
+          <div class="space-y-3">
+            ${cloudHint}
+            <div class="space-y-2">${rowsHtml}</div>
+          </div>
+        `, [
+          {
+            label: '＋ 新增使用者',
+            onClick: () => {
+              closeModal();
+              openAddProfileModal();
+            }
+          },
+          {
+            label: '前往帳號與同步設定',
+            onClick: () => {
+              closeModal();
+              state.activeTab = 'settings';
+              renderTabsVisibility();
+              renderSettingsTab();
+            }
+          },
+          { label: '關閉', primary: true, onClick: closeModal }
+        ]);
+
+        modalBody.querySelectorAll('[data-modal-switch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.modalSwitch;
+            closeModal();
+            switchUserProfile(targetId);
+          });
+        });
+        const quickGoogleBtn = document.getElementById('m-quick-google-signin');
+        if (quickGoogleBtn) {
+          quickGoogleBtn.addEventListener('click', () => {
+            closeModal();
+            signInWithGoogleCloud();
+          });
+        }
+      }
+
+      function openAddProfileModal() {
+        if (profileRegistry.profiles.length >= MAX_USER_PROFILES) {
+          showToast(`已達使用者上限（最多 ${MAX_USER_PROFILES} 位）`);
+          return;
+        }
+        const defaultColor = PROFILE_COLORS[profileRegistry.profiles.length % PROFILE_COLORS.length];
+        const colorBtns = PROFILE_COLORS.map(c =>
+          `<button type="button" data-pick-color="${c}" class="w-7 h-7 rounded-full border-2 transition cursor-pointer ${c === defaultColor ? 'scale-110 border-white' : 'border-transparent opacity-75'}" style="background-color: ${c};"></button>`
+        ).join('');
+
+        openModal(`新增使用者（${profileRegistry.profiles.length} / ${MAX_USER_PROFILES}）`, `
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">使用者名稱 *</label>
+              <input id="m-prof-name" type="text" maxlength="16" placeholder="例如：林小明、陳記者" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">負責路線／備註（選填）</label>
+              <input id="m-prof-role" type="text" maxlength="20" placeholder="例如：科技半導體線、零售消費線" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs cw-muted block">識別頭像色</label>
+              <div id="m-prof-colors" class="flex flex-wrap gap-2">${colorBtns}</div>
+              <input id="m-prof-color-val" type="hidden" value="${defaultColor}" />
+            </div>
+            <div class="space-y-1.5 pt-1 border-t cw-border">
+              <label class="text-xs cw-muted block">初始清單設定</label>
+              <label class="flex items-start gap-2 text-xs p-2 rounded-xl cw-elevated cursor-pointer">
+                <input type="radio" name="m-prof-seed" value="clone" checked class="mt-0.5" />
+                <span><strong>複製目前使用者的網站、關鍵字與記者範本</strong><br/><span class="cw-muted">適合新同事快速上手，之後再各自增刪調整</span></span>
+              </label>
+              <label class="flex items-start gap-2 text-xs p-2 rounded-xl cw-elevated cursor-pointer">
+                <input type="radio" name="m-prof-seed" value="blank" class="mt-0.5" />
+                <span><strong>從空白清單開始（僅保留共用的 26 個追蹤網站）</strong><br/><span class="cw-muted">適合完全不同路線的記者自行建立關鍵字與記者名冊</span></span>
+              </label>
+            </div>
+          </div>
+        `, [
+          { label: '取消', onClick: closeModal },
+          {
+            label: '建立並切換',
+            primary: true,
+            onClick: () => {
+              const name = document.getElementById('m-prof-name').value.trim();
+              const role = document.getElementById('m-prof-role').value.trim();
+              const color = document.getElementById('m-prof-color-val').value || defaultColor;
+              const seedMode = document.querySelector('input[name="m-prof-seed"]:checked')?.value || 'clone';
+              if (!name) {
+                showToast('請輸入使用者名稱');
+                return;
+              }
+              persistState(true);
+              const newId = 'prof_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+              const newProf = { id: newId, name, role, color, createdAt: Date.now() };
+              profileRegistry.profiles.push(newProf);
+              profileRegistry.activeProfileId = newId;
+              saveProfilesRegistry();
+
+              let initPayload;
+              if (seedMode === 'blank') {
+                initPayload = {
+                  schemaVersion: 2,
+                  isCustomProfile: true,
+                  theme: state.theme,
+                  selectedRange: '0_1h',
+                  syncIntervalMinutes: 30,
+                  dataMode: state.dataMode,
+                  customProxy: '',
+                  sources: defaultSources(),
+                  keywords: [],
+                  reporters: [],
+                  labModules: { '1': true, '2': true, '3': true, '4': true },
+                  labExpanded: false,
+                  labModuleOrder: ['1', '2', '3', '4'],
+                  customGroups: [],
+                  keywordGroupOrder: [],
+                  customSourceGroups: [],
+                  sourceGroupOrder: [],
+                  customReporterGroups: [],
+                  reporterGroupOrder: [],
+                  appliedPresets: [...ALL_PRESET_IDS]
+                };
+              } else {
+                initPayload = JSON.parse(JSON.stringify(serializeUserConfig(state)));
+                initPayload.isCustomProfile = true;
+              }
+
+              try {
+                localStorage.setItem(profileStorageKey(newId), JSON.stringify(initPayload));
+              } catch (_) {}
+              applySerializedConfigToState(initPayload);
+              setupAutoRefresh();
+              renderAll();
+              closeModal();
+              showToast(`已建立並切換至「${name}」的獨立空間`);
+            }
+          }
+        ]);
+
+        modalBody.querySelectorAll('[data-pick-color]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('m-prof-color-val').value = btn.dataset.pickColor;
+            modalBody.querySelectorAll('[data-pick-color]').forEach(b => {
+              const sel = b === btn;
+              b.classList.toggle('scale-110', sel);
+              b.classList.toggle('border-white', sel);
+              b.classList.toggle('border-transparent', !sel);
+              b.classList.toggle('opacity-75', !sel);
+            });
+          });
+        });
+      }
+
+      function openEditProfileModal() {
+        const prof = getActiveProfile();
+        const canDelete = profileRegistry.profiles.length > 1;
+        const colorBtns = PROFILE_COLORS.map(c =>
+          `<button type="button" data-pick-color="${c}" class="w-7 h-7 rounded-full border-2 transition cursor-pointer ${c === prof.color ? 'scale-110 border-white' : 'border-transparent opacity-75'}" style="background-color: ${c};"></button>`
+        ).join('');
+
+        const footerBtns = [{ label: '取消', onClick: closeModal }];
+        if (canDelete) {
+          footerBtns.push({
+            label: '刪除此使用者',
+            onClick: () => {
+              const delId = prof.id;
+              const delName = prof.name;
+              profileRegistry.profiles = profileRegistry.profiles.filter(p => p.id !== delId);
+              profileRegistry.activeProfileId = profileRegistry.profiles[0].id;
+              saveProfilesRegistry();
+              try {
+                if (delId !== 'prof_default') localStorage.removeItem(profileStorageKey(delId));
+              } catch (_) {}
+              applySerializedConfigToState(loadState(profileRegistry.activeProfileId));
+              setupAutoRefresh();
+              renderAll();
+              closeModal();
+              showToast(`已刪除使用者「${delName}」`);
+            }
+          });
+        }
+        footerBtns.push({
+          label: '儲存修改',
+          primary: true,
+          onClick: () => {
+            const name = document.getElementById('m-edit-prof-name').value.trim();
+            const role = document.getElementById('m-edit-prof-role').value.trim();
+            const color = document.getElementById('m-edit-prof-color-val').value || prof.color;
+            if (!name) {
+              showToast('使用者名稱不可為空白');
+              return;
+            }
+            prof.name = name;
+            prof.role = role;
+            prof.color = color;
+            saveProfilesRegistry();
+            persistState();
+            renderUserIdentityUI();
+            closeModal();
+            showToast('已更新使用者身分資訊');
+          }
+        });
+
+        openModal('編輯目前使用者身分', `
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">使用者名稱 *</label>
+              <input id="m-edit-prof-name" type="text" maxlength="16" value="${escapeHtml(prof.name)}" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">負責路線／備註</label>
+              <input id="m-edit-prof-role" type="text" maxlength="20" value="${escapeHtml(prof.role || '')}" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs cw-muted block">識別頭像色</label>
+              <div class="flex flex-wrap gap-2">${colorBtns}</div>
+              <input id="m-edit-prof-color-val" type="hidden" value="${escapeHtml(prof.color || PROFILE_COLORS[0])}" />
+            </div>
+          </div>
+        `, footerBtns);
+
+        modalBody.querySelectorAll('[data-pick-color]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('m-edit-prof-color-val').value = btn.dataset.pickColor;
+            modalBody.querySelectorAll('[data-pick-color]').forEach(b => {
+              const sel = b === btn;
+              b.classList.toggle('scale-110', sel);
+              b.classList.toggle('border-white', sel);
+              b.classList.toggle('border-transparent', !sel);
+              b.classList.toggle('opacity-75', !sel);
+            });
+          });
+        });
+      }
+
+      function exportCurrentProfileJson() {
+        const prof = getActiveProfile();
+        const payload = serializeUserConfig(state);
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = (prof.name || 'user').replace(/[\\/:*?"<>|\s]+/g, '_');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `cw-radar-${safeName}-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`已匯出「${prof.name}」的個人設定檔`);
+      }
+
+      function handleImportProfileFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.keywords) && !Array.isArray(parsed.sources))) {
+              showToast('設定檔格式不正確，請選擇由本系統匯出的 JSON 檔');
+              return;
+            }
+            parsed.isCustomProfile = true;
+            applySerializedConfigToState(parsed);
+            if (parsed.profileMeta && parsed.profileMeta.role) {
+              const prof = getActiveProfile();
+              if (!prof.role) prof.role = parsed.profileMeta.role;
+              saveProfilesRegistry();
+            }
+            persistState();
+            setupAutoRefresh();
+            renderAll();
+            showToast(`已成功匯入個人設定檔（${state.sources.length} 站 · ${state.keywords.length} 詞 · ${(state.reporters || []).length} 位記者）`);
+          } catch (_) {
+            showToast('無法解析 JSON 設定檔，請確認檔案未損毀');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function openFirebaseConfigModal() {
+        const cur = getFirebaseConfig() || { apiKey: '', authDomain: '', projectId: '', appId: '' };
+        openModal('設定 Firebase 雲端同步金鑰（Google 登入）', `
+          <div class="space-y-3">
+            <p class="text-xs cw-muted leading-relaxed">
+              將免費 Firebase 專案的 Web App 設定貼到下方，即可啟用 <strong>Google 帳號登入 ＋ 手機／電腦跨裝置自動同步</strong>（每位同事只會讀寫自己的個人清單）。部署上線時，也可直接寫入專案根目錄的 <code>firebase-config.js</code> 讓所有同事免設定直接使用。
+            </p>
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">apiKey *</label>
+              <input id="m-fb-apikey" type="text" value="${escapeHtml(cur.apiKey || '')}" placeholder="AIzaSy..." class="cw-input w-full rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">authDomain *</label>
+              <input id="m-fb-authdomain" type="text" value="${escapeHtml(cur.authDomain || '')}" placeholder="your-project.firebaseapp.com" class="cw-input w-full rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">projectId *</label>
+              <input id="m-fb-projectid" type="text" value="${escapeHtml(cur.projectId || '')}" placeholder="your-project-id" class="cw-input w-full rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs cw-muted block">appId（選填）</label>
+              <input id="m-fb-appid" type="text" value="${escapeHtml(cur.appId || '')}" placeholder="1:123456:web:abcdef" class="cw-input w-full rounded-xl px-3 py-2 text-xs font-mono" />
+            </div>
+          </div>
+        `, [
+          {
+            label: '清除本機金鑰',
+            onClick: () => {
+              try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (_) {}
+              cloudSync.configured = false;
+              cloudSync.status = 'unconfigured';
+              renderUserIdentityUI();
+              closeModal();
+              showToast('已清除本機儲存的 Firebase 金鑰');
+            }
+          },
+          { label: '取消', onClick: closeModal },
+          {
+            label: '儲存並啟用',
+            primary: true,
+            onClick: async () => {
+              const apiKey = document.getElementById('m-fb-apikey').value.trim();
+              const authDomain = document.getElementById('m-fb-authdomain').value.trim();
+              const projectId = document.getElementById('m-fb-projectid').value.trim();
+              const appId = document.getElementById('m-fb-appid').value.trim();
+              if (!apiKey || !authDomain || !projectId) {
+                showToast('請完整填寫 apiKey、authDomain 與 projectId');
+                return;
+              }
+              try {
+                localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ apiKey, authDomain, projectId, appId }));
+              } catch (_) {}
+              closeModal();
+              const ok = await ensureFirebaseInitialized();
+              renderUserIdentityUI();
+              showToast(ok ? 'Firebase 雲端同步已就緒，現在可用 Google 登入！' : '已儲存金鑰（請確認網路與 Firebase 設定）');
+            }
+          }
+        ]);
+      }
+
       function renderSettingsTab() {
+        renderUserIdentityUI();
+
         const intervals = [
           { mins: 15, label: '15 分鐘' },
           { mins: 30, label: '30 分鐘' },
@@ -6439,6 +7358,7 @@
 
       function renderAll() {
         applyTheme();
+        renderUserIdentityUI();
         renderHeader();
         renderTabsVisibility();
         renderNewsTab();
@@ -7213,8 +8133,24 @@
         }
       }
 
+      // ---- Multi-User & Cloud Event Listeners ----
+      document.getElementById('btn-user-switcher').addEventListener('click', openUserSwitcherModal);
+      document.getElementById('btn-add-profile').addEventListener('click', openAddProfileModal);
+      document.getElementById('btn-edit-profile').addEventListener('click', openEditProfileModal);
+      document.getElementById('btn-export-profile').addEventListener('click', exportCurrentProfileJson);
+      document.getElementById('btn-import-profile').addEventListener('click', () => {
+        const fileEl = document.getElementById('import-profile-file');
+        fileEl.value = '';
+        fileEl.click();
+      });
+      document.getElementById('import-profile-file').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleImportProfileFile(file);
+      });
+
       // ---- Init ----
       initPwaSupport();
+      ensureFirebaseInitialized();
       setupAutoRefresh();
       syncNews(false);
     })();

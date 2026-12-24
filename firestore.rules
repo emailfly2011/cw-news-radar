@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 嚴格隔離：每位登入者只能讀寫自己 Google UID 下的個人雷達設定檔
+    // （選用）若只想開放公司網域或特定 10 位以下同事，可取消下方 allowlist 註解：
+    function isAllowedUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+      // 若限公司網域，改成：
+      // && request.auth.token.email.matches('.*@cw\\.com\\.tw$');
+      // 或限特定 10 人名單，改成：
+      // && request.auth.token.email in ['colleague1@gmail.com', 'colleague2@gmail.com'];
+    }
+
+    match /users/{userId}/radar/{docId} {
+      allow read, write: if isAllowedUser() && request.auth.uid == userId;
+    }
+
+    // 預設拒絕其他所有集合存取
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

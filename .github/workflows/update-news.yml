@@ -1,0 +1,42 @@
+name: Update News Feed (Every 30 Minutes)
+
+on:
+  schedule:
+    # 每 30 分鐘自動抓取共用新聞池（UTC 時區；台灣時間整點與半點執行）
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cw-news-radar-crawl
+  cancel-in-progress: true
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest news from 28 public sources
+        run: node scripts/fetch-news.mjs
+
+      - name: Commit updated data/articles.json
+        run: |
+          git config user.name "cw-news-radar-bot"
+          git config user.email "cw-news-radar-bot@users.noreply.github.com"
+          if git diff --quiet data/articles.json; then
+            echo "No changes in data/articles.json"
+            exit 0
+          fi
+          git add data/articles.json
+          git commit -m "chore(data): refresh articles.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push

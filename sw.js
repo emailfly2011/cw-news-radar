@@ -1,8 +1,9 @@
-const CACHE_NAME = 'cw-news-radar-shell-v2-2';
+const CACHE_NAME = 'cw-news-radar-shell-v2-3';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './firebase-config.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
@@ -29,14 +30,29 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first for same-origin app shell so deployments take effect immediately,
-// with offline cache fallback for standalone PWA launch reliability.
+// Network-first for same-origin app shell & live /data/ JSON feeds so 30-min updates arrive immediately
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Live Scheme A news data (/data/*.json) -> strictly network-first, cache fallback when offline
+  if (url.pathname.includes('/data/')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./data/articles.json', copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./data/articles.json'))
+    );
+    return;
+  }
 
   // Navigation requests (index.html) -> Network first, cache fallback
   if (req.mode === 'navigate') {

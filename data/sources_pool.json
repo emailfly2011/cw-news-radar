@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "description": "共用爬蟲目標池（供 GitHub Actions 每 30 分鐘統一抓取公開媒體，輸出 data/articles.json；各使用者前端再依個人網站、關鍵字與記者清單進行獨立過濾）",
+  "retentionDays": 7,
+  "maxArticles": 1200,
+  "sources": [
+    {
+      "id": "s7",
+      "name": "食力 foodNEXT（產業動態）",
+      "domain": "foodnext.net",
+      "url": "https://www.foodnext.net/NEWS/INDUSTRY",
+      "rssUrls": [
+        "https://www.foodnext.net/rss"
+      ],
+      "gnewsQuery": "site:foodnext.net/news/industry",
+      "htmlFallback": true
+    },
+    {
+      "id": "s12",
+      "name": "未來流通研究所（餐飲情報）",
+      "domain": "mirai.com.tw",
+      "url": "https://www.mirai.com.tw/category/info/info-restaurant/",
+      "rssUrls": [
+        "https://www.mirai.com.tw/category/info/info-restaurant/feed/",
+        "https://www.mirai.com.tw/feed/"
+      ],
+      "gnewsQuery": "site:mirai.com.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s10",
+      "name": "Flavor 風格美食指南（飲食新訊）",
+      "domain": "flavornews.com.tw",
+      "url": "https://www.flavornews.com.tw/review/search/%E9%A3%B2%E9%A3%9F%E6%96%B0%E8%A8%8A",
+      "rssUrls": [],
+      "gnewsQuery": "site:flavornews.com.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s11",
+      "name": "名廚 MINGCHU（最新報導）",
+      "domain": "mingchu.io",
+      "url": "https://www.mingchu.io/latest/index",
+      "rssUrls": [],
+      "gnewsQuery": "site:mingchu.io",
+      "htmlFallback": true
+    },
+    {
+      "id": "s16",
+      "name": "Vogue Taiwan（美食）",
+      "domain": "vogue.com.tw",
+      "url": "https://www.vogue.com.tw/lifestyle/foods",
+      "rssUrls": [
+        "https://www.vogue.com.tw/feed/rss"
+      ],
+      "gnewsQuery": "site:vogue.com.tw/lifestyle",
+      "htmlFallback": true
+    },
+    {
+      "id": "s17",
+      "name": "Tatler Asia（Dining 餐飲）",
+      "domain": "tatlerasia.com",
+      "url": "https://www.tatlerasia.com/dining",
+      "rssUrls": [],
+      "gnewsQuery": "site:tatlerasia.com/dining",
+      "htmlFallback": true
+    },
+    {
+      "id": "s1",
+      "name": "TCFA 台灣連鎖暨加盟協會（分類 12）",
+      "domain": "tcfa.org.tw",
+      "url": "https://www.tcfa.org.tw/announce.asp?class=12",
+      "rssUrls": [],
+      "gnewsQuery": "site:tcfa.org.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s2",
+      "name": "TCFA 台灣連鎖暨加盟協會（分類 2）",
+      "domain": "tcfa.org.tw",
+      "url": "https://www.tcfa.org.tw/announce.asp?class=2",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s3",
+      "name": "TCFA 台灣連鎖暨加盟協會（分類 3）",
+      "domain": "tcfa.org.tw",
+      "url": "https://www.tcfa.org.tw/announce.asp?class=3",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s4",
+      "name": "TCFA 台灣連鎖暨加盟協會（分類 1）",
+      "domain": "tcfa.org.tw",
+      "url": "https://www.tcfa.org.tw/announce.asp?class=1",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s5",
+      "name": "TCFA 台灣連鎖暨加盟協會（分類 13）",
+      "domain": "tcfa.org.tw",
+      "url": "https://www.tcfa.org.tw/announce.asp?class=13",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s8",
+      "name": "網路溫度計 DailyView（熱門）",
+      "domain": "dailyview.tw",
+      "url": "https://dailyview.tw/popular",
+      "rssUrls": [],
+      "gnewsQuery": "site:dailyview.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s9",
+      "name": "網路溫度計 DailyView（總覽）",
+      "domain": "dailyview.tw",
+      "url": "https://dailyview.tw/history",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s6",
+      "name": "民報（專欄作者 hsuan）",
+      "domain": "peoplenews.tw",
+      "url": "https://www.peoplenews.tw/articles/author/hsuan",
+      "rssUrls": [],
+      "gnewsQuery": "site:peoplenews.tw 李孟璇",
+      "defaultAuthor": "李孟璇",
+      "htmlFallback": true
+    },
+    {
+      "id": "s13",
+      "name": "經濟日報（產業）",
+      "domain": "money.udn.com",
+      "url": "https://money.udn.com/money/cate/5591?from=edn_navibar",
+      "rssUrls": [
+        "https://money.udn.com/rssfeed/news/1001/5591?ch=money"
+      ],
+      "gnewsQuery": "site:money.udn.com/money/story",
+      "htmlFallback": true
+    },
+    {
+      "id": "s14",
+      "name": "經濟日報（證券）",
+      "domain": "money.udn.com",
+      "url": "https://money.udn.com/money/cate/5590?from=edn_navibar",
+      "rssUrls": [
+        "https://money.udn.com/rssfeed/news/1001/5590?ch=money"
+      ],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s15",
+      "name": "工商時報（產業）",
+      "domain": "ctee.com.tw",
+      "url": "https://www.ctee.com.tw/industry/i-prime",
+      "rssUrls": [],
+      "gnewsQuery": "site:ctee.com.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s18",
+      "name": "鉅亨網 Anue（台股）",
+      "domain": "news.cnyes.com",
+      "url": "https://news.cnyes.com/news/cat/tw_stock",
+      "cnyesCategory": "tw_stock",
+      "rssUrls": [],
+      "gnewsQuery": "site:news.cnyes.com",
+      "htmlFallback": false
+    },
+    {
+      "id": "s19",
+      "name": "鉅亨網 Anue（24H 即時）",
+      "domain": "news.cnyes.com",
+      "url": "https://news.cnyes.com/news/cat/news24h",
+      "cnyesCategory": "headline",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": false
+    },
+    {
+      "id": "s20",
+      "name": "Yahoo 奇摩財經",
+      "domain": "tw.news.yahoo.com",
+      "url": "https://tw.news.yahoo.com/finance",
+      "rssUrls": [
+        "https://tw.stock.yahoo.com/rss?category=tw-market",
+        "https://tw.news.yahoo.com/rss/finance"
+      ],
+      "gnewsQuery": "site:tw.news.yahoo.com 財經 OR 餐飲 OR 食品",
+      "htmlFallback": false
+    },
+    {
+      "id": "s21",
+      "name": "自由財經（策略）",
+      "domain": "ec.ltn.com.tw",
+      "url": "https://ec.ltn.com.tw/list/strategy",
+      "rssUrls": [
+        "https://news.ltn.com.tw/rss/business.xml"
+      ],
+      "gnewsQuery": "site:ec.ltn.com.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s22",
+      "name": "自由財經（即時）",
+      "domain": "ec.ltn.com.tw",
+      "url": "https://ec.ltn.com.tw/list/breakingnews",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s23",
+      "name": "自由財經（證券）",
+      "domain": "ec.ltn.com.tw",
+      "url": "https://ec.ltn.com.tw/list/securities",
+      "rssUrls": [],
+      "gnewsQuery": "",
+      "htmlFallback": true
+    },
+    {
+      "id": "s24",
+      "name": "聯合新聞網（產經）",
+      "domain": "udn.com",
+      "url": "https://udn.com/news/cate/2/6644#sub_7238",
+      "rssUrls": [
+        "https://udn.com/rssfeed/news/2/6644?ch=news"
+      ],
+      "gnewsQuery": "site:udn.com/news/story/7241 OR site:udn.com/news/story/7238",
+      "htmlFallback": false
+    },
+    {
+      "id": "s25",
+      "name": "聯合新聞網（股市）",
+      "domain": "udn.com",
+      "url": "https://udn.com/news/cate/2/6645",
+      "rssUrls": [
+        "https://udn.com/rssfeed/news/2/6645?ch=news"
+      ],
+      "gnewsQuery": "",
+      "htmlFallback": false
+    },
+    {
+      "id": "s26",
+      "name": "數位時代（最新文章）",
+      "domain": "bnext.com.tw",
+      "url": "https://www.bnext.com.tw/articles",
+      "rssUrls": [
+        "https://www.bnext.com.tw/rss"
+      ],
+      "gnewsQuery": "site:bnext.com.tw",
+      "htmlFallback": true
+    },
+    {
+      "id": "s27",
+      "name": "商業周刊",
+      "domain": "businessweekly.com.tw",
+      "url": "https://www.businessweekly.com.tw/channel/insight/0000000320",
+      "rssUrls": [],
+      "gnewsQuery": "site:businessweekly.com.tw",
+      "htmlFallback": false
+    },
+    {
+      "id": "s28",
+      "name": "今周刊",
+      "domain": "businesstoday.com.tw",
+      "url": "https://www.businesstoday.com.tw/",
+      "rssUrls": [],
+      "gnewsQuery": "site:businesstoday.com.tw",
+      "htmlFallback": false
+    }
+  ]
+}
