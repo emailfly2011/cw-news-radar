@@ -39,6 +39,7 @@
       --warn-bg: rgba(251, 191, 36, 0.14);
       --info-text: #7dd3fc;
       --info-bg: rgba(56, 189, 248, 0.14);
+      --grid-line: rgba(148, 163, 184, 0.12);
       --err-text: #f87171;
     }
 
@@ -66,6 +67,7 @@
       --warn-bg: rgba(180, 83, 9, 0.12);
       --info-text: #0369a1;
       --info-bg: rgba(14, 165, 233, 0.12);
+      --grid-line: rgba(24, 24, 27, 0.09);
       --err-text: #dc2626;
     }
 
@@ -385,6 +387,31 @@
       overflow: hidden;
     }
 
+    /* Lab Analytics Modules */
+    .cw-btn-active {
+      background-color: var(--cw-red-soft-bg);
+      color: var(--cw-red-soft-text);
+      border: 1px solid var(--cw-red-active);
+    }
+    .lab-bar-fill {
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lab-hm-cell {
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+      cursor: pointer;
+    }
+    .lab-hm-cell:hover {
+      transform: scale(1.06);
+      z-index: 2;
+    }
+    .lab-hm-cell.is-selected {
+      outline: 2px solid #f8fafc;
+      outline-offset: 1px;
+    }
+    #app-root[data-theme="light"] .lab-hm-cell.is-selected {
+      outline-color: #18181b;
+    }
+
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -662,6 +689,140 @@
             <div class="flex flex-wrap gap-2" id="settings-interval-options">
               <!-- Rendered by JS -->
             </div>
+          </div>
+        </div>
+
+        <!-- LAB CATEGORY: EXPERIMENTAL ANALYTICS MODULES 1~5 -->
+        <div class="pt-2 space-y-4">
+          <div class="cw-card glass-filter-wrap rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide shrink-0" style="background-color: var(--cw-red-active); color: #fff5f6;">
+                  LAB
+                </span>
+                <div class="min-w-0">
+                  <h2 class="text-base font-bold truncate">Lab｜統計分析模組（1～5）</h2>
+                  <p id="lab-summary-label" class="text-xs cw-muted truncate">實驗室功能 · 已開啟 5 / 5 個模組</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-lab-toggle-all" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+                  全部收合模組
+                </button>
+              </div>
+            </div>
+
+            <!-- Unified Frosted-Glass 5-Segment Time Slider -->
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="lab-time-range-bar" role="tablist" aria-label="Lab 統計分析時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+                <div class="glass-thumb-layer">
+                  <div id="lab-time-range-thumb" class="glass-thumb"></div>
+                </div>
+                <!-- Persistent buttons initialized once by JS -->
+              </div>
+            </div>
+
+            <!-- Per-Module 1~5 Toggle Pills -->
+            <div id="lab-module-toggles" class="flex flex-wrap items-center gap-1.5 pt-2 border-t cw-border">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- MODULE 1: Editorial KPI Pulse -->
+          <section id="lab-mod-1" class="cw-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold">模組 1｜編輯台關鍵指標總覽（KPI Pulse）</h3>
+                <p class="text-xs cw-muted">快速掌握本時段命中總量、聲量第一企業、最熱議題與最高產媒體</p>
+              </div>
+              <button type="button" data-lab-hide="1" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                收合
+              </button>
+            </div>
+            <div id="lab-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+          </section>
+
+          <!-- ROW: MODULE 2 (Keyword Ranking) + MODULE 3 (7-Day Trend) -->
+          <div id="lab-row-2-3" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- MODULE 2: Keyword Buzz Leaderboard -->
+            <section id="lab-mod-2" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-bold">模組 2｜關鍵字聲量排行榜（Top 8）</h3>
+                    <p class="text-xs cw-muted">按分組篩選本時段討論度最高的企業或議題，點擊長條看代表新聞</p>
+                  </div>
+                  <button type="button" data-lab-hide="2" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                    收合
+                  </button>
+                </div>
+                <div id="lab-rank-group-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+                <div id="lab-rank-bars" class="space-y-2.5"></div>
+              </div>
+              <div id="lab-rank-drill" class="text-xs cw-muted pt-2 border-t cw-border">
+                點擊任一長條可快速查看該關鍵字本時段代表新聞
+              </div>
+            </section>
+
+            <!-- MODULE 3: 7-Day Multi-Group Trend & Spike Detection -->
+            <section id="lab-mod-3" class="cw-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-bold">模組 3｜近 7 日分組聲量趨勢與異常突波</h3>
+                    <p class="text-xs cw-muted">自動比對近 7 日各分組新聞量並標示異常升溫日（🔥），可點擊圖例開關曲線</p>
+                  </div>
+                  <button type="button" data-lab-hide="3" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                    收合
+                  </button>
+                </div>
+                <div id="lab-trend-legend" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                <div id="lab-trend-chart-wrap" class="w-full overflow-x-auto"></div>
+              </div>
+              <div id="lab-trend-note" class="text-xs px-3 py-2 rounded-xl flex items-center justify-between gap-2" style="background: var(--warn-bg); color: var(--warn-text);"></div>
+            </section>
+          </div>
+
+          <!-- MODULE 4: Company × Issue Co-occurrence Heatmap -->
+          <section id="lab-mod-4" class="cw-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold">模組 4｜「企業 × 關鍵議題」交叉熱力圖（選題雷達）</h3>
+                <p class="text-xs cw-muted">找出同一篇新聞同時命中某企業與某議題的焦點交集；點任意亮格看對應報導</p>
+              </div>
+              <button type="button" data-lab-hide="4" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                收合
+              </button>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <div id="lab-heatmap-table" class="min-w-[540px]"></div>
+            </div>
+            <div id="lab-heatmap-detail" class="cw-elevated rounded-xl px-3.5 py-2.5 text-xs border cw-border">
+              <span class="cw-muted">點擊上方任一有數字的熱力方格，立即預覽該「企業 × 議題」的命中報導摘要</span>
+            </div>
+          </section>
+
+          <!-- MODULE 5: Media Source Yield & Silent Sites Checkup -->
+          <section id="lab-mod-5" class="cw-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold">模組 5｜追蹤媒體貢獻度與靜默站點健檢</h3>
+                <p class="text-xs cw-muted">檢視各網站分組命中佔比、最高產媒體排行，並自動列出近 7 天零命中站點</p>
+              </div>
+              <button type="button" data-lab-hide="5" class="cw-btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium shrink-0 cursor-pointer">
+                收合
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div id="lab-source-donut-wrap" class="md:col-span-5 flex items-center justify-center gap-4"></div>
+              <div id="lab-source-top-bars" class="md:col-span-7 space-y-2.5"></div>
+            </div>
+            <div id="lab-silent-checkup" class="pt-2 border-t cw-border flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+          </section>
+
+          <div id="lab-all-hidden-hint" class="hidden cw-card rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-semibold">Lab 統計分析模組目前皆已收合</p>
+            <p class="text-xs cw-muted">可點擊上方模組標籤（1～5）或「全部開啟模組」立即展開分析圖表。</p>
           </div>
         </div>
       </section>
@@ -1659,6 +1820,11 @@
               merged.appliedPresets.push(REPORTERS_ROSTER_17_V1);
             }
 
+            const defaultLab = { '1': true, '2': true, '3': true, '4': true, '5': true };
+            const savedLab = parsed.labModules && typeof parsed.labModules === 'object'
+              ? { ...defaultLab, ...parsed.labModules }
+              : defaultLab;
+
             return {
               theme: parsed.theme || 'dark',
               activeTab: 'news',
@@ -1680,6 +1846,11 @@
               repOnlyHits: false,
               expandedReporterIds: new Set(),
               expandedReporterGroups: new Set(),
+              labModules: savedLab,
+              labRankGroup: '',
+              labHiddenSeries: new Set(),
+              labSelectedHeatmapCell: null,
+              labShowAllSilent: false,
               syncIntervalMinutes: parsed.syncIntervalMinutes ?? 30,
               dataMode: parsed.dataMode || 'demo',
               customProxy: parsed.customProxy || '',
@@ -1723,6 +1894,11 @@
           repOnlyHits: false,
           expandedReporterIds: new Set(),
           expandedReporterGroups: new Set(),
+          labModules: { '1': true, '2': true, '3': true, '4': true, '5': true },
+          labRankGroup: '',
+          labHiddenSeries: new Set(),
+          labSelectedHeatmapCell: null,
+          labShowAllSilent: false,
           syncIntervalMinutes: 30,
           dataMode: 'demo',
           customProxy: '',
@@ -1758,6 +1934,7 @@
             sources: state.sources,
             keywords: state.keywords,
             reporters: state.reporters,
+            labModules: state.labModules,
             customGroups: state.customGroups,
             keywordGroupOrder: state.keywordGroupOrder,
             customSourceGroups: state.customSourceGroups,
@@ -2135,11 +2312,13 @@
           btn.addEventListener('click', () => {
             if (state.selectedRange !== r.key) {
               state.selectedRange = r.key;
+              state.labSelectedHeatmapCell = null;
               persistState();
               renderNewsTab();
               renderKeywordsTab();
               renderSourcesTab();
               renderReportersTab();
+              renderLabSection();
             }
           });
           bar.appendChild(btn);
@@ -2195,12 +2374,14 @@
             const targetRange = TIME_RANGES[idx];
             if (targetRange) {
               state.selectedRange = targetRange.key;
+              state.labSelectedHeatmapCell = null;
               persistState();
             }
             renderNewsTab();
             renderKeywordsTab();
             renderSourcesTab();
             renderReportersTab();
+            renderLabSection();
           }
         });
 
@@ -2213,6 +2394,7 @@
           renderKeywordsTab();
           renderSourcesTab();
           renderReportersTab();
+          renderLabSection();
         });
 
         initializedGlassSliders.add(barId);
@@ -5384,6 +5566,632 @@
         });
       }
 
+      // ---- Settings Lab: Analytics Modules 1~5 (Live Data Engine) ----
+      const LAB_MODULE_META = [
+        { id: '1', short: '1 KPI 總覽' },
+        { id: '2', short: '2 聲量排行' },
+        { id: '3', short: '3 7日趨勢' },
+        { id: '4', short: '4 交叉熱力圖' },
+        { id: '5', short: '5 媒體健檢' }
+      ];
+      const LAB_PALETTE = ['#e11d48', '#f59e0b', '#2dd4bf', '#38bdf8', '#a78bfa', '#fb7185', '#34d399', '#facc15'];
+
+      function labCountMap(items) {
+        const m = new Map();
+        for (const x of items) m.set(x, (m.get(x) || 0) + 1);
+        return m;
+      }
+
+      function labBuildTermGroupLookup() {
+        const termToGroup = new Map();
+        for (const kw of state.keywords) {
+          termToGroup.set(kw.term, ((kw.groupName || '未分類').trim() || '未分類'));
+        }
+        return termToGroup;
+      }
+
+      function labGetSourceGroupForArticle(article) {
+        for (const src of state.sources) {
+          const dom = extractDomain(src.urlOrDomain);
+          if (article.sourceName === src.name || (dom && article.sourceDomain === dom)) {
+            return (src.groupName || '未分類網站').trim() || '未分類網站';
+          }
+        }
+        return '其他來源';
+      }
+
+      function renderLabModule1(list, rangeObj, termToGroup) {
+        const gridEl = document.getElementById('lab-kpi-grid');
+        if (!gridEl) return;
+
+        const allGroups = getAllKeywordGroups();
+        const issueGroupName = allGroups.includes('關鍵議題') ? '關鍵議題' : (allGroups[allGroups.length - 1] || '');
+        const entTerms = [];
+        const issueTerms = [];
+        for (const a of list) {
+          for (const t of (a.matchedTerms || [])) {
+            const g = termToGroup.get(t) || '';
+            if (g === issueGroupName) issueTerms.push(t);
+            else entTerms.push(t);
+          }
+        }
+        const entCounts = labCountMap(entTerms);
+        const issCounts = labCountMap(issueTerms);
+        const srcCounts = labCountMap(list.map(a => a.sourceName));
+
+        const topEnt = Array.from(entCounts.entries()).sort((a, b) => b[1] - a[1])[0] || ['無', 0];
+        const topIss = Array.from(issCounts.entries()).sort((a, b) => b[1] - a[1])[0] || ['無', 0];
+        const topSrc = Array.from(srcCounts.entries()).sort((a, b) => b[1] - a[1])[0] || ['無', 0];
+        const repHitCount = list.filter(a => (a.matchedReporters || []).length > 0).length;
+
+        const cards = [
+          {
+            label: `${rangeObj.label}命中總數`,
+            value: `${list.length} 則`,
+            sub: repHitCount > 0 ? `含 ${repHitCount} 則追蹤記者文章` : '不重複計算（零重疊）',
+            accent: 'var(--cw-red-soft-text)'
+          },
+          {
+            label: '聲量第一企業',
+            value: topEnt[0],
+            sub: topEnt[1] > 0 ? `本時段共命中 ${topEnt[1]} 則新聞` : '本時段尚無企業命中',
+            accent: 'var(--text-main)'
+          },
+          {
+            label: '最熱門關鍵議題',
+            value: topIss[1] > 0 ? `#${topIss[0]}` : '無',
+            sub: topIss[1] > 0 ? `本時段共命中 ${topIss[1]} 則新聞` : '本時段尚無議題命中',
+            accent: 'var(--ok-text)'
+          },
+          {
+            label: '最高產追蹤媒體',
+            value: topSrc[0],
+            sub: topSrc[1] > 0 ? `貢獻 ${topSrc[1]} 則目標新聞` : '本時段尚無媒體命中',
+            accent: 'var(--warn-text)'
+          }
+        ];
+
+        gridEl.innerHTML = cards.map(c => `
+          <div class="cw-elevated rounded-xl p-3 border cw-border space-y-1">
+            <div class="text-xs cw-muted truncate">${escapeHtml(c.label)}</div>
+            <div class="text-base sm:text-lg font-extrabold truncate" style="color: ${c.accent};">${escapeHtml(c.value)}</div>
+            <div class="text-xs cw-muted truncate">${escapeHtml(c.sub)}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderLabModule2(list, termToGroup) {
+        const tabBox = document.getElementById('lab-rank-group-tabs');
+        const barsEl = document.getElementById('lab-rank-bars');
+        const drillEl = document.getElementById('lab-rank-drill');
+        if (!tabBox || !barsEl || !drillEl) return;
+
+        const groups = getAllKeywordGroups();
+        if (state.labRankGroup && !groups.includes(state.labRankGroup)) {
+          state.labRankGroup = '';
+        }
+        const tabs = [{ k: '', label: '全部分組' }, ...groups.map(g => ({ k: g, label: g }))];
+        tabBox.innerHTML = tabs.map(t => `
+          <button type="button" data-lab-rf="${escapeHtml(t.k)}"
+            class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer ${state.labRankGroup === t.k ? 'cw-btn-active' : 'cw-btn-secondary'}">
+            ${escapeHtml(t.label)}
+          </button>
+        `).join('');
+        tabBox.querySelectorAll('[data-lab-rf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.labRankGroup = btn.dataset.labRf;
+            renderLabModule2(list, termToGroup);
+          });
+        });
+
+        const counts = new Map();
+        const sampleArt = new Map();
+        for (const a of list) {
+          for (const t of (a.matchedTerms || [])) {
+            const g = termToGroup.get(t) || '未分類';
+            if (state.labRankGroup && g !== state.labRankGroup) continue;
+            counts.set(t, (counts.get(t) || 0) + 1);
+            if (!sampleArt.has(t)) sampleArt.set(t, a);
+          }
+        }
+
+        const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        const maxVal = top.length ? top[0][1] : 1;
+
+        if (!top.length) {
+          barsEl.innerHTML = `<p class="text-xs cw-muted py-6 text-center">本時段該分組尚無命中紀錄，可切換上方時段查看</p>`;
+          drillEl.innerHTML = '點擊任一長條可快速查看該關鍵字本時段代表新聞';
+          return;
+        }
+
+        barsEl.innerHTML = top.map(([term, cnt], i) => {
+          const pct = Math.max(12, Math.round((cnt / maxVal) * 100));
+          const barColor = i === 0 ? '#d60c17' : (i < 3 ? '#e11d48' : '#64748b');
+          return `
+            <button type="button" data-lab-rank-term="${escapeHtml(term)}" class="w-full text-left group cursor-pointer space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold flex items-center gap-1.5 min-w-0">
+                  <span class="inline-block w-4 text-center cw-muted shrink-0">${i + 1}</span>
+                  <span class="truncate">${escapeHtml(term)}</span>
+                </span>
+                <span class="font-mono cw-muted shrink-0">${cnt} 則</span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.14);">
+                <div class="lab-bar-fill h-full rounded-full" style="width: ${pct}%; background: ${barColor};"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        barsEl.querySelectorAll('[data-lab-rank-term]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const term = btn.dataset.labRankTerm;
+            const art = sampleArt.get(term);
+            if (!art) return;
+            drillEl.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span style="color: var(--cw-red-soft-text); font-weight: 700;">#${escapeHtml(term)}</span>
+                  <span class="cw-muted">代表新聞：</span>
+                  <strong style="color: var(--text-main);">${escapeHtml(art.sourceName)}</strong>｜${escapeHtml(art.title)}
+                </div>
+                <a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer"
+                   class="font-medium shrink-0 hover:underline" style="color: var(--cw-red-soft-text);">閱讀原文 ↗</a>
+              </div>
+            `;
+          });
+        });
+      }
+
+      function renderLabModule3(allEnriched) {
+        const legendEl = document.getElementById('lab-trend-legend');
+        const chartWrap = document.getElementById('lab-trend-chart-wrap');
+        const noteEl = document.getElementById('lab-trend-note');
+        if (!legendEl || !chartWrap || !noteEl) return;
+
+        const groups = getAllKeywordGroups().slice(0, 5);
+        const seriesMeta = groups.map((g, i) => ({
+          key: g,
+          label: g,
+          color: LAB_PALETTE[i % LAB_PALETTE.length]
+        }));
+
+        if (!state.labHiddenSeries) state.labHiddenSeries = new Set();
+
+        legendEl.innerHTML = seriesMeta.map(s => {
+          const on = !state.labHiddenSeries.has(s.key);
+          return `
+            <button type="button" data-lab-series="${escapeHtml(s.key)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full cursor-pointer transition"
+              style="background: ${on ? 'var(--bg-elevated)' : 'transparent'}; border: 1px solid ${on ? s.color : 'var(--border-subtle)'}; opacity: ${on ? 1 : 0.45};">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: ${s.color};"></span>
+              <span>${escapeHtml(s.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        legendEl.querySelectorAll('[data-lab-series]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.labSeries;
+            const visibleCount = seriesMeta.filter(s => !state.labHiddenSeries.has(s.key)).length;
+            if (!state.labHiddenSeries.has(k) && visibleCount > 1) {
+              state.labHiddenSeries.add(k);
+            } else {
+              state.labHiddenSeries.delete(k);
+            }
+            renderLabModule3(allEnriched);
+          });
+        });
+
+        // Build last 7 calendar days ending today
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today.getTime() - i * 24 * 60 * 60 * 1000);
+          const startTs = d.getTime();
+          const endTs = startTs + 24 * 60 * 60 * 1000;
+          const row = {
+            label: `${d.getMonth() + 1}/${d.getDate()}`,
+            startTs,
+            endTs,
+            counts: {},
+            total: 0
+          };
+          for (const s of seriesMeta) {
+            const cnt = allEnriched.filter(a =>
+              a.publishedAt >= startTs && a.publishedAt < endTs && (a.matchedGroups || []).includes(s.key)
+            ).length;
+            row.counts[s.key] = cnt;
+            row.total += cnt;
+          }
+          days.push(row);
+        }
+
+        // Detect spike day across active series
+        const activeSeries = seriesMeta.filter(s => !state.labHiddenSeries.has(s.key));
+        let maxY = 4;
+        for (const d of days) {
+          for (const s of activeSeries) {
+            if (d.counts[s.key] > maxY) maxY = d.counts[s.key];
+          }
+        }
+        maxY = Math.ceil(maxY / 2) * 2;
+        if (maxY < 4) maxY = 4;
+
+        let bestSpike = null;
+        for (const s of activeSeries) {
+          const vals = days.map(d => d.counts[s.key]);
+          const sum = vals.reduce((a, b) => a + b, 0);
+          const avg = sum / days.length;
+          if (avg <= 0) continue;
+          vals.forEach((v, idx) => {
+            const ratio = (v - avg) / avg;
+            if (v >= 2 && ratio >= 0.35 && (!bestSpike || ratio > bestSpike.ratio)) {
+              bestSpike = { dayIdx: idx, dayLabel: days[idx].label, group: s.label, val: v, pct: Math.round(ratio * 100), ratio };
+            }
+          });
+        }
+
+        const W = 480, H = 200, padL = 32, padR = 16, padT = 24, padB = 28;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const xAt = (i) => padL + (i / (days.length - 1)) * innerW;
+        const yAt = (v) => padT + innerH - (v / maxY) * innerH;
+
+        const tickStep = Math.max(1, Math.ceil(maxY / 4));
+        let gridSvg = '';
+        for (let tick = 0; tick <= maxY; tick += tickStep) {
+          const y = yAt(tick);
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid-line)" stroke-width="1" />`;
+          gridSvg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${tick}</text>`;
+        }
+
+        let xLabelsSvg = '';
+        days.forEach((d, i) => {
+          const x = xAt(i);
+          const isSpike = bestSpike && bestSpike.dayIdx === i;
+          xLabelsSvg += `<text x="${x}" y="${H - 6}" text-anchor="middle" fill="${isSpike ? '#fca5a5' : 'var(--text-muted)'}" font-size="11" font-weight="${isSpike ? '700' : '400'}">${d.label}</text>`;
+          if (isSpike) {
+            xLabelsSvg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + innerH}" stroke="rgba(214,12,23,0.4)" stroke-dasharray="3 3" />`;
+            xLabelsSvg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">🔥 爆量</text>`;
+          }
+        });
+
+        let linesSvg = '';
+        for (const s of activeSeries) {
+          const pts = days.map((d, i) => `${xAt(i)},${yAt(d.counts[s.key])}`).join(' ');
+          const areaPts = `${xAt(0)},${yAt(0)} ${pts} ${xAt(days.length - 1)},${yAt(0)}`;
+          linesSvg += `<polygon points="${areaPts}" fill="${s.color}" opacity="0.11" />`;
+          linesSvg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+          days.forEach((d, i) => {
+            const isSpike = bestSpike && bestSpike.dayIdx === i;
+            linesSvg += `<circle cx="${xAt(i)}" cy="${yAt(d.counts[s.key])}" r="${isSpike ? 4.5 : 3.2}" fill="${s.color}" stroke="var(--bg-card)" stroke-width="1.5"><title>${d.label} ${escapeHtml(s.label)}：${d.counts[s.key]} 則</title></circle>`;
+          });
+        }
+
+        chartWrap.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="近 7 日分組聲量趨勢折線圖">
+            ${gridSvg}
+            ${linesSvg}
+            ${xLabelsSvg}
+          </svg>
+        `;
+
+        if (bestSpike) {
+          noteEl.innerHTML = `<span>🔥 偵測到 ${escapeHtml(bestSpike.dayLabel)}「${escapeHtml(bestSpike.group)}」命中 ${bestSpike.val} 則，較 7 日均值高出 +${bestSpike.pct}%</span>`;
+        } else {
+          noteEl.innerHTML = `<span>📊 近 7 日各分組聲量走勢平穩，暫無明顯單日異常突波</span>`;
+        }
+      }
+
+      function renderLabModule4(list, allEnriched, termToGroup) {
+        const hmEl = document.getElementById('lab-heatmap-table');
+        const detailEl = document.getElementById('lab-heatmap-detail');
+        if (!hmEl || !detailEl) return;
+
+        const allGroups = getAllKeywordGroups();
+        const issueGroupName = allGroups.includes('關鍵議題') ? '關鍵議題' : (allGroups[allGroups.length - 1] || '');
+        const entTermsAll = state.keywords.filter(k => k.enabled && ((k.groupName || '未分類').trim() || '未分類') !== issueGroupName).map(k => k.term);
+        const issTermsAll = state.keywords.filter(k => k.enabled && ((k.groupName || '未分類').trim() || '未分類') === issueGroupName).map(k => k.term);
+
+        // Pick top 8 active entities & top 8 active issues prioritized by current range, then 7-day volume
+        const entScore = new Map();
+        const issScore = new Map();
+        for (const a of list) {
+          for (const t of (a.matchedTerms || [])) {
+            const g = termToGroup.get(t) || '';
+            if (g === issueGroupName) issScore.set(t, (issScore.get(t) || 0) + 10);
+            else entScore.set(t, (entScore.get(t) || 0) + 10);
+          }
+        }
+        for (const a of allEnriched) {
+          for (const t of (a.matchedTerms || [])) {
+            const g = termToGroup.get(t) || '';
+            if (g === issueGroupName) issScore.set(t, (issScore.get(t) || 0) + 1);
+            else entScore.set(t, (entScore.get(t) || 0) + 1);
+          }
+        }
+
+        const topEntities = [...new Set([...Array.from(entScore.entries()).sort((a, b) => b[1] - a[1]).map(x => x[0]), ...entTermsAll])].slice(0, 8);
+        const topIssues = [...new Set([...Array.from(issScore.entries()).sort((a, b) => b[1] - a[1]).map(x => x[0]), ...issTermsAll])].slice(0, 8);
+
+        if (!topEntities.length || !topIssues.length) {
+          hmEl.innerHTML = `<p class="text-xs cw-muted py-4 text-center">需至少啟用企業與議題關鍵字分組才能繪製交叉熱力圖。</p>`;
+          return;
+        }
+
+        const cellArticles = new Map();
+        let maxHit = 1;
+        for (const ent of topEntities) {
+          for (const iss of topIssues) {
+            const matched = list.filter(a => (a.matchedTerms || []).includes(ent) && (a.matchedTerms || []).includes(iss));
+            cellArticles.set(`${ent}|${iss}`, matched);
+            if (matched.length > maxHit) maxHit = matched.length;
+          }
+        }
+
+        const headerCols = topIssues.map(iss =>
+          `<div class="text-xs font-semibold text-center cw-muted py-1.5 truncate">${escapeHtml(iss)}</div>`
+        ).join('');
+
+        const rowsHtml = topEntities.map(ent => {
+          const cells = topIssues.map(iss => {
+            const key = `${ent}|${iss}`;
+            const hits = cellArticles.get(key) || [];
+            const cnt = hits.length;
+            const alpha = cnt === 0 ? 0 : (0.24 + (cnt / maxHit) * 0.66);
+            const bg = cnt === 0 ? 'var(--bg-elevated)' : `rgba(214, 12, 23, ${alpha.toFixed(2)})`;
+            const fg = cnt === 0 ? 'var(--text-subtle)' : '#ffffff';
+            const sel = state.labSelectedHeatmapCell === key ? 'is-selected' : '';
+            return `
+              <button type="button" data-lab-hm="${escapeHtml(key)}" class="lab-hm-cell ${sel} h-8 rounded-lg text-xs font-bold flex items-center justify-center border cw-border"
+                style="background: ${bg}; color: ${fg};" title="${escapeHtml(ent)} × ${escapeHtml(iss)}：${cnt} 則">
+                ${cnt > 0 ? cnt : '·'}
+              </button>
+            `;
+          }).join('');
+          return `
+            <div class="grid gap-1.5 items-center" style="grid-template-columns: 88px repeat(${topIssues.length}, minmax(0, 1fr));">
+              <div class="text-xs font-semibold truncate pr-1">${escapeHtml(ent)}</div>
+              ${cells}
+            </div>
+          `;
+        }).join('');
+
+        hmEl.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="grid gap-1.5 items-center" style="grid-template-columns: 88px repeat(${topIssues.length}, minmax(0, 1fr));">
+              <div class="text-xs cw-muted">企業 ＼ 議題</div>
+              ${headerCols}
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+
+        function updateHeatmapDetail(key) {
+          if (!key) {
+            detailEl.innerHTML = `<span class="cw-muted">點擊上方任一有數字的熱力方格，立即預覽該「企業 × 議題」的命中報導摘要</span>`;
+            return;
+          }
+          const [ent, iss] = key.split('|');
+          const hits = cellArticles.get(key) || [];
+          if (!hits.length) {
+            detailEl.innerHTML = `<span class="cw-muted">「<strong>${escapeHtml(ent)} × #${escapeHtml(iss)}</strong>」在本時段尚無同時命中的新聞。</span>`;
+          } else {
+            detailEl.innerHTML = `
+              <div class="space-y-1.5">
+                <div class="font-bold" style="color: var(--cw-red-soft-text);">🎯 選題焦點：${escapeHtml(ent)} × #${escapeHtml(iss)}（命中 ${hits.length} 則）</div>
+                ${hits.map(h => `
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0">• <strong style="color: var(--text-main);">${escapeHtml(h.sourceName)}</strong>（${formatRelativeTime(h.publishedAt)}）：${escapeHtml(h.title)}</div>
+                    <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="font-medium shrink-0 hover:underline" style="color: var(--cw-red-soft-text);">閱讀原文 ↗</a>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        }
+
+        updateHeatmapDetail(state.labSelectedHeatmapCell);
+
+        hmEl.querySelectorAll('[data-lab-hm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.labSelectedHeatmapCell = btn.dataset.labHm;
+            renderLabModule4(list, allEnriched, termToGroup);
+          });
+        });
+      }
+
+      function renderLabModule5(list, allEnriched) {
+        const donutWrap = document.getElementById('lab-source-donut-wrap');
+        const topBarsEl = document.getElementById('lab-source-top-bars');
+        const silentEl = document.getElementById('lab-silent-checkup');
+        if (!donutWrap || !topBarsEl || !silentEl) return;
+
+        const srcGroups = getAllSourceGroups();
+        const total = Math.max(1, list.length);
+        const groupCounts = srcGroups.map((g, i) => ({
+          name: g,
+          color: LAB_PALETTE[i % LAB_PALETTE.length],
+          count: list.filter(a => labGetSourceGroupForArticle(a) === g).length
+        }));
+
+        const R = 48, C = 2 * Math.PI * R;
+        let offset = 0;
+        const arcs = groupCounts.map(g => {
+          const frac = g.count / total;
+          const len = frac * C;
+          const seg = `<circle cx="64" cy="64" r="${R}" fill="none" stroke="${g.color}" stroke-width="18" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 64 64)" />`;
+          offset += len;
+          return seg;
+        }).join('');
+
+        donutWrap.innerHTML = `
+          <svg width="128" height="128" viewBox="0 0 128 128" class="shrink-0" role="img" aria-label="媒體分組貢獻比例">
+            <circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--bg-elevated)" stroke-width="18" />
+            ${arcs}
+            <text x="64" y="61" text-anchor="middle" fill="var(--text-main)" font-size="16" font-weight="800">${list.length}</text>
+            <text x="64" y="77" text-anchor="middle" fill="var(--text-muted)" font-size="11">總命中</text>
+          </svg>
+          <div class="space-y-1.5 text-xs min-w-0">
+            ${groupCounts.map(g => `
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${g.color};"></span>
+                <span class="truncate">${escapeHtml(g.name)}</span>
+                <span class="font-mono cw-muted shrink-0">${g.count} 則 (${list.length ? Math.round((g.count / total) * 100) : 0}%)</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const srcMap = labCountMap(list.map(a => a.sourceName));
+        const topSrc = Array.from(srcMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const maxSrc = topSrc.length ? topSrc[0][1] : 1;
+        topBarsEl.innerHTML = `
+          <div class="text-xs font-semibold cw-muted">最高產追蹤媒體 Top 5</div>
+          ${topSrc.length
+            ? topSrc.map(([name, cnt]) => `
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs gap-2">
+                    <span class="font-medium truncate">${escapeHtml(name)}</span>
+                    <span class="font-mono cw-muted shrink-0">${cnt} 則</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.14);">
+                    <div class="lab-bar-fill h-full rounded-full" style="width: ${Math.max(12, Math.round((cnt / maxSrc) * 100))}%; background: #2dd4bf;"></div>
+                  </div>
+                </div>
+              `).join('')
+            : `<p class="text-xs cw-muted py-4">本時段尚無命中媒體紀錄</p>`}
+        `;
+
+        // Real 7-day silent enabled sources checkup
+        const now = Date.now();
+        const weekArticles = allEnriched.filter(a => isArticleInRange(a.publishedAt, 'all', now));
+        const enabledSources = state.sources.filter(s => s.enabled);
+        const silentSources = enabledSources.filter(src => {
+          const dom = extractDomain(src.urlOrDomain);
+          return !weekArticles.some(a => a.sourceName === src.name || (dom && a.sourceDomain === dom));
+        });
+        const activeCount = enabledSources.length - silentSources.length;
+
+        const previewSilent = state.labShowAllSilent ? silentSources : silentSources.slice(0, 4);
+        const silentNames = previewSilent.map(s => escapeHtml(s.name)).join('、');
+        const moreCount = silentSources.length - previewSilent.length;
+
+        silentEl.innerHTML = `
+          <span class="cw-muted">站點健檢：近 7 天共 <strong style="color: var(--text-main);">${activeCount} / ${enabledSources.length} 站</strong> 有效命中目標關鍵字</span>
+          ${silentSources.length > 0
+            ? `<div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full font-medium" style="background: var(--warn-bg); color: var(--warn-text);">
+                  ⚠ ${silentSources.length} 站近 7 天 0 命中：${silentNames}${moreCount > 0 ? ` 等 +${moreCount} 站` : ''}
+                </span>
+                ${silentSources.length > 4
+                  ? `<button type="button" id="btn-lab-silent-expand" class="cw-btn-secondary px-2 py-1 rounded-lg text-xs cursor-pointer">${state.labShowAllSilent ? '收合名單' : '看全部'}</button>`
+                  : ''}
+              </div>`
+            : `<span class="px-2.5 py-1 rounded-full font-medium" style="background: var(--ok-bg); color: var(--ok-text);">✓ 所有已啟用站點近 7 天皆有命中</span>`}
+        `;
+
+        const silentToggleBtn = document.getElementById('btn-lab-silent-expand');
+        if (silentToggleBtn) {
+          silentToggleBtn.addEventListener('click', () => {
+            state.labShowAllSilent = !state.labShowAllSilent;
+            renderLabModule5(list, allEnriched);
+          });
+        }
+      }
+
+      function renderLabSection() {
+        initGlassTimeRangeSlider('lab-time-range-bar', 'lab-time-range-thumb');
+        if (!state.labModules || typeof state.labModules !== 'object') {
+          state.labModules = { '1': true, '2': true, '3': true, '4': true, '5': true };
+        }
+
+        const allEnriched = getEnrichedArticles();
+        const now = Date.now();
+        const rangeObj = getRangeObj(state.selectedRange);
+        const activeList = allEnriched.filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now));
+        const termToGroup = labBuildTermGroupLookup();
+
+        // Sync frosted-glass time slider counts
+        updateGlassTimeRangeSlider('lab-time-range-bar', 'lab-time-range-thumb', getRangeBucketCounts(allEnriched));
+
+        // Render Lab module 1~5 toggle pills
+        const enabledCount = LAB_MODULE_META.filter(m => state.labModules[m.id]).length;
+        const summaryEl = document.getElementById('lab-summary-label');
+        if (summaryEl) {
+          summaryEl.textContent = `實驗室功能 · 已開啟 ${enabledCount} / 5 個模組 · ${rangeObj.label}命中 ${activeList.length} 則`;
+        }
+
+        const toggleAllBtn = document.getElementById('btn-lab-toggle-all');
+        if (toggleAllBtn) {
+          const allOn = enabledCount === LAB_MODULE_META.length;
+          toggleAllBtn.textContent = allOn ? '全部收合模組' : '全部開啟模組';
+          toggleAllBtn.onclick = () => {
+            const nextVal = !allOn;
+            LAB_MODULE_META.forEach(m => { state.labModules[m.id] = nextVal; });
+            persistState();
+            renderLabSection();
+          };
+        }
+
+        const togglesEl = document.getElementById('lab-module-toggles');
+        if (togglesEl) {
+          togglesEl.innerHTML = LAB_MODULE_META.map(m => {
+            const on = Boolean(state.labModules[m.id]);
+            return `
+              <button type="button" data-lab-mod-toggle="${m.id}"
+                class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition ${on ? 'cw-btn-active' : 'cw-btn-secondary'}">
+                ${on ? '✓ ' : '＋ '}${escapeHtml(m.short)}
+              </button>
+            `;
+          }).join('');
+          togglesEl.querySelectorAll('[data-lab-mod-toggle]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.labModToggle;
+              state.labModules[id] = !state.labModules[id];
+              persistState();
+              renderLabSection();
+            });
+          });
+        }
+
+        // Bind per-card collapse buttons
+        document.querySelectorAll('[data-lab-hide]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.labHide;
+            state.labModules[id] = false;
+            persistState();
+            renderLabSection();
+          };
+        });
+
+        // Show/hide each module card + row container
+        LAB_MODULE_META.forEach(m => {
+          const el = document.getElementById('lab-mod-' + m.id);
+          if (el) el.classList.toggle('hidden', !state.labModules[m.id]);
+        });
+        const row23 = document.getElementById('lab-row-2-3');
+        if (row23) {
+          const has2 = Boolean(state.labModules['2']);
+          const has3 = Boolean(state.labModules['3']);
+          row23.classList.toggle('hidden', !has2 && !has3);
+          const m2 = document.getElementById('lab-mod-2');
+          const m3 = document.getElementById('lab-mod-3');
+          if (m2) m2.classList.toggle('lg:col-span-2', has2 && !has3);
+          if (m3) m3.classList.toggle('lg:col-span-2', has3 && !has2);
+        }
+        const emptyHint = document.getElementById('lab-all-hidden-hint');
+        if (emptyHint) emptyHint.classList.toggle('hidden', enabledCount > 0);
+
+        // Render active modules with live data
+        if (state.labModules['1']) renderLabModule1(activeList, rangeObj, termToGroup);
+        if (state.labModules['2']) renderLabModule2(activeList, termToGroup);
+        if (state.labModules['3']) renderLabModule3(allEnriched);
+        if (state.labModules['4']) renderLabModule4(activeList, allEnriched, termToGroup);
+        if (state.labModules['5']) renderLabModule5(activeList, allEnriched);
+      }
+
       function renderSettingsTab() {
         const intervals = [
           { mins: 15, label: '15 分鐘' },
@@ -5406,6 +6214,8 @@
             showToast(state.syncIntervalMinutes > 0 ? `已設為每 ${state.syncIntervalMinutes} 分鐘自動更新` : '已切換為僅手動更新');
           });
         });
+
+        renderLabSection();
       }
 
       function renderAll() {
