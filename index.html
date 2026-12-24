@@ -1077,7 +1077,10 @@
             </svg>
             <span>使用 Google 帳號登入</span>
           </button>
-          <p id="auth-gate-error" class="hidden text-xs text-center font-medium" style="color: var(--err-text);"></p>
+          <button id="btn-gate-google-redirect" type="button" class="hidden cw-btn-secondary w-full py-2 px-4 rounded-xl text-xs font-semibold cursor-pointer">
+            改用原視窗跳轉登入（免開彈窗）
+          </button>
+          <p id="auth-gate-error" class="hidden text-xs text-center font-medium leading-relaxed" style="color: var(--err-text);"></p>
           <p class="text-[11px] cw-muted text-center leading-relaxed">
             每位成員擁有獨立的關鍵字與追蹤清單，跨手機與電腦自動同步。<br />若由 LINE 或 Messenger 開啟，請先點「以預設瀏覽器開啟」再登入。
           </p>
@@ -3255,9 +3258,33 @@
         }, 800);
       }
 
+      function signInWithGoogleRedirectFallback() {
+        const errEl = document.getElementById('auth-gate-error');
+        if (!cloudSync.auth || !cloudSync.sdk) {
+          if (errEl) {
+            errEl.textContent = '登入服務載入中，請稍候 1 秒再試';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const { GoogleAuthProvider, signInWithRedirect } = cloudSync.sdk.authMod;
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        cloudSync.status = 'signing_in';
+        signInWithRedirect(cloudSync.auth, provider).catch((err) => {
+          cloudSync.status = 'ready';
+          if (errEl) {
+            errEl.textContent = `跳轉登入未完成：${(err && err.message) || '請改在瀏覽器允許彈出式視窗後再登入'}`;
+            errEl.classList.remove('hidden');
+          }
+        });
+      }
+
       function signInWithGoogleCloud() {
         const errEl = document.getElementById('auth-gate-error');
+        const redirectBtn = document.getElementById('btn-gate-google-redirect');
         if (errEl) errEl.classList.add('hidden');
+        if (redirectBtn) redirectBtn.classList.add('hidden');
 
         // CRITICAL for iOS Chrome / Safari (WebKit): NEVER await before signInWithPopup,
         // otherwise WebKit drops transient user activation and blocks the popup,
@@ -3293,9 +3320,19 @@
               if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
                 errEl.textContent = '已取消 Google 登入，請重新點擊按鈕登入';
               } else if (code === 'auth/popup-blocked') {
-                errEl.textContent = '手機瀏覽器封鎖了登入彈出視窗：請點「永遠顯示／允許彈出視窗」，再重新點擊登入（或改用 Safari 開啟）。';
+                const ua = navigator.userAgent || '';
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
+                const isSafari = /Safari/i.test(ua) && !/Chrome|CriOS|Edg|Firefox|FxiOS/i.test(ua);
+                if (isMobile) {
+                  errEl.textContent = '手機瀏覽器封鎖了登入彈出視窗：請點「永遠顯示／允許彈出視窗」，再重新點擊登入（或改用 Safari 開啟）。';
+                } else if (isSafari) {
+                  errEl.textContent = 'Safari 封鎖了登入彈出視窗：請點網址列右側的「已封鎖彈出式視窗」圖示（或上方選單「Safari → 針對此網站的設定 → 彈出式視窗 → 允許」），再重新點擊登入。';
+                } else {
+                  errEl.textContent = '瀏覽器封鎖了登入彈出視窗：請點網址列最右側的「已封鎖彈出式視窗」圖示並選擇「永遠允許」，再重新點擊登入；或改按上方「原視窗跳轉登入」。';
+                  if (redirectBtn) redirectBtn.classList.remove('hidden');
+                }
               } else if (code === 'auth/operation-not-supported-in-this-environment') {
-                errEl.textContent = '此內建瀏覽器不支援 Google 登入，請選擇「以預設瀏覽器（Safari／Chrome）開啟」後再登入。';
+                errEl.textContent = '此內建瀏覽器不支援 Google 登入，請選擇「以預設瀏覽器（Chrome／Safari）開啟」後再登入。';
               } else {
                 errEl.textContent = `登入未完成：${cloudSync.lastError}`;
               }
@@ -9312,6 +9349,7 @@
       });
 
       document.getElementById('btn-gate-google-signin').addEventListener('click', () => signInWithGoogleCloud());
+      document.getElementById('btn-gate-google-redirect').addEventListener('click', () => signInWithGoogleRedirectFallback());
       document.getElementById('btn-gate-disabled-signout').addEventListener('click', () => signOutGoogleCloud());
 
       let appBootstrapped = false;
