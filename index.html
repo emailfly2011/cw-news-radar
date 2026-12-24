@@ -738,6 +738,9 @@
               <button id="btn-account-sync-now" type="button" class="hidden cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
                 立即同步
               </button>
+              <button id="btn-load-default-presets" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" title="一鍵載入內建的 28 追蹤網站、125 關鍵字與 24 位記者清單">
+                ↻ 載入預設清單
+              </button>
               <button id="btn-export-profile" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
                 匯出設定
               </button>
@@ -2389,7 +2392,8 @@
           sourceGroupOrder: st.sourceGroupOrder,
           customReporterGroups: st.customReporterGroups,
           reporterGroupOrder: st.reporterGroupOrder,
-          appliedPresets: st.appliedPresets
+          appliedPresets: st.appliedPresets,
+          seededPresetV1: true
         };
       }
 
@@ -2449,6 +2453,32 @@
           customReporterGroups: [],
           reporterGroupOrder: [],
           appliedPresets: [...ALL_PRESET_IDS]
+        };
+      }
+
+      function buildFullDefaultPresetConfig() {
+        return {
+          schemaVersion: 2,
+          isCustomProfile: false,
+          theme: 'dark',
+          selectedRange: '0_1h',
+          syncIntervalMinutes: 30,
+          dataMode: state.dataMode,
+          customProxy: '',
+          sources: defaultSources(),
+          keywords: defaultKeywords(),
+          reporters: defaultReporters(),
+          labModules: { '1': true, '2': true, '3': true, '4': true },
+          labExpanded: false,
+          labModuleOrder: ['1', '2', '3', '4'],
+          customGroups: [],
+          keywordGroupOrder: [],
+          customSourceGroups: [],
+          sourceGroupOrder: [],
+          customReporterGroups: [],
+          reporterGroupOrder: [],
+          appliedPresets: [...ALL_PRESET_IDS],
+          seededPresetV1: true
         };
       }
 
@@ -2957,18 +2987,36 @@
           const ref = doc(cloudSync.db, 'users', cloudSync.user.uid, 'radar', 'config');
           const snap = await getDoc(ref);
           if (snap.exists()) {
-            const remoteData = snap.data();
-            applySerializedConfigToState(remoteData);
+            const remoteData = snap.data() || {};
+            const wasAccidentalEmptySeed =
+              !remoteData.seededPresetV1 &&
+              Array.isArray(remoteData.keywords) && remoteData.keywords.length === 0 &&
+              Array.isArray(remoteData.reporters) && remoteData.reporters.length === 0;
+
+            if (wasAccidentalEmptySeed) {
+              applySerializedConfigToState(buildFullDefaultPresetConfig());
+              persistState(true);
+              setupAutoRefresh();
+              renderAll();
+              await pushCloudConfig(true);
+              showToast('已自動匯入完整預設追蹤清單（28 站 · 125 關鍵字 · 24 位記者）');
+            } else {
+              applySerializedConfigToState(remoteData);
+              persistState(true);
+              setupAutoRefresh();
+              renderAll();
+              cloudSync.lastSyncedAt = Date.now();
+              cloudSync.status = 'signed_in';
+              if (!silent) showToast('已從 Google 雲端同步個人設定');
+            }
+          } else {
+            // First login for this Google user: seed cloud with full CommonWealth presets (28 sites, 125 keywords, 24 reporters)
+            applySerializedConfigToState(buildFullDefaultPresetConfig());
             persistState(true);
             setupAutoRefresh();
             renderAll();
-            cloudSync.lastSyncedAt = Date.now();
-            cloudSync.status = 'signed_in';
-            if (!silent) showToast('已從 Google 雲端同步個人設定');
-          } else {
-            // First login for this Google user: seed cloud with default config
             await pushCloudConfig(true);
-            if (!silent) showToast('已建立你的個人雲端設定空間');
+            showToast('已為您載入完整預設追蹤清單（28 站 · 125 關鍵字 · 24 位記者）');
           }
         } catch (err) {
           cloudSync.status = 'error';
@@ -8824,6 +8872,34 @@
       document.getElementById('btn-account-sync-now').addEventListener('click', () => pushCloudConfig(false));
       document.getElementById('btn-account-signout').addEventListener('click', () => signOutGoogleCloud());
       document.getElementById('btn-admin-refresh-users').addEventListener('click', () => refreshAdminUsersList());
+      document.getElementById('btn-load-default-presets').addEventListener('click', () => {
+        openModal('載入內建預設追蹤清單', `
+          <div class="space-y-2.5 text-xs leading-relaxed">
+            <p>將會把您目前帳號的清單載入為完整預設版本，並自動同步至您的 Google 雲端空間：</p>
+            <ul class="list-disc pl-5 space-y-1 cw-muted">
+              <li><strong class="text-white">28 個追蹤網站</strong>（含公開資訊觀測站上市／上櫃重大訊息）</li>
+              <li><strong class="text-white">125 筆關鍵字</strong>（餐飲重點企業 61 筆、食品重點企業 42 筆、關鍵議題 22 筆）</li>
+              <li><strong class="text-white">24 位記者名冊</strong>（5 個媒體專組）</li>
+            </ul>
+            <p class="cw-muted">※ 若您目前已有自訂修改，建議先按「匯出設定」備份後再載入。</p>
+          </div>
+        `, [
+          { label: '取消', onClick: closeModal },
+          {
+            label: '確認載入預設清單',
+            primary: true,
+            onClick: async () => {
+              closeModal();
+              applySerializedConfigToState(buildFullDefaultPresetConfig());
+              persistState(true);
+              setupAutoRefresh();
+              renderAll();
+              if (cloudSync.user) await pushCloudConfig(true);
+              showToast('已載入完整預設追蹤清單（28 站 · 125 關鍵字 · 24 位記者）');
+            }
+          }
+        ]);
+      });
       document.getElementById('btn-export-profile').addEventListener('click', exportCurrentProfileJson);
       document.getElementById('btn-import-profile').addEventListener('click', () => {
         const fileEl = document.getElementById('import-profile-file');
