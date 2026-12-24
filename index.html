@@ -472,6 +472,16 @@
       margin-right: auto;
       width: 100%;
     }
+    @keyframes gateShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .gate-shake {
+      animation: gateShake 0.34s ease;
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -918,6 +928,31 @@
             </section>
           </div>
         </div>
+
+        <!-- ACCESS KEY LOCK CARD (Bottom of Settings) -->
+        <div id="access-lock-card" class="cw-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+            </div>
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-sm font-bold">使用金鑰存取鎖</h2>
+                <span id="access-lock-status" class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background-color: var(--ok-bg); color: var(--ok-text);">
+                  ✓ 本裝置已解鎖
+                </span>
+              </div>
+              <p class="text-xs cw-muted leading-relaxed">
+                首次開啟此網址必須輸入正確的使用金鑰才可進入；本裝置通過驗證後即自動記住，離開共用電腦時可點右側立即上鎖。
+              </p>
+            </div>
+          </div>
+          <button id="btn-lock-app-now" type="button" class="cw-btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium shrink-0 cursor-pointer" style="color: var(--cw-red-soft-text);">
+            🔒 立即鎖定此裝置
+          </button>
+        </div>
       </section>
     </main>
 
@@ -959,8 +994,49 @@
       </div>
     </div>
 
+    <!-- First-Time Access Key Gate Overlay (Blocks unauthenticated visitors on new devices) -->
+    <div id="access-gate-overlay" class="fixed inset-0 z-[60] flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, rgba(200, 16, 46, 0.16), #11141b 60%);">
+      <div id="access-gate-card" class="cw-card rounded-3xl w-full max-w-sm p-6 sm:p-7 space-y-5 shadow-2xl" style="border-color: rgba(255,255,255,0.12);">
+        <div class="flex flex-col items-center text-center space-y-3">
+          <img id="access-gate-logo" alt="天下雜誌 CommonWealth Magazine" class="h-10 w-auto rounded-md shadow-sm hidden" style="border: 1px solid rgba(255,255,255,0.14);" />
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
+              🔒 內部限定存取
+            </div>
+            <h2 class="text-lg font-bold tracking-tight">天下新聞雷達</h2>
+            <p class="text-xs cw-muted leading-relaxed">
+              首次於此裝置使用，請輸入授權使用金鑰以解鎖進入（驗證後本裝置自動記住）。
+            </p>
+          </div>
+        </div>
+
+        <form id="access-gate-form" class="space-y-3" autocomplete="off">
+          <div class="relative">
+            <input
+              id="access-gate-input"
+              type="password"
+              inputmode="numeric"
+              maxlength="24"
+              placeholder="請輸入使用金鑰"
+              aria-label="使用金鑰"
+              class="cw-input w-full rounded-xl pl-3.5 pr-11 py-2.5 text-sm tracking-widest"
+            />
+            <button id="access-gate-toggle-vis" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg cw-muted hover:opacity-100 cursor-pointer" title="顯示或隱藏金鑰" aria-label="顯示或隱藏金鑰">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+          <p id="access-gate-error" class="hidden text-xs text-center font-medium" style="color: var(--err-text);"></p>
+          <button id="access-gate-submit" type="submit" class="cw-btn-primary w-full py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
+            驗證並解鎖進入
+          </button>
+        </form>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-16 md:bottom-6 right-4 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg" style="background-color: #222836; color: #f3f4f6; border: 1px solid #374151;"></div>
+    <div id="toast" class="hidden fixed bottom-16 md:bottom-6 right-4 z-[70] px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg" style="background-color: #222836; color: #f3f4f6; border: 1px solid #374151;"></div>
   </div>
 
   <script>
@@ -8212,11 +8288,198 @@
         if (file) handleImportProfileFile(file);
       });
 
+      // ---- First-Time Access Key Gate (Salted SHA-256, zero plaintext key in source) ----
+      const ACCESS_UNLOCK_KEY = 'cw_news_radar_access_unlock_v1';
+      const ACCESS_KEY_SALT = 'cw-radar-gate-2026::';
+      const ACCESS_KEY_HASH = '312e762e30b9efec16cbcca5ff7ba74c06fceae81a9590e65365b02598a36dc0';
+
+      function computeSaltedSha256(str) {
+        function rr(v, n) { return (v >>> n) | (v << (32 - n)); }
+        const utf8 = unescape(encodeURIComponent(String(str || '')));
+        const bitLen = utf8.length * 8;
+        const maxWord = Math.pow(2, 32);
+        const hash = [];
+        const k = [];
+        let pCount = 0;
+        const comp = {};
+        for (let c = 2; pCount < 64; c++) {
+          if (!comp[c]) {
+            for (let i = 0; i < 313; i += c) comp[i] = c;
+            hash[pCount] = (Math.pow(c, 0.5) * maxWord) | 0;
+            k[pCount++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+          }
+        }
+        let padded = utf8 + '\x80';
+        while (padded.length % 64 - 56) padded += '\x00';
+        const words = [];
+        for (let i = 0; i < padded.length; i++) {
+          words[i >> 2] |= padded.charCodeAt(i) << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = (bitLen / maxWord) | 0;
+        words[words.length] = bitLen;
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16);
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const t1 = hash[7]
+              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                  w[i - 16]
+                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                  + w[i - 7]
+                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+                ) | 0);
+            const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((t1 + t2) | 0);
+            hash[4] = (hash[4] + t1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        let hex = '';
+        for (let i = 0; i < 8; i++) {
+          for (let b = 3; b >= 0; b--) {
+            const byte = (hash[i] >> (b * 8)) & 255;
+            hex += (byte < 16 ? '0' : '') + byte.toString(16);
+          }
+        }
+        return hex;
+      }
+
+      let appBootstrapped = false;
+      function startAppOnce() {
+        if (appBootstrapped) return;
+        appBootstrapped = true;
+        initPwaSupport();
+        ensureFirebaseInitialized();
+        setupAutoRefresh();
+        syncNews(false);
+      }
+
+      function isDeviceUnlocked() {
+        try {
+          return localStorage.getItem(ACCESS_UNLOCK_KEY) === ACCESS_KEY_HASH;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function initAccessGate() {
+        const overlay = document.getElementById('access-gate-overlay');
+        const gateCard = document.getElementById('access-gate-card');
+        const gateLogo = document.getElementById('access-gate-logo');
+        const form = document.getElementById('access-gate-form');
+        const input = document.getElementById('access-gate-input');
+        const toggleVis = document.getElementById('access-gate-toggle-vis');
+        const errEl = document.getElementById('access-gate-error');
+        const lockBtn = document.getElementById('btn-lock-app-now');
+        const statusBadge = document.getElementById('access-lock-status');
+
+        // Reuse embedded CommonWealth logo from header without duplicating base64 payload
+        const headerLogo = document.querySelector('header img');
+        if (gateLogo && headerLogo && headerLogo.src) {
+          gateLogo.src = headerLogo.src;
+          gateLogo.classList.remove('hidden');
+        }
+
+        let failedCount = 0;
+        let lockedUntil = 0;
+
+        function showGate() {
+          overlay.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (input) {
+            input.value = '';
+            setTimeout(() => input.focus(), 60);
+          }
+          if (errEl) errEl.classList.add('hidden');
+        }
+
+        function hideGate() {
+          overlay.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (statusBadge) {
+            statusBadge.textContent = '✓ 本裝置已解鎖';
+          }
+        }
+
+        if (toggleVis && input) {
+          toggleVis.addEventListener('click', () => {
+            input.type = input.type === 'password' ? 'text' : 'password';
+            input.focus();
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const now = Date.now();
+            if (now < lockedUntil) {
+              const sec = Math.ceil((lockedUntil - now) / 1000);
+              errEl.textContent = `錯誤次數過多，請於 ${sec} 秒後再試`;
+              errEl.classList.remove('hidden');
+              return;
+            }
+            const candidate = (input.value || '').trim();
+            if (!candidate) {
+              errEl.textContent = '請輸入使用金鑰';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            const digest = computeSaltedSha256(ACCESS_KEY_SALT + candidate);
+            if (digest === ACCESS_KEY_HASH) {
+              failedCount = 0;
+              lockedUntil = 0;
+              try {
+                localStorage.setItem(ACCESS_UNLOCK_KEY, ACCESS_KEY_HASH);
+              } catch (_) {}
+              hideGate();
+              startAppOnce();
+              showToast('驗證成功，歡迎使用天下新聞雷達');
+            } else {
+              failedCount++;
+              if (failedCount >= 5) {
+                lockedUntil = Date.now() + 15000;
+                failedCount = 0;
+                errEl.textContent = '連續輸入錯誤，請 15 秒後再試';
+              } else {
+                errEl.textContent = '使用金鑰不正確，請重新輸入';
+              }
+              errEl.classList.remove('hidden');
+              gateCard.classList.remove('gate-shake');
+              void gateCard.offsetWidth;
+              gateCard.classList.add('gate-shake');
+              input.select();
+            }
+          });
+        }
+
+        if (lockBtn) {
+          lockBtn.addEventListener('click', () => {
+            try {
+              localStorage.removeItem(ACCESS_UNLOCK_KEY);
+            } catch (_) {}
+            showGate();
+            showToast('已重新鎖定此裝置，下次進入需重新輸入使用金鑰');
+          });
+        }
+
+        if (isDeviceUnlocked()) {
+          hideGate();
+          startAppOnce();
+        } else {
+          showGate();
+        }
+      }
+
       // ---- Init ----
-      initPwaSupport();
-      ensureFirebaseInitialized();
-      setupAutoRefresh();
-      syncNews(false);
+      applyTheme();
+      initAccessGate();
     })();
   </script>
 </body>
