@@ -37,6 +37,8 @@
       --ok-bg: rgba(52, 211, 153, 0.14);
       --warn-text: #fbbf24;
       --warn-bg: rgba(251, 191, 36, 0.14);
+      --info-text: #7dd3fc;
+      --info-bg: rgba(56, 189, 248, 0.14);
       --err-text: #f87171;
     }
 
@@ -62,6 +64,8 @@
       --ok-bg: rgba(5, 150, 105, 0.12);
       --warn-text: #b45309;
       --warn-bg: rgba(180, 83, 9, 0.12);
+      --info-text: #0369a1;
+      --info-bg: rgba(14, 165, 233, 0.12);
       --err-text: #dc2626;
     }
 
@@ -422,6 +426,7 @@
           <button data-nav="news" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">新聞追蹤</button>
           <button data-nav="keywords" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">關鍵字</button>
           <button data-nav="sources" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">追蹤網站</button>
+          <button data-nav="reporters" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">記者名冊</button>
           <button data-nav="settings" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition">設定與備份</button>
         </nav>
 
@@ -586,7 +591,54 @@
         </div>
       </section>
 
-      <!-- TAB 4: SETTINGS & BACKUP -->
+      <!-- TAB 4: REPORTERS ROSTER MANAGEMENT -->
+      <section id="tab-reporters" class="hidden space-y-4">
+        <div class="cw-card glass-filter-wrap rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold">記者名冊管理</h2>
+              <p id="rep-stats" class="text-xs cw-muted mt-0.5">已啟用 0 / 共 0 位記者 · 0 / 10 個分組</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-open-single-rep" type="button" class="cw-btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
+                ＋ 新增追蹤記者
+              </button>
+              <button id="btn-open-new-rep-group" type="button" class="cw-btn-secondary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
+                新增記者群組
+              </button>
+            </div>
+          </div>
+
+          <input id="rep-search-input" type="search" placeholder="搜尋記者姓名、指定媒體、主跑路線或分組名稱..." class="cw-input w-full rounded-xl px-3.5 py-2 text-sm" />
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="rep-time-range-bar" role="tablist" aria-label="記者文章時間範圍" class="glass-track flex-1 lg:flex-none lg:min-w-[468px]">
+                <div class="glass-thumb-layer">
+                  <div id="rep-time-range-thumb" class="glass-thumb"></div>
+                </div>
+                <!-- Persistent buttons initialized once by JS -->
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-rep-toggle-all-groups" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">
+                全部展開群組
+              </button>
+              <button id="btn-rep-only-hits" type="button" class="cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">
+                僅看有命中的文章 (0)
+              </button>
+              <button id="btn-rep-collapse-all" type="button" class="hidden cw-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">
+                全部收合預覽
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="rep-groups-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS & BACKUP -->
       <section id="tab-settings" class="hidden space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Theme Settings -->
@@ -617,7 +669,7 @@
 
     <!-- Mobile Bottom Navigation Bar -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 cw-surface border-t cw-border z-30">
-      <div class="grid grid-cols-4 h-14">
+      <div class="grid grid-cols-5 h-14">
         <button data-nav="news" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3l-1.67 1.67L18.67 3 17 4.67 15.33 3l-1.66 1.67L12 3l-1.67 1.67L8.67 3 7 4.67 5.33 3 3.67 4.67 2 3v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3zM11 19H4v-6h7v6zm9 0h-7v-2h7v2zm0-4h-7v-2h7v2zm0-4H4V8h16v3z"/></svg>
           <span>新聞</span>
@@ -629,6 +681,10 @@
         <button data-nav="sources" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
           <span>網站</span>
+        </button>
+        <button data-nav="reporters" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          <span>記者</span>
         </button>
         <button data-nav="settings" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0 0 14.4 2h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
@@ -787,7 +843,203 @@
         return out;
       }
 
-      // Rich realistic CommonWealth editorial dataset spanning 15m -> 6 days ago
+      // 17 Verified Active Taiwan F&B / Food / Retail Journalists (3 Groups)
+      function defaultReporters() {
+        return [
+          // 組別 1：財經日報・餐飲與食品主力線
+          {
+            id: 'rep_1',
+            name: '嚴雅芳',
+            siteName: '經濟日報',
+            siteDomain: 'money.udn.com',
+            authorUrl: '',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'all',
+            beatNote: '王品、瓦城、饗賓 IPO、全家餐飲、揚秦、六角、王座、餐飲攻美出海',
+            enabled: true
+          },
+          {
+            id: 'rep_2',
+            name: '黃淑惠',
+            siteName: '經濟日報',
+            siteDomain: 'money.udn.com',
+            authorUrl: '',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'all',
+            beatNote: '瓦城財報與定價、饗賓上市、王品兩岸展店',
+            enabled: true
+          },
+          {
+            id: 'rep_3',
+            name: '姚舜',
+            siteName: '工商時報',
+            siteDomain: 'ctee.com.tw',
+            authorUrl: 'https://www.ctee.com.tw/reporter/60156',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'all',
+            beatNote: '台灣資深觀光餐飲線，八方雲集出海、橘焱胡同、摩斯、食品展與飯店餐飲',
+            enabled: true
+          },
+          {
+            id: 'rep_4',
+            name: '李麗滿',
+            siteName: '工商時報',
+            siteDomain: 'ctee.com.tw',
+            authorUrl: 'https://www.ctee.com.tw/reporter/60161',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'kw',
+            beatNote: '統一、超商雙雄、百貨餐飲與零售流通',
+            enabled: true
+          },
+          {
+            id: 'rep_5',
+            name: '楊雅民',
+            siteName: '自由財經',
+            siteDomain: 'ec.ltn.com.tw',
+            authorUrl: '',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'all',
+            beatNote: '王品、瓦城、八方雲集、六角、築間、豆府、聯發國際營收與食品大廠',
+            enabled: true
+          },
+          {
+            id: 'rep_6',
+            name: '王莞甯',
+            siteName: '鉅亨網 Anue',
+            siteDomain: 'news.cnyes.com',
+            authorUrl: '',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'kw',
+            beatNote: '統一超、王品、六角、外送平台與台灣內需消費股',
+            enabled: true
+          },
+          {
+            id: 'rep_7',
+            name: '張欽發',
+            siteName: '鉅亨網 Anue',
+            siteDomain: 'news.cnyes.com',
+            authorUrl: '',
+            groupName: '財經日報・餐飲與食品主力線',
+            rule: 'kw',
+            beatNote: '統一集團、食品傳產與台股動態',
+            enabled: true
+          },
+          // 組別 2：產業深度與餐飲專媒
+          {
+            id: 'rep_8',
+            name: '李孟璇',
+            siteName: '民報',
+            siteDomain: 'peoplenews.tw',
+            authorUrl: 'https://www.peoplenews.tw/articles/author/hsuan',
+            groupName: '產業深度與餐飲專媒',
+            rule: 'all',
+            beatNote: '企業轉型、新事業布局與公司治理深度系列報導（作者專頁 hsuan）',
+            enabled: true
+          },
+          {
+            id: 'rep_9',
+            name: '林美欣',
+            siteName: '數位時代',
+            siteDomain: 'bnext.com.tw',
+            authorUrl: 'https://www.bnext.com.tw/author/3127',
+            groupName: '產業深度與餐飲專媒',
+            rule: 'all',
+            beatNote: '新零售、連鎖餐飲智慧物流、路易莎等商業模式拆解',
+            enabled: true
+          },
+          {
+            id: 'rep_10',
+            name: '商社男',
+            siteName: '數位時代專欄',
+            siteDomain: 'bnext.com.tw',
+            authorUrl: 'https://www.bnext.com.tw/author/3421',
+            groupName: '產業深度與餐飲專媒',
+            rule: 'all',
+            beatNote: '台日餐飲消費流通、統一／7-ELEVEN、加工食品與食材供應鏈',
+            enabled: true
+          },
+          {
+            id: 'rep_11',
+            name: '林玉婷',
+            siteName: '食力 foodNEXT',
+            siteDomain: 'foodnext.net',
+            authorUrl: '',
+            groupName: '產業深度與餐飲專媒',
+            rule: 'all',
+            beatNote: '食力總編輯，食品永續、零售通路飲食策略、蔬食與產業趨勢',
+            enabled: true
+          },
+          {
+            id: 'rep_12',
+            name: '鍾雨璉',
+            siteName: '食力 foodNEXT',
+            siteDomain: 'foodnext.net',
+            authorUrl: '',
+            groupName: '產業深度與餐飲專媒',
+            rule: 'all',
+            beatNote: '餐飲數位轉型、AI 智慧廚房、餐飲與食品品牌行銷',
+            enabled: true
+          },
+          {
+            id: 'rep_13',
+            name: '洪卉琳',
+            siteName: '名廚 MINGCHU',
+            siteDomain: 'mingchu.io',
+            authorUrl: 'https://www.mingchu.io/author/index/11',
+            groupName: '產業深度與餐飲專媒',
+            rule: 'all',
+            beatNote: '高端餐飲、餐酒、烘焙與主廚人物專訪',
+            enabled: true
+          },
+          // 組別 3：綜合媒體・生活美食與即時快訊
+          {
+            id: 'rep_14',
+            name: '林海',
+            siteName: '聯合報',
+            siteDomain: 'udn.com',
+            authorUrl: '',
+            groupName: '綜合媒體・生活美食與即時快訊',
+            rule: 'kw',
+            beatNote: '王品兩岸展店與接班、飯店餐飲營運策略',
+            enabled: true
+          },
+          {
+            id: 'rep_15',
+            name: '高婉珮',
+            siteName: '聯合報',
+            siteDomain: 'udn.com',
+            authorUrl: '',
+            groupName: '綜合媒體・生活美食與即時快訊',
+            rule: 'kw',
+            beatNote: '王品新品牌／中餐開幕、餐飲行銷活動',
+            enabled: true
+          },
+          {
+            id: 'rep_16',
+            name: '陳睿中',
+            siteName: '聯合報',
+            siteDomain: 'udn.com',
+            authorUrl: '',
+            groupName: '綜合媒體・生活美食與即時快訊',
+            rule: 'kw',
+            beatNote: '乾杯新品牌、連鎖餐飲展店、百貨美食開幕快訊',
+            enabled: true
+          },
+          {
+            id: 'rep_17',
+            name: '江明晏',
+            siteName: '不限網站',
+            siteDomain: '',
+            authorUrl: '',
+            groupName: '綜合媒體・生活美食與即時快訊',
+            rule: 'kw',
+            beatNote: '中央社消費餐飲即時新聞（經濟／聯合／Yahoo 跨站轉載比對）',
+            enabled: true
+          }
+        ];
+      }
+
+      // Rich realistic CommonWealth editorial dataset spanning 14m -> 5 days ago
       function buildSampleArticles() {
         const now = Date.now();
         const min = 60 * 1000;
@@ -800,6 +1052,7 @@
             summary: '餐飲龍頭今年持續展店並強化石二鍋與頂級自助餐雙引擎布局，觀察內需聚餐與會員經濟成營收關鍵。',
             sourceName: '未來流通研究所（餐飲情報）',
             sourceDomain: 'mirai.com.tw',
+            author: '',
             url: 'https://www.mirai.com.tw/category/info/info-restaurant/',
             ago: 14 * min
           },
@@ -808,6 +1061,7 @@
             summary: '面對租金與原物料漲價壓力，台灣連鎖品牌透過併購整合與二代接班轉型加速出海，搶攻海外外銷市場。',
             sourceName: '食力 foodNEXT（產業動態）',
             sourceDomain: 'foodnext.net',
+            author: '林玉婷',
             url: 'https://www.foodnext.net/NEWS/INDUSTRY',
             ago: 26 * min
           },
@@ -816,6 +1070,7 @@
             summary: '食品龍頭加速導入智慧工廠與食安溯源系統，桂冠與佳格同步加碼高蛋白與機能營養品布局。',
             sourceName: '經濟日報（產業）',
             sourceDomain: 'money.udn.com',
+            author: '嚴雅芳',
             url: 'https://money.udn.com/money/cate/5591?from=edn_navibar',
             ago: 32 * min
           },
@@ -824,15 +1079,26 @@
             summary: '台灣手搖飲市場邁入精細化經營，品牌以自動萃茶機與單店高坪效搶攻年輕族群與海外授權商機。',
             sourceName: '網路溫度計 DailyView（熱門）',
             sourceDomain: 'dailyview.tw',
+            author: '',
             url: 'https://dailyview.tw/popular',
             ago: 48 * min
+          },
+          {
+            title: '獨家專訪：商場美食街抽成結構洗牌，2027 年複合式生活型態店面成招租新王牌',
+            summary: '記者嚴雅芳／台北即時報導：深入拆解大型購物中心餐飲樓層坪效與租金抽成談判新趨勢（示範「全抓文章」未命中企業關鍵字之獨家深度報導）。',
+            sourceName: '經濟日報（產業）',
+            sourceDomain: 'money.udn.com',
+            author: '嚴雅芳',
+            url: 'https://money.udn.com/money/cate/5591?from=edn_navibar',
+            ago: 52 * min
           },
           {
             title: '早餐連鎖大戰開打：揚秦麥味登、QBurger、拉亞漢堡與早安美芝城比拚早午餐轉型',
             summary: '結合 App 預點與中央廚房供應鏈，連鎖早餐品牌切入全時段餐飲並加速跨足炸雞與咖啡品類。',
             sourceName: '工商時報（產業）',
             sourceDomain: 'ctee.com.tw',
-            url: 'https://www.ctee.com.tw/industry/i-prime',
+            author: '姚舜',
+            url: 'https://www.ctee.com.tw/reporter/60156',
             ago: 1.7 * hr
           },
           {
@@ -840,6 +1106,7 @@
             summary: '台灣連鎖暨加盟協會彙整連鎖品牌營運指標，點出跨界聯名與多角化展店已成品牌抗通膨核心策略。',
             sourceName: 'TCFA 台灣連鎖暨加盟協會（分類 12）',
             sourceDomain: 'tcfa.org.tw',
+            author: '',
             url: 'https://www.tcfa.org.tw/announce.asp?class=12',
             ago: 2.3 * hr
           },
@@ -848,6 +1115,7 @@
             summary: '農畜與油脂食品大廠積極拓展即食調理包與寵物食品新事業，台畜與元家同步搶攻年菜預購商機。',
             sourceName: '鉅亨網 Anue（台股）',
             sourceDomain: 'news.cnyes.com',
+            author: '張欽發',
             url: 'https://news.cnyes.com/news/cat/tw_stock',
             ago: 3.1 * hr
           },
@@ -856,6 +1124,7 @@
             summary: '餐飲業呈現兩極化發展，未能跟上數位轉型或不堪成本壓力的店家陸續關店甚至倒閉，集團型業者則逆勢擴張。',
             sourceName: '自由財經（即時）',
             sourceDomain: 'ec.ltn.com.tw',
+            author: '楊雅民',
             url: 'https://ec.ltn.com.tw/list/breakingnews',
             ago: 3.6 * hr
           },
@@ -864,30 +1133,61 @@
             summary: '隨著國內店數趨於飽和，豆府、六角、王座與全家餐飲大戶屋紛紛評估北美與東南亞市場擴張策略。',
             sourceName: '聯合新聞網（產經）',
             sourceDomain: 'udn.com',
+            author: '林海',
             url: 'https://udn.com/news/cate/2/6644#sub_7238',
             ago: 4.5 * hr
+          },
+          {
+            title: '饗賓上市前業績發表會看旺內需聚餐，瓦城優化菜單結構因應原物料漲價',
+            summary: '記者黃淑惠／台北報導：餐飲指標股陸續釋出明年展店目標與海外佈局進度，法人看好高客單價品牌獲利彈性。',
+            sourceName: '經濟日報（證券）',
+            sourceDomain: 'money.udn.com',
+            author: '黃淑惠',
+            url: 'https://money.udn.com/money/cate/5590?from=edn_navibar',
+            ago: 5.2 * hr
           },
           {
             title: '高端餐飲新動向：初魚、豊漁、橘色與欣葉拓點策略，名廚跨界合作新品牌開幕引話題',
             summary: '預約制無菜單與精緻鍋物持續吸引高消費客群，品牌同步探索代理引進海外名店與外銷冷凍料理包。',
             sourceName: '名廚 MINGCHU（最新報導）',
             sourceDomain: 'mingchu.io',
-            url: 'https://www.mingchu.io/latest/index',
+            author: '洪卉琳',
+            url: 'https://www.mingchu.io/author/index/11',
             ago: 7.2 * hr
+          },
+          {
+            title: '統一超商攜手百貨餐飲強化鮮食聯名，零售流通雙引擎帶動單店來客成長',
+            summary: '工商時報記者李麗滿報導：統一集團整合零售與餐飲會員點數生態圈，積極放大跨通路消費綜效。',
+            sourceName: '工商時報（產業）',
+            sourceDomain: 'ctee.com.tw',
+            author: '李麗滿',
+            url: 'https://www.ctee.com.tw/reporter/60161',
+            ago: 9.1 * hr
           },
           {
             title: '路易莎、星巴克與 85度C 正面交鋒，平價精品咖啡 cafein 與多那之如何靠聯名突圍？',
             summary: '面對咖啡豆原物料波動，連鎖品牌透過烘焙餐食與黑卡會員方案拉升客單價與回訪率。',
             sourceName: '數位時代（最新文章）',
             sourceDomain: 'bnext.com.tw',
-            url: 'https://www.bnext.com.tw/articles',
+            author: '林美欣',
+            url: 'https://www.bnext.com.tw/author/3127',
             ago: 11.5 * hr
           },
           {
+            title: '商社男專欄：日本超商自有品牌熟食演進史，對台灣即食通路的三大啟示',
+            summary: '從冷鏈配送密度到單人經濟包裝設計，剖析日本食品流通業如何把毛利率推上新高（示範「全抓文章」專欄直收）。',
+            sourceName: '數位時代（最新文章）',
+            sourceDomain: 'bnext.com.tw',
+            author: '商社男',
+            url: 'https://www.bnext.com.tw/author/3421',
+            ago: 13.4 * hr
+          },
+          {
             title: '飲料大廠突圍戰：黑松、金車、維他露與味全搶攻無糖茶與機能飲，天仁與鮮活果汁看旺通路需求',
-            summary: '隨消費者健康意識抬頭，愛之味、泰山與德記推出減糖新品，杜老爺與皇家可口冰品線亦擴大跨季行銷。',
+            summary: '中央社記者江明晏報導：隨消費者健康意識抬頭，愛之味、泰山與德記推出減糖新品，杜老爺與皇家可口冰品線亦擴大跨季行銷。',
             sourceName: 'Yahoo 奇摩財經',
             sourceDomain: 'tw.news.yahoo.com',
+            author: '江明晏',
             url: 'https://tw.news.yahoo.com/finance',
             ago: 15.8 * hr
           },
@@ -896,23 +1196,44 @@
             summary: '風格餐飲結合微醺體驗與社群打卡話題，胡同燒肉與雞湯大叔同步端出聯名新菜單。',
             sourceName: 'Flavor 風格美食指南（飲食新訊）',
             sourceDomain: 'flavornews.com.tw',
+            author: '',
             url: 'https://www.flavornews.com.tw/review/search/%E9%A3%B2%E9%A3%9F%E6%96%B0%E8%A8%8A',
             ago: 19.4 * hr
+          },
+          {
+            title: 'AI 智慧廚房落地實戰：連鎖餐飲如何導入自動炒菜機與備料預測對抗缺工？',
+            summary: '食力記者鍾雨璉實地走訪中央廚房與智慧門市，拆解王品、六角與豆府的數位轉型投資報酬率。',
+            sourceName: '食力 foodNEXT（產業動態）',
+            sourceDomain: 'foodnext.net',
+            author: '鍾雨璉',
+            url: 'https://www.foodnext.net/NEWS/INDUSTRY',
+            ago: 21.0 * hr
           },
           {
             title: '爭鮮、藏壽司、壽司郎迴轉壽司三強鼎立，築間與錢都搶進個人鍋物夜間經濟',
             summary: '餐飲業者分析日料與鍋物為台灣剛性需求最高兩大賽道，新天地與御嵿則聚焦婚宴與大型聚餐轉型。',
             sourceName: 'Vogue Taiwan（美食）',
             sourceDomain: 'vogue.com.tw',
+            author: '',
             url: 'https://www.vogue.com.tw/lifestyle/foods',
             ago: 2.1 * day
           },
           {
+            title: '王品旗下夏慕尼與中餐新品牌接力開幕，乾杯同步拓點搶攻百貨聚餐旺季',
+            summary: '聯合報記者高婉珮、陳睿中綜合報導：歲末年終聚餐需求暢旺，連鎖餐飲品牌接連端出季節限定套餐衝刺業績。',
+            sourceName: '聯合新聞網（產經）',
+            sourceDomain: 'udn.com',
+            author: '高婉珮、陳睿中',
+            url: 'https://udn.com/news/cate/2/6644#sub_7238',
+            ago: 2.4 * day
+          },
+          {
             title: '烘焙原料與伴手禮景氣回溫：南僑、德麥與開元看旺節慶檔期，新東陽與郭元益強化外銷電商',
-            summary: '法人關注生合益生菌與宏亞巧克力產品線毛利提升，華元與中華食於量販通路市占穩健成長。',
-            sourceName: '經濟日報（證券）',
-            sourceDomain: 'money.udn.com',
-            url: 'https://money.udn.com/money/cate/5590?from=edn_navibar',
+            summary: '鉅亨網記者王莞甯報導：法人關注生合益生菌與宏亞巧克力產品線毛利提升，華元與中華食於量販通路市占穩健成長。',
+            sourceName: '鉅亨網 Anue（24H 即時）',
+            sourceDomain: 'news.cnyes.com',
+            author: '王莞甯',
+            url: 'https://news.cnyes.com/news/cat/news24h',
             ago: 2.8 * day
           },
           {
@@ -920,14 +1241,16 @@
             summary: '速食與美式連鎖品牌透過限定聯名與數位優惠券提高轉化率，達美樂與繼光香香雞也同步推出新品。',
             sourceName: '自由財經（策略）',
             sourceDomain: 'ec.ltn.com.tw',
+            author: '楊雅民',
             url: 'https://ec.ltn.com.tw/list/strategy',
             ago: 3.3 * day
           },
           {
             title: '專欄觀察：從摩斯、三商到海霸王，台灣老牌餐飲食品集團的二代接班與多角化轉型路',
-            summary: '走過原物料漲價與商圈轉移，本土餐飲與食品企業如何用新品牌與併購重塑成長曲線？',
+            summary: '作者李孟璇（hsuan）深度解析：走過原物料漲價與商圈轉移，本土餐飲與食品企業如何用新品牌與併購重塑成長曲線？',
             sourceName: '民報（專欄作者 hsuan）',
             sourceDomain: 'peoplenews.tw',
+            author: '李孟璇',
             url: 'https://www.peoplenews.tw/articles/author/hsuan',
             ago: 4.1 * day
           },
@@ -936,6 +1259,7 @@
             summary: '從日料到現代台菜，餐飲團隊加速品牌出海與國際合作，吸引海外饕客與投資機構高度關注。',
             sourceName: 'Tatler Asia（Dining 餐飲）',
             sourceDomain: 'tatlerasia.com',
+            author: '',
             url: 'https://www.tatlerasia.com/dining',
             ago: 5.0 * day
           }
@@ -947,6 +1271,7 @@
           summary: item.summary,
           sourceName: item.sourceName,
           sourceDomain: item.sourceDomain,
+          author: item.author || '',
           url: item.url,
           publishedAt: now - item.ago
         }));
@@ -1054,12 +1379,15 @@
         }
       }
 
-      // ---- Keyword & Source Limits & State Persistence ----
+      // ---- Keyword, Source & Reporter Limits & State Persistence ----
       const MAX_KEYWORD_GROUPS = 5;
       const MAX_KEYWORDS_PER_GROUP = 100;
       const MAX_KEYWORD_LENGTH = 20;
       const MAX_SOURCE_GROUPS = 10;
       const MAX_SOURCES_PER_GROUP = 100;
+      const MAX_REPORTER_GROUPS = 10;
+      const MAX_REPORTERS_PER_GROUP = 100;
+      const REPORTER_FILTER_TOKEN = '__REPORTERS__';
 
       const DINING_PRESET_ID = 'dining_enterprise_61_v1';
       const FOOD_PRESET_ID = 'food_enterprise_42_v1';
@@ -1067,6 +1395,7 @@
       const USER_SOURCES_PRESET_ID = 'user_26_sources_v1';
       const CLEAN_DEMO_GROUPS_PRESET_ID = 'remove_old_demo_groups_v1';
       const SOURCE_GROUPS_PRESET_ID = 'source_groups_10x100_v1';
+      const REPORTERS_ROSTER_17_V1 = 'reporters_roster_17_v1';
       const OLD_DEMO_GROUPS = new Set(['半導體', 'AI與科技', '總經與金融', '永續與產業']);
 
       function charLen(str) {
@@ -1173,6 +1502,45 @@
         return state.sources.filter(s => ((s.groupName || '未分類網站').trim() || '未分類網站') === groupName).length;
       }
 
+      function getAllReporterGroups() {
+        const existingSet = new Set();
+        const discovered = [];
+        for (const rep of (state.reporters || [])) {
+          const g = (rep.groupName || '未分類記者').trim() || '未分類記者';
+          if (!existingSet.has(g)) {
+            existingSet.add(g);
+            discovered.push(g);
+          }
+        }
+        for (const g of (state.customReporterGroups || [])) {
+          const clean = (g || '').trim();
+          if (clean && !existingSet.has(clean)) {
+            existingSet.add(clean);
+            discovered.push(clean);
+          }
+        }
+
+        const ordered = [];
+        const added = new Set();
+        for (const g of (state.reporterGroupOrder || [])) {
+          if (existingSet.has(g) && !added.has(g)) {
+            added.add(g);
+            ordered.push(g);
+          }
+        }
+        for (const g of discovered) {
+          if (!added.has(g)) {
+            added.add(g);
+            ordered.push(g);
+          }
+        }
+        return ordered;
+      }
+
+      function countReportersInGroup(groupName) {
+        return (state.reporters || []).filter(r => ((r.groupName || '未分類記者').trim() || '未分類記者') === groupName).length;
+      }
+
       function migrateSourceGroups(sourcesList, appliedPresets) {
         const defaultsByUrl = new Map(defaultSources().map(s => [s.urlOrDomain.toLowerCase(), s]));
         const needsGroupUpgrade = !appliedPresets.includes(SOURCE_GROUPS_PRESET_ID);
@@ -1277,6 +1645,20 @@
               merged.appliedPresets.push(USER_SOURCES_PRESET_ID);
             }
             sourcesList = migrateSourceGroups(sourcesList, merged.appliedPresets);
+
+            let reportersList = Array.isArray(parsed.reporters) ? parsed.reporters : [];
+            if (!merged.appliedPresets.includes(REPORTERS_ROSTER_17_V1)) {
+              const existingRepKey = new Set(reportersList.map(r => normalizeText(r.name) + '::' + normalizeText(r.siteDomain || '')));
+              for (const defRep of defaultReporters()) {
+                const k = normalizeText(defRep.name) + '::' + normalizeText(defRep.siteDomain || '');
+                if (!existingRepKey.has(k)) {
+                  existingRepKey.add(k);
+                  reportersList.push(defRep);
+                }
+              }
+              merged.appliedPresets.push(REPORTERS_ROSTER_17_V1);
+            }
+
             return {
               theme: parsed.theme || 'dark',
               activeTab: 'news',
@@ -1294,15 +1676,22 @@
               srcOnlyHits: false,
               expandedSourceIds: new Set(),
               expandedSourceGroups: new Set(),
+              repSearch: '',
+              repOnlyHits: false,
+              expandedReporterIds: new Set(),
+              expandedReporterGroups: new Set(),
               syncIntervalMinutes: parsed.syncIntervalMinutes ?? 30,
               dataMode: parsed.dataMode || 'demo',
               customProxy: parsed.customProxy || '',
               sources: sourcesList,
               keywords: merged.keywords,
+              reporters: reportersList,
               customGroups: Array.isArray(parsed.customGroups) ? parsed.customGroups.filter(g => !OLD_DEMO_GROUPS.has(g)) : [],
               keywordGroupOrder: Array.isArray(parsed.keywordGroupOrder) ? parsed.keywordGroupOrder : [],
               customSourceGroups: Array.isArray(parsed.customSourceGroups) ? parsed.customSourceGroups : [],
               sourceGroupOrder: Array.isArray(parsed.sourceGroupOrder) ? parsed.sourceGroupOrder : [],
+              customReporterGroups: Array.isArray(parsed.customReporterGroups) ? parsed.customReporterGroups : [],
+              reporterGroupOrder: Array.isArray(parsed.reporterGroupOrder) ? parsed.reporterGroupOrder : [],
               appliedPresets: merged.appliedPresets,
               bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
               articles: [],
@@ -1330,16 +1719,23 @@
           srcOnlyHits: false,
           expandedSourceIds: new Set(),
           expandedSourceGroups: new Set(),
+          repSearch: '',
+          repOnlyHits: false,
+          expandedReporterIds: new Set(),
+          expandedReporterGroups: new Set(),
           syncIntervalMinutes: 30,
           dataMode: 'demo',
           customProxy: '',
           sources: defaultSources(),
           keywords: defaultKeywords(),
+          reporters: defaultReporters(),
           customGroups: [],
           keywordGroupOrder: [],
           customSourceGroups: [],
           sourceGroupOrder: [],
-          appliedPresets: [DINING_PRESET_ID, FOOD_PRESET_ID, KEY_ISSUES_PRESET_ID, USER_SOURCES_PRESET_ID, CLEAN_DEMO_GROUPS_PRESET_ID, SOURCE_GROUPS_PRESET_ID],
+          customReporterGroups: [],
+          reporterGroupOrder: [],
+          appliedPresets: [DINING_PRESET_ID, FOOD_PRESET_ID, KEY_ISSUES_PRESET_ID, USER_SOURCES_PRESET_ID, CLEAN_DEMO_GROUPS_PRESET_ID, SOURCE_GROUPS_PRESET_ID, REPORTERS_ROSTER_17_V1],
           bookmarks: [],
           articles: [],
           isSyncing: false,
@@ -1361,10 +1757,13 @@
             customProxy: state.customProxy,
             sources: state.sources,
             keywords: state.keywords,
+            reporters: state.reporters,
             customGroups: state.customGroups,
             keywordGroupOrder: state.keywordGroupOrder,
             customSourceGroups: state.customSourceGroups,
             sourceGroupOrder: state.sourceGroupOrder,
+            customReporterGroups: state.customReporterGroups,
+            reporterGroupOrder: state.reporterGroupOrder,
             appliedPresets: state.appliedPresets,
             bookmarks: state.bookmarks
           }));
@@ -1404,6 +1803,7 @@
           const summary = descRaw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260);
           const pubRaw = (node.querySelector('pubDate, published, updated')?.textContent || '').trim();
           const srcNode = (node.querySelector('source')?.textContent || '').trim();
+          const authorRaw = (node.querySelector('author, creator')?.textContent || '').trim();
           if (srcNode && title.endsWith(' - ' + srcNode)) {
             title = title.slice(0, -(srcNode.length + 3)).trim();
           }
@@ -1413,6 +1813,7 @@
             title,
             summary,
             url,
+            author: authorRaw,
             sourceName: fallbackSourceName,
             sourceDomain: fallbackDomain,
             publishedAt: Number.isNaN(parsedTs) ? Date.now() : parsedTs
@@ -1443,6 +1844,7 @@
                 title: (it.title || '').replace(/\s+-\s+[^-]+$/, '').trim(),
                 summary: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260),
                 url: it.link || '',
+                author: (it.author || '').trim(),
                 sourceName,
                 sourceDomain,
                 publishedAt: it.pubDate ? Date.parse(it.pubDate.replace(' ', 'T') + 'Z') || Date.now() : Date.now()
@@ -1475,7 +1877,7 @@
           state.articles = demo;
           state.dataMode = 'demo';
           state.lastSyncAt = Date.now();
-          state.syncMessage = '目前顯示內建天下雜誌與財經媒體範例新聞（支援所有篩選、關鍵字比對與批次匯入操作）；點右側「嘗試即時 RSS 抓取」可連線抓即時新聞。';
+          state.syncMessage = '目前顯示內建天下雜誌與財經媒體範例新聞（支援所有篩選、關鍵字比對與記者追蹤操作）。';
           state.sources.forEach(s => {
             s.lastCount = demo.filter(a => a.sourceName === s.name || extractDomain(s.urlOrDomain) === a.sourceDomain).length;
             s.lastError = null;
@@ -1527,11 +1929,54 @@
             state.articles = buildSampleArticles();
           }
           state.dataMode = 'demo';
-          state.syncMessage = '目前預覽視窗受限於瀏覽器跨站安全政策（CSP/CORS），無法直接連往外部新聞 RSS；已自動保持範例新聞供完整操作測試。如需部署具後端抓取器的正式網址，可於對話中啟用雲端部署。';
+          state.syncMessage = '目前預覽視窗受限於瀏覽器跨站安全政策（CSP/CORS），無法直接連往外部新聞 RSS；已自動保持範例新聞供完整操作測試。';
           showToast('預覽環境限制跨站 RSS，已維持範例資料模式');
         }
         persistState();
         renderAll();
+      }
+
+      // ---- Reporter Matching Helpers ----
+      function matchReporterForArticle(article, reporter, matchedTermsCount) {
+        const repNameNorm = normalizeText(reporter.name);
+        if (!repNameNorm) return false;
+
+        // 1. Designated site constraint (if set)
+        const repDomain = (reporter.siteDomain || '').trim().toLowerCase();
+        if (repDomain) {
+          const artDomain = (article.sourceDomain || '').trim().toLowerCase();
+          const artUrlLower = (article.url || '').toLowerCase();
+          const siteNameNorm = normalizeText(reporter.siteName || '');
+          const domainOk = artDomain === repDomain ||
+            artDomain.endsWith('.' + repDomain) ||
+            artUrlLower.includes(repDomain) ||
+            (siteNameNorm && normalizeText(article.sourceName || '').includes(siteNameNorm));
+          if (!domainOk) return false;
+        }
+
+        // 2. Author byline / text / authorUrl match
+        const authorNorm = normalizeText(article.author || '');
+        const textNorm = normalizeText((article.title || '') + ' ' + (article.summary || ''));
+        const repUrlNorm = (reporter.authorUrl || '').trim().toLowerCase();
+        const urlMatch = Boolean(repUrlNorm && (article.url || '').trim().toLowerCase() === repUrlNorm);
+        const nameMatch = authorNorm.includes(repNameNorm) || textNorm.includes(repNameNorm) || urlMatch;
+        if (!nameMatch) return false;
+
+        // 3. Capture rule ('all' = all articles by reporter, 'kw' = require keyword hit)
+        if (reporter.rule === 'kw') {
+          return matchedTermsCount > 0;
+        }
+        return true;
+      }
+
+      function getMatchedReportersForArticle(article, enabledReporters, matchedTermsCount) {
+        const matched = [];
+        for (const rep of enabledReporters) {
+          if (matchReporterForArticle(article, rep, matchedTermsCount)) {
+            matched.push(rep);
+          }
+        }
+        return matched;
       }
 
       // ---- Computed Matched Articles ----
@@ -1540,14 +1985,22 @@
         const enabledSourceNames = new Set(enabledSources.map(s => s.name));
         const enabledSourceDomains = new Set(enabledSources.map(s => extractDomain(s.urlOrDomain)));
         const enabledKeywords = state.keywords.filter(k => k.enabled);
+        const enabledReporters = (state.reporters || []).filter(r => r.enabled);
 
         return state.articles
           .filter(a => enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain))
           .map(a => {
             const m = matchArticle(a, enabledKeywords);
-            return { ...a, matchedTerms: m.matchedTerms, matchedGroups: m.matchedGroups };
+            const matchedReporters = getMatchedReportersForArticle(a, enabledReporters, m.matchedTerms.length);
+            return {
+              ...a,
+              matchedTerms: m.matchedTerms,
+              matchedGroups: m.matchedGroups,
+              matchedReporters,
+              isReporterExclusive: m.matchedTerms.length === 0 && matchedReporters.length > 0
+            };
           })
-          .filter(a => a.matchedTerms.length > 0);
+          .filter(a => a.matchedTerms.length > 0 || a.matchedReporters.length > 0);
       }
 
       function getFilteredArticles(enriched) {
@@ -1555,7 +2008,9 @@
         const q = normalizeText(state.searchQuery);
 
         let list = enriched.filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now));
-        if (state.selectedGroup) {
+        if (state.selectedGroup === REPORTER_FILTER_TOKEN) {
+          list = list.filter(a => (a.matchedReporters || []).length > 0);
+        } else if (state.selectedGroup) {
           list = list.filter(a => a.matchedGroups.includes(state.selectedGroup));
         }
         if (state.selectedSourceName) {
@@ -1570,6 +2025,7 @@
             normalizeText(a.title).includes(q) ||
             normalizeText(a.summary).includes(q) ||
             normalizeText(a.sourceName).includes(q) ||
+            normalizeText(a.author || '').includes(q) ||
             a.matchedTerms.some(t => normalizeText(t).includes(q))
           );
         }
@@ -1588,6 +2044,24 @@
         return TIME_RANGES.map(r => enriched.filter(a => isArticleInRange(a.publishedAt, r.key, now)).length);
       }
 
+      function getReporterRangeBucketCounts() {
+        const now = Date.now();
+        const enabledSources = state.sources.filter(s => s.enabled);
+        const enabledSourceNames = new Set(enabledSources.map(s => s.name));
+        const enabledSourceDomains = new Set(enabledSources.map(s => extractDomain(s.urlOrDomain)));
+        const enabledKeywords = state.keywords.filter(k => k.enabled);
+        const allReporters = state.reporters || [];
+
+        const repArticles = state.articles
+          .filter(a => enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain))
+          .filter(a => {
+            const m = matchArticle(a, enabledKeywords);
+            return allReporters.some(rep => matchReporterForArticle(a, rep, m.matchedTerms.length));
+          });
+
+        return TIME_RANGES.map(r => repArticles.filter(a => isArticleInRange(a.publishedAt, r.key, now)).length);
+      }
+
       // ---- Render Functions ----
       function applyTheme() {
         document.getElementById('app-root').setAttribute('data-theme', state.theme);
@@ -1601,6 +2075,7 @@
       function renderHeader() {
         const enabledSrc = state.sources.filter(s => s.enabled).length;
         const enabledKw = state.keywords.filter(k => k.enabled).length;
+        const enabledRep = (state.reporters || []).filter(r => r.enabled).length;
         const statusEl = document.getElementById('header-status');
         const badgeEl = document.getElementById('data-mode-badge');
         const syncIcon = document.getElementById('sync-icon');
@@ -1609,7 +2084,7 @@
           statusEl.textContent = '正在同步追蹤網站最新新聞...';
           syncIcon.classList.add('animate-spin-fast');
         } else {
-          statusEl.textContent = `更新 ${formatClock(state.lastSyncAt)} · ${enabledSrc} 站 · ${enabledKw} 詞`;
+          statusEl.textContent = `更新 ${formatClock(state.lastSyncAt)} · ${enabledSrc} 站 · ${enabledKw} 詞 · ${enabledRep} 記者`;
           syncIcon.classList.remove('animate-spin-fast');
         }
 
@@ -1636,7 +2111,7 @@
       }
 
       function renderTabsVisibility() {
-        ['news', 'keywords', 'sources', 'settings'].forEach(t => {
+        ['news', 'keywords', 'sources', 'reporters', 'settings'].forEach(t => {
           document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
         });
       }
@@ -1664,6 +2139,7 @@
               renderNewsTab();
               renderKeywordsTab();
               renderSourcesTab();
+              renderReportersTab();
             }
           });
           bar.appendChild(btn);
@@ -1724,6 +2200,7 @@
             renderNewsTab();
             renderKeywordsTab();
             renderSourcesTab();
+            renderReportersTab();
           }
         });
 
@@ -1735,6 +2212,7 @@
           renderNewsTab();
           renderKeywordsTab();
           renderSourcesTab();
+          renderReportersTab();
         });
 
         initializedGlassSliders.add(barId);
@@ -1777,18 +2255,25 @@
         const sortSelect = document.getElementById('news-sort-select');
         if (sortSelect) sortSelect.value = state.sortBy;
 
-        // Group filter chips (follow keyword group drag-and-drop order)
+        // Group filter chips (follow keyword group drag-and-drop order + tracked reporters chip)
         const enabledGroupSet = new Set(state.keywords.filter(k => k.enabled).map(k => ((k.groupName || '未分類').trim() || '未分類')));
         const groups = getAllKeywordGroups().filter(g => enabledGroupSet.has(g));
+        const hasEnabledReporters = (state.reporters || []).some(r => r.enabled);
         const groupBar = document.getElementById('news-group-chips');
-        const allGroups = ['', ...groups];
+        const allGroups = ['', ...groups, ...(hasEnabledReporters ? [REPORTER_FILTER_TOKEN] : [])];
         groupBar.innerHTML = allGroups.map(g => {
           const active = state.selectedGroup === g;
-          const label = g || '全部分組';
+          const isRepChip = g === REPORTER_FILTER_TOKEN;
+          const label = !g ? '全部分組' : (isRepChip ? '✍️ 追蹤記者' : g);
+          const chipStyle = active
+            ? 'background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text); border: 1px solid var(--cw-red-active);'
+            : (isRepChip
+              ? 'background-color: var(--info-bg); color: var(--info-text); border: 1px solid transparent;'
+              : 'background-color: var(--bg-elevated); color: var(--text-muted); border: 1px solid transparent;');
           return `
             <button type="button" data-group="${escapeHtml(g)}"
               class="group-chip-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium transition"
-              style="background-color: ${active ? 'var(--cw-red-soft-bg)' : 'var(--bg-elevated)'}; color: ${active ? 'var(--cw-red-soft-text)' : 'var(--text-muted)'}; border: 1px solid ${active ? 'var(--cw-red-active)' : 'transparent'};">
+              style="${chipStyle}">
               ${escapeHtml(label)}
             </button>
           `;
@@ -1802,8 +2287,11 @@
 
         // Summary count
         const activeRangeObj = getRangeObj(state.selectedRange);
+        const selectedGroupLabel = state.selectedGroup === REPORTER_FILTER_TOKEN
+          ? '追蹤記者'
+          : state.selectedGroup;
         document.getElementById('news-count-summary').textContent =
-          `${activeRangeObj.label}共命中 ${filtered.length} 則新聞${state.selectedGroup ? ` · 分組「${state.selectedGroup}」` : ''}`;
+          `${activeRangeObj.label}共命中 ${filtered.length} 則新聞${selectedGroupLabel ? ` · 分組「${selectedGroupLabel}」` : ''}`;
 
         // Render News Cards
         const listEl = document.getElementById('news-list');
@@ -1813,7 +2301,7 @@
           listEl.innerHTML = `
             <div class="col-span-full cw-card rounded-2xl p-10 text-center space-y-2">
               <p class="text-sm font-semibold">${activeRangeObj.label}尚無符合條件的新聞</p>
-              <p class="text-xs cw-muted">可切換上方時段（如「1～6小時」、「6～24小時」或「全部」），或調整關鍵字與分組篩選。</p>
+              <p class="text-xs cw-muted">可切換上方時段（如「1～6小時」、「6～24小時」或「全部」），或調整關鍵字、記者與分組篩選。</p>
             </div>
           `;
           return;
@@ -1821,17 +2309,25 @@
 
         listEl.innerHTML = filtered.map(article => {
           const isSaved = bmSet.has(article.id);
-          const tagsHtml = article.matchedTerms.slice(0, 5).map(t =>
+          const repBadgesHtml = (article.matchedReporters || []).map(r =>
+            `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-xs font-medium shrink-0" style="background-color: var(--info-bg); color: var(--info-text);">✍️ ${escapeHtml(r.name)}</span>`
+          ).join('');
+          const kwTagsHtml = article.matchedTerms.slice(0, 5).map(t =>
             `<span class="cw-tag px-2 py-0.5 rounded-md text-xs font-medium">#${escapeHtml(t)}</span>`
           ).join('') + (article.matchedTerms.length > 5
             ? `<span class="text-xs cw-muted px-1">+${article.matchedTerms.length - 5}</span>` : '');
+          const exclusiveTagHtml = article.isReporterExclusive
+            ? `<span class="px-2 py-0.5 rounded-md text-xs font-medium" style="background-color: var(--warn-bg); color: var(--warn-text);">全抓獨家</span>`
+            : '';
+          const tagsHtml = kwTagsHtml + exclusiveTagHtml;
 
           return `
             <article class="cw-news-card rounded-2xl p-4 flex flex-col justify-between gap-3">
               <div class="space-y-2">
                 <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2 text-xs cw-muted min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs cw-muted min-w-0">
                     <span class="font-semibold truncate" style="color: var(--text-main);">${escapeHtml(article.sourceName)}</span>
+                    ${repBadgesHtml}
                     <span>·</span>
                     <span class="shrink-0">${formatRelativeTime(article.publishedAt)}</span>
                   </div>
@@ -3782,6 +4278,1112 @@
         });
       }
 
+      // ---- Long-Press Vertical Drag-and-Drop for Reporter Groups ----
+      let activeRepGroupDrag = null;
+
+      function cleanupRepGroupDrag() {
+        if (!activeRepGroupDrag) return;
+        clearTimeout(activeRepGroupDrag.pressTimer);
+        if (activeRepGroupDrag.rafId) cancelAnimationFrame(activeRepGroupDrag.rafId);
+        if (activeRepGroupDrag.ghostEl && activeRepGroupDrag.ghostEl.parentNode) {
+          activeRepGroupDrag.ghostEl.parentNode.removeChild(activeRepGroupDrag.ghostEl);
+        }
+        if (activeRepGroupDrag.groupEl) {
+          activeRepGroupDrag.groupEl.classList.remove('src-drag-placeholder');
+        }
+        document.body.classList.remove('is-source-dragging');
+        activeRepGroupDrag = null;
+      }
+
+      function initRepGroupDragListenersOnce() {
+        if (window.__cwRepGroupDragBound) return;
+        window.__cwRepGroupDragBound = true;
+
+        function updateRepGroupAutoScroll() {
+          if (!activeRepGroupDrag || !activeRepGroupDrag.started) return;
+          const y = activeRepGroupDrag.lastY;
+          const edge = 74;
+          const vh = window.innerHeight;
+          let delta = 0;
+          if (y < edge) delta = -Math.ceil(((edge - y) / edge) * 16);
+          else if (y > vh - edge) delta = Math.ceil(((y - (vh - edge)) / edge) * 16);
+          if (delta !== 0) {
+            window.scrollBy(0, delta);
+            updateRepGroupDragPosition(activeRepGroupDrag.lastX, activeRepGroupDrag.lastY);
+          }
+          activeRepGroupDrag.rafId = requestAnimationFrame(updateRepGroupAutoScroll);
+        }
+
+        function updateRepGroupDragPosition(clientX, clientY) {
+          if (!activeRepGroupDrag || !activeRepGroupDrag.started) return;
+          const { ghostEl, groupEl, offsetX, offsetY } = activeRepGroupDrag;
+          ghostEl.style.left = (clientX - offsetX) + 'px';
+          ghostEl.style.top = (clientY - offsetY) + 'px';
+
+          const listContainer = document.getElementById('rep-groups-container');
+          if (!listContainer) return;
+          const siblings = Array.from(listContainer.querySelectorAll('.rep-group-card')).filter(el => el !== groupEl);
+          let insertBeforeEl = null;
+          for (const sib of siblings) {
+            const r = sib.getBoundingClientRect();
+            if (clientY < r.top + r.height / 2) {
+              insertBeforeEl = sib;
+              break;
+            }
+          }
+          if (insertBeforeEl) {
+            if (groupEl.nextSibling !== insertBeforeEl) {
+              listContainer.insertBefore(groupEl, insertBeforeEl);
+            }
+          } else if (listContainer.lastElementChild !== groupEl) {
+            listContainer.appendChild(groupEl);
+          }
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          if (!activeRepGroupDrag) return;
+          activeRepGroupDrag.lastX = e.clientX;
+          activeRepGroupDrag.lastY = e.clientY;
+          if (!activeRepGroupDrag.started) {
+            const dist = Math.hypot(e.clientX - activeRepGroupDrag.startX, e.clientY - activeRepGroupDrag.startY);
+            if (dist > 8) cleanupRepGroupDrag();
+            return;
+          }
+          e.preventDefault();
+          updateRepGroupDragPosition(e.clientX, e.clientY);
+        }, { passive: false });
+
+        function commitRepGroupDrop() {
+          if (!activeRepGroupDrag) return;
+          if (!activeRepGroupDrag.started) {
+            cleanupRepGroupDrag();
+            return;
+          }
+          const listContainer = document.getElementById('rep-groups-container');
+          const newOrder = listContainer
+            ? Array.from(listContainer.querySelectorAll('.rep-group-card')).map(el => el.dataset.groupName).filter(Boolean)
+            : [];
+          cleanupRepGroupDrag();
+          if (newOrder.length > 0) {
+            state.reporterGroupOrder = newOrder;
+            persistState();
+            renderReportersTab();
+            showToast('已更新記者群組排序');
+          }
+        }
+
+        window.addEventListener('pointerup', commitRepGroupDrop);
+        window.addEventListener('pointercancel', () => {
+          const wasStarted = activeRepGroupDrag && activeRepGroupDrag.started;
+          cleanupRepGroupDrag();
+          if (wasStarted) renderReportersTab();
+        });
+        window.addEventListener('blur', () => {
+          const wasStarted = activeRepGroupDrag && activeRepGroupDrag.started;
+          cleanupRepGroupDrag();
+          if (wasStarted) renderReportersTab();
+        });
+
+        window.__cwStartRepGroupDrag = function (groupEl, groupName, countText, e, isHandle) {
+          if (state.repSearch && state.repSearch.trim()) {
+            showToast('請先清除搜尋關鍵字再調整群組排序');
+            return;
+          }
+          cleanupRepGroupDrag();
+          const headerEl = groupEl.querySelector('.rep-group-header') || groupEl;
+          const rect = headerEl.getBoundingClientRect();
+          const dragObj = {
+            groupEl,
+            groupName,
+            ghostEl: null,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            offsetX: e.clientX - rect.left,
+            offsetY: e.clientY - rect.top,
+            started: false,
+            pressTimer: null,
+            rafId: null
+          };
+          activeRepGroupDrag = dragObj;
+
+          const delay = isHandle ? 90 : 240;
+          dragObj.pressTimer = setTimeout(() => {
+            if (activeRepGroupDrag !== dragObj) return;
+            dragObj.started = true;
+            if (navigator.vibrate) {
+              try { navigator.vibrate(18); } catch (_) {}
+            }
+
+            const ghost = document.createElement('div');
+            ghost.className = 'src-drag-ghost px-4 py-3 flex items-center justify-between gap-3';
+            ghost.style.width = rect.width + 'px';
+            ghost.style.left = (dragObj.lastX - dragObj.offsetX) + 'px';
+            ghost.style.top = (dragObj.lastY - dragObj.offsetY) + 'px';
+            ghost.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm cw-muted">⋮⋮</span>
+                <span class="text-sm font-bold truncate">${escapeHtml(groupName)}</span>
+              </div>
+              <span class="text-xs cw-muted shrink-0">${escapeHtml(countText)}</span>
+            `;
+            document.body.appendChild(ghost);
+            dragObj.ghostEl = ghost;
+
+            groupEl.classList.add('src-drag-placeholder');
+            document.body.classList.add('is-source-dragging');
+            updateRepGroupDragPosition(dragObj.lastX, dragObj.lastY);
+            dragObj.rafId = requestAnimationFrame(updateRepGroupAutoScroll);
+          }, delay);
+        };
+      }
+
+      // ---- Long-Press Vertical & Cross-Group Drag-and-Drop for Individual Reporters ----
+      let activeRepItemDrag = null;
+
+      function cleanupRepItemDrag() {
+        if (!activeRepItemDrag) return;
+        clearTimeout(activeRepItemDrag.pressTimer);
+        if (activeRepItemDrag.rafId) cancelAnimationFrame(activeRepItemDrag.rafId);
+        if (activeRepItemDrag.ghostEl && activeRepItemDrag.ghostEl.parentNode) {
+          activeRepItemDrag.ghostEl.parentNode.removeChild(activeRepItemDrag.ghostEl);
+        }
+        if (activeRepItemDrag.cardEl) {
+          activeRepItemDrag.cardEl.classList.remove('src-drag-placeholder');
+        }
+        document.querySelectorAll('.rep-group-card.src-group-drop-target').forEach(el => {
+          el.classList.remove('src-group-drop-target');
+        });
+        document.body.classList.remove('is-source-dragging');
+        activeRepItemDrag = null;
+      }
+
+      function initRepItemDragListenersOnce() {
+        if (window.__cwRepItemDragBound) return;
+        window.__cwRepItemDragBound = true;
+
+        function updateRepItemAutoScroll() {
+          if (!activeRepItemDrag || !activeRepItemDrag.started) return;
+          const y = activeRepItemDrag.lastY;
+          const edge = 70;
+          const vh = window.innerHeight;
+          let delta = 0;
+          if (y < edge) delta = -Math.ceil(((edge - y) / edge) * 14);
+          else if (y > vh - edge) delta = Math.ceil(((y - (vh - edge)) / edge) * 14);
+          if (delta !== 0) {
+            window.scrollBy(0, delta);
+            updateRepItemDragPosition(activeRepItemDrag.lastX, activeRepItemDrag.lastY);
+          }
+          activeRepItemDrag.rafId = requestAnimationFrame(updateRepItemAutoScroll);
+        }
+
+        function updateRepItemDragPosition(clientX, clientY) {
+          if (!activeRepItemDrag || !activeRepItemDrag.started) return;
+          const { ghostEl, cardEl, offsetX, offsetY } = activeRepItemDrag;
+          ghostEl.style.left = (clientX - offsetX) + 'px';
+          ghostEl.style.top = (clientY - offsetY) + 'px';
+
+          const groupCards = Array.from(document.querySelectorAll('.rep-group-card'));
+          let hoveredGroupEl = null;
+          for (const gEl of groupCards) {
+            const r = gEl.getBoundingClientRect();
+            if (clientX >= r.left - 16 && clientX <= r.right + 16 && clientY >= r.top - 10 && clientY <= r.bottom + 10) {
+              hoveredGroupEl = gEl;
+              break;
+            }
+          }
+
+          groupCards.forEach(gEl => gEl.classList.toggle('src-group-drop-target', gEl === hoveredGroupEl));
+          if (!hoveredGroupEl) return;
+
+          const targetGroupName = hoveredGroupEl.dataset.groupName;
+          const listBox = hoveredGroupEl.querySelector('.rep-group-items');
+          if (!listBox) {
+            activeRepItemDrag.targetGroup = targetGroupName;
+            activeRepItemDrag.beforeRepId = null;
+            return;
+          }
+
+          const emptyHint = listBox.querySelector('.rep-empty-hint');
+          if (emptyHint) emptyHint.style.display = 'none';
+
+          const siblings = Array.from(listBox.querySelectorAll('.rep-item-card')).filter(el => el !== cardEl);
+          let insertBeforeEl = null;
+          for (const sib of siblings) {
+            const r = sib.getBoundingClientRect();
+            if (clientY < r.top + r.height / 2) {
+              insertBeforeEl = sib;
+              break;
+            }
+          }
+
+          if (insertBeforeEl) {
+            if (cardEl.nextSibling !== insertBeforeEl || cardEl.parentNode !== listBox) {
+              listBox.insertBefore(cardEl, insertBeforeEl);
+            }
+          } else {
+            if (cardEl.parentNode !== listBox || listBox.lastElementChild !== cardEl) {
+              listBox.appendChild(cardEl);
+            }
+          }
+
+          activeRepItemDrag.targetGroup = targetGroupName;
+          activeRepItemDrag.beforeRepId = insertBeforeEl ? insertBeforeEl.dataset.repCard : null;
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          if (!activeRepItemDrag) return;
+          activeRepItemDrag.lastX = e.clientX;
+          activeRepItemDrag.lastY = e.clientY;
+
+          if (!activeRepItemDrag.started) {
+            const dist = Math.hypot(e.clientX - activeRepItemDrag.startX, e.clientY - activeRepItemDrag.startY);
+            if (dist > 8) cleanupRepItemDrag();
+            return;
+          }
+
+          e.preventDefault();
+          updateRepItemDragPosition(e.clientX, e.clientY);
+        }, { passive: false });
+
+        function commitRepItemDrop() {
+          if (!activeRepItemDrag) return;
+          if (!activeRepItemDrag.started) {
+            cleanupRepItemDrag();
+            return;
+          }
+
+          const { repId, originGroup, targetGroup, beforeRepId } = activeRepItemDrag;
+          cleanupRepItemDrag();
+
+          const repIdx = state.reporters.findIndex(r => r.id === repId);
+          if (repIdx < 0) {
+            renderReportersTab();
+            return;
+          }
+          const rep = state.reporters[repIdx];
+          const destGroup = targetGroup || originGroup;
+
+          if (destGroup !== originGroup && countReportersInGroup(destGroup) >= MAX_REPORTERS_PER_GROUP) {
+            showToast(`「${destGroup}」已達每組 ${MAX_REPORTERS_PER_GROUP} 位上限`);
+            renderReportersTab();
+            return;
+          }
+
+          state.reporters.splice(repIdx, 1);
+          rep.groupName = destGroup;
+
+          if (destGroup !== originGroup && countReportersInGroup(originGroup) === 0) {
+            if (!state.customReporterGroups.includes(originGroup)) {
+              state.customReporterGroups.push(originGroup);
+            }
+          }
+
+          if (beforeRepId) {
+            const targetIdx = state.reporters.findIndex(r => r.id === beforeRepId);
+            if (targetIdx >= 0) {
+              state.reporters.splice(targetIdx, 0, rep);
+            } else {
+              state.reporters.push(rep);
+            }
+          } else {
+            let lastInGroup = -1;
+            for (let i = 0; i < state.reporters.length; i++) {
+              if (((state.reporters[i].groupName || '未分類記者').trim() || '未分類記者') === destGroup) {
+                lastInGroup = i;
+              }
+            }
+            if (lastInGroup >= 0) {
+              state.reporters.splice(lastInGroup + 1, 0, rep);
+            } else {
+              state.reporters.push(rep);
+            }
+          }
+
+          persistState();
+          renderAll();
+          if (destGroup !== originGroup) {
+            showToast(`已將記者「${rep.name}」移至「${destGroup}」`);
+          } else {
+            showToast('已更新記者排序');
+          }
+        }
+
+        window.addEventListener('pointerup', commitRepItemDrop);
+        window.addEventListener('pointercancel', () => {
+          const wasStarted = activeRepItemDrag && activeRepItemDrag.started;
+          cleanupRepItemDrag();
+          if (wasStarted) renderReportersTab();
+        });
+        window.addEventListener('blur', () => {
+          const wasStarted = activeRepItemDrag && activeRepItemDrag.started;
+          cleanupRepItemDrag();
+          if (wasStarted) renderReportersTab();
+        });
+
+        window.__cwStartRepItemDrag = function (cardEl, repId, name, hitText, originGroup, e, isHandle) {
+          if ((state.repSearch && state.repSearch.trim()) || state.repOnlyHits) {
+            showToast('請先清除搜尋或「僅看有命中的文章」篩選再拖拉排序');
+            return;
+          }
+          cleanupRepItemDrag();
+          const rowEl = cardEl.querySelector('.rep-card-row') || cardEl;
+          const rect = rowEl.getBoundingClientRect();
+          const dragObj = {
+            repId,
+            originGroup,
+            targetGroup: originGroup,
+            beforeRepId: null,
+            cardEl,
+            ghostEl: null,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            offsetX: e.clientX - rect.left,
+            offsetY: e.clientY - rect.top,
+            started: false,
+            pressTimer: null,
+            rafId: null
+          };
+          activeRepItemDrag = dragObj;
+
+          const delay = isHandle ? 90 : 240;
+          dragObj.pressTimer = setTimeout(() => {
+            if (activeRepItemDrag !== dragObj) return;
+            dragObj.started = true;
+            if (navigator.vibrate) {
+              try { navigator.vibrate(18); } catch (_) {}
+            }
+
+            const ghost = document.createElement('div');
+            ghost.className = 'src-drag-ghost px-3.5 py-2.5 flex items-center justify-between gap-2.5';
+            ghost.style.width = rect.width + 'px';
+            ghost.style.left = (dragObj.lastX - dragObj.offsetX) + 'px';
+            ghost.style.top = (dragObj.lastY - dragObj.offsetY) + 'px';
+            ghost.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm cw-muted">⋮⋮</span>
+                <span class="text-sm font-bold truncate">✍️ ${escapeHtml(name)}</span>
+              </div>
+              <span class="text-xs cw-muted shrink-0">${escapeHtml(hitText)}</span>
+            `;
+            document.body.appendChild(ghost);
+            dragObj.ghostEl = ghost;
+
+            cardEl.classList.add('src-drag-placeholder');
+            document.body.classList.add('is-source-dragging');
+            updateRepItemDragPosition(dragObj.lastX, dragObj.lastY);
+            dragObj.rafId = requestAnimationFrame(updateRepItemAutoScroll);
+          }, delay);
+        };
+      }
+
+      function buildReporterSiteChoices() {
+        const domainMap = new Map();
+        const labelHints = {
+          'money.udn.com': '經濟日報',
+          'ctee.com.tw': '工商時報',
+          'ec.ltn.com.tw': '自由財經',
+          'news.cnyes.com': '鉅亨網 Anue',
+          'peoplenews.tw': '民報',
+          'bnext.com.tw': '數位時代',
+          'foodnext.net': '食力 foodNEXT',
+          'mingchu.io': '名廚 MINGCHU',
+          'udn.com': '聯合報',
+          'tw.news.yahoo.com': 'Yahoo 奇摩財經',
+          'mirai.com.tw': '未來流通研究所',
+          'flavornews.com.tw': 'Flavor 風格美食指南',
+          'vogue.com.tw': 'Vogue Taiwan',
+          'tatlerasia.com': 'Tatler Asia',
+          'dailyview.tw': '網路溫度計 DailyView',
+          'tcfa.org.tw': 'TCFA 台灣連鎖暨加盟協會'
+        };
+        for (const src of state.sources) {
+          const dom = extractDomain(src.urlOrDomain);
+          if (!dom || domainMap.has(dom)) continue;
+          const cleanName = labelHints[dom] || src.name.replace(/（[^）]*）$/g, '').trim() || dom;
+          domainMap.set(dom, cleanName);
+        }
+        return [
+          { domain: '', name: '不限網站' },
+          ...Array.from(domainMap.entries()).map(([domain, name]) => ({ domain, name }))
+        ];
+      }
+
+      function openRenameReporterGroupModal(oldGroupName) {
+        openModal('修改記者群組名稱', `
+          <div class="space-y-1">
+            <label class="text-xs cw-muted block">記者群組名稱</label>
+            <input id="m-rename-rep-group-input" type="text" maxlength="20" value="${escapeHtml(oldGroupName)}" placeholder="輸入新的記者群組名稱" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+          </div>
+        `, [
+          { label: '取消', onClick: closeModal },
+          {
+            label: '儲存名稱',
+            primary: true,
+            onClick: () => {
+              const newName = document.getElementById('m-rename-rep-group-input').value.trim();
+              if (!newName) {
+                showToast('群組名稱不可為空白');
+                return;
+              }
+              if (newName === oldGroupName) {
+                closeModal();
+                return;
+              }
+              const allGroups = getAllReporterGroups();
+              if (allGroups.includes(newName)) {
+                showToast(`群組「${newName}」已存在`);
+                return;
+              }
+              state.reporters.forEach(r => {
+                if (((r.groupName || '未分類記者').trim() || '未分類記者') === oldGroupName) {
+                  r.groupName = newName;
+                }
+              });
+              state.customReporterGroups = (state.customReporterGroups || []).map(g => g === oldGroupName ? newName : g);
+              state.reporterGroupOrder = getAllReporterGroups().map(g => g === oldGroupName ? newName : g);
+              if (state.expandedReporterGroups && state.expandedReporterGroups.has(oldGroupName)) {
+                state.expandedReporterGroups.delete(oldGroupName);
+                state.expandedReporterGroups.add(newName);
+              }
+              persistState();
+              renderAll();
+              closeModal();
+              showToast(`已將記者群組改名為「${newName}」`);
+            }
+          }
+        ]);
+
+        const input = document.getElementById('m-rename-rep-group-input');
+        if (input) {
+          input.focus();
+          input.select();
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              modalFooter.querySelector('.cw-btn-primary')?.click();
+            }
+          });
+        }
+      }
+
+      function openEditReporterModal(rep) {
+        const groups = getAllReporterGroups();
+        const sites = buildReporterSiteChoices();
+        const curDomain = (rep.siteDomain || '').trim().toLowerCase();
+        const hasCurDomain = sites.some(s => s.domain === curDomain);
+        const siteChoices = hasCurDomain ? sites : [...sites, { domain: curDomain, name: rep.siteName || curDomain }];
+
+        const siteOptionsHtml = siteChoices.map(s => {
+          const label = s.domain ? `${s.name} (${s.domain})` : '不限網站（全站比對署名）';
+          const val = `${s.domain}||${s.name}`;
+          const selected = s.domain === curDomain ? 'selected' : '';
+          return `<option value="${escapeHtml(val)}" ${selected}>${escapeHtml(label)}</option>`;
+        }).join('');
+
+        const groupOptionsHtml = groups.map(g =>
+          `<option value="${escapeHtml(g)}" ${g === rep.groupName ? 'selected' : ''}>${escapeHtml(g)}</option>`
+        ).join('');
+
+        openModal(`編輯追蹤記者：${rep.name}`, `
+          <div class="space-y-2.5 text-xs">
+            <div class="space-y-1">
+              <label class="cw-muted block">記者姓名（或署名關鍵詞，上限 20 字元）</label>
+              <input id="m-edit-rep-name" type="text" maxlength="20" value="${escapeHtml(rep.name)}" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">指定新聞網站（避免同名誤抓）</label>
+              <select id="m-edit-rep-site" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
+                ${siteOptionsHtml}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">所屬記者群組</label>
+              <select id="m-edit-rep-group" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
+                ${groupOptionsHtml}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">作者專頁網址（選填）</label>
+              <input id="m-edit-rep-url" type="url" value="${escapeHtml(rep.authorUrl || '')}" placeholder="https://www.ctee.com.tw/reporter/..." class="cw-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">主跑領域備註（選填）</label>
+              <input id="m-edit-rep-note" type="text" maxlength="80" value="${escapeHtml(rep.beatNote || '')}" placeholder="例如：王品、瓦城、餐飲出海" class="cw-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">抓取規則</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cw-elevated rounded-xl p-2 border cw-border flex items-start gap-1.5 cursor-pointer">
+                  <input type="radio" name="m-edit-rep-rule" value="all" ${rep.rule !== 'kw' ? 'checked' : ''} class="mt-0.5 accent-[#d60c17]" />
+                  <span><strong>全抓文章</strong><br><span class="cw-muted">不限關鍵字，獨家不漏接</span></span>
+                </label>
+                <label class="cw-elevated rounded-xl p-2 border cw-border flex items-start gap-1.5 cursor-pointer">
+                  <input type="radio" name="m-edit-rep-rule" value="kw" ${rep.rule === 'kw' ? 'checked' : ''} class="mt-0.5 accent-[#d60c17]" />
+                  <span><strong>限命中關鍵字</strong><br><span class="cw-muted">只收提及企業／議題</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        `, [
+          { label: '取消', onClick: closeModal },
+          {
+            label: '儲存設定',
+            primary: true,
+            onClick: () => {
+              const name = document.getElementById('m-edit-rep-name').value.trim();
+              const siteVal = document.getElementById('m-edit-rep-site').value || '||不限網站';
+              const [siteDomain, siteName] = siteVal.split('||');
+              const groupName = document.getElementById('m-edit-rep-group').value.trim();
+              const authorUrl = document.getElementById('m-edit-rep-url').value.trim();
+              const beatNote = document.getElementById('m-edit-rep-note').value.trim();
+              const ruleRadio = document.querySelector('input[name="m-edit-rep-rule"]:checked');
+              const rule = ruleRadio ? ruleRadio.value : 'all';
+
+              if (!name) {
+                showToast('請輸入記者姓名');
+                return;
+              }
+              if (groupName !== rep.groupName && countReportersInGroup(groupName) >= MAX_REPORTERS_PER_GROUP) {
+                showToast(`「${groupName}」已達每組 ${MAX_REPORTERS_PER_GROUP} 位上限`);
+                return;
+              }
+              rep.name = name;
+              rep.siteDomain = (siteDomain || '').trim();
+              rep.siteName = (siteName || '不限網站').trim();
+              rep.groupName = groupName;
+              rep.authorUrl = authorUrl;
+              rep.beatNote = beatNote;
+              rep.rule = rule;
+              persistState();
+              renderAll();
+              closeModal();
+              showToast(`已更新記者「${name}」設定`);
+            }
+          }
+        ]);
+      }
+
+      function getMatchedArticlesByReporter() {
+        const rangeObj = getRangeObj(state.selectedRange);
+        const now = Date.now();
+        const enabledSources = state.sources.filter(s => s.enabled);
+        const enabledSourceNames = new Set(enabledSources.map(s => s.name));
+        const enabledSourceDomains = new Set(enabledSources.map(s => extractDomain(s.urlOrDomain)));
+        const enabledKeywords = state.keywords.filter(k => k.enabled);
+
+        const candidateArticles = state.articles
+          .filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now) && (enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain)))
+          .sort((a, b) => b.publishedAt - a.publishedAt)
+          .map(a => {
+            const m = matchArticle(a, enabledKeywords);
+            return { ...a, matchedTerms: m.matchedTerms, matchedGroups: m.matchedGroups };
+          });
+
+        const byRepId = new Map();
+        for (const rep of (state.reporters || [])) {
+          const hits = candidateArticles.filter(a => matchReporterForArticle(a, rep, a.matchedTerms.length));
+          byRepId.set(rep.id, hits);
+        }
+        return { byRepId, rangeObj };
+      }
+
+      function updateRepCollapseAllButton() {
+        const btn = document.getElementById('btn-rep-collapse-all');
+        if (!btn) return;
+        const count = state.expandedReporterIds ? state.expandedReporterIds.size : 0;
+        btn.classList.toggle('hidden', count === 0);
+        if (count > 0) btn.textContent = `全部收合預覽 (${count})`;
+      }
+
+      function renderReportersTab() {
+        initRepGroupDragListenersOnce();
+        initRepItemDragListenersOnce();
+        initGlassTimeRangeSlider('rep-time-range-bar', 'rep-time-range-thumb');
+        if (!state.expandedReporterIds) state.expandedReporterIds = new Set();
+        if (!state.expandedReporterGroups) state.expandedReporterGroups = new Set();
+
+        const reporters = state.reporters || [];
+        const enabled = reporters.filter(r => r.enabled).length;
+        const allGroups = getAllReporterGroups();
+        const { byRepId, rangeObj } = getMatchedArticlesByReporter();
+        const totalReportersWithHits = reporters.filter(r => (byRepId.get(r.id) || []).length > 0).length;
+
+        // Precompute distinct matched news count per reporter group
+        const groupNewsCountMap = new Map();
+        for (const g of allGroups) {
+          const uniqueIds = new Set();
+          for (const rep of reporters) {
+            if (((rep.groupName || '未分類記者').trim() || '未分類記者') !== g) continue;
+            for (const art of (byRepId.get(rep.id) || [])) {
+              uniqueIds.add(art.id);
+            }
+          }
+          groupNewsCountMap.set(g, uniqueIds.size);
+        }
+
+        document.getElementById('rep-stats').textContent =
+          `已啟用 ${enabled} / 共 ${reporters.length} 位記者 · ${allGroups.length} / ${MAX_REPORTER_GROUPS} 個分組 · ${rangeObj.label}共 ${totalReportersWithHits} 位有命中文章`;
+
+        // Update frosted-glass non-overlapping time slider on Reporters tab
+        updateGlassTimeRangeSlider('rep-time-range-bar', 'rep-time-range-thumb', getReporterRangeBucketCounts());
+
+        // Sync "only show reporters with hits" toggle button
+        const onlyHitsBtn = document.getElementById('btn-rep-only-hits');
+        if (onlyHitsBtn) {
+          onlyHitsBtn.textContent = `僅看有命中的文章 (${totalReportersWithHits})`;
+          onlyHitsBtn.style.borderColor = state.repOnlyHits ? 'var(--cw-red-active)' : 'var(--border-subtle)';
+          onlyHitsBtn.style.color = state.repOnlyHits ? 'var(--cw-red-soft-text)' : 'var(--text-main)';
+          onlyHitsBtn.style.backgroundColor = state.repOnlyHits ? 'var(--cw-red-soft-bg)' : 'var(--bg-elevated)';
+          onlyHitsBtn.onclick = () => {
+            state.repOnlyHits = !state.repOnlyHits;
+            if (state.repOnlyHits) {
+              allGroups.forEach(g => state.expandedReporterGroups.add(g));
+            }
+            renderReportersTab();
+          };
+        }
+
+        // Sync "expand/collapse all reporter groups" toggle button
+        const toggleAllGroupsBtn = document.getElementById('btn-rep-toggle-all-groups');
+        if (toggleAllGroupsBtn) {
+          const allOpen = allGroups.length > 0 && allGroups.every(g => state.expandedReporterGroups.has(g));
+          toggleAllGroupsBtn.textContent = allOpen ? '全部收合群組' : '全部展開群組';
+          toggleAllGroupsBtn.onclick = () => {
+            if (allOpen) {
+              state.expandedReporterGroups.clear();
+            } else {
+              allGroups.forEach(g => state.expandedReporterGroups.add(g));
+            }
+            renderReportersTab();
+          };
+        }
+
+        // Sync "collapse all expanded previews" button
+        const collapseAllBtn = document.getElementById('btn-rep-collapse-all');
+        if (collapseAllBtn) {
+          collapseAllBtn.onclick = () => {
+            state.expandedReporterIds.clear();
+            renderReportersTab();
+          };
+        }
+
+        // Prune expanded IDs with 0 hits in current range
+        for (const id of Array.from(state.expandedReporterIds)) {
+          const hits = byRepId.get(id);
+          if (!hits || hits.length === 0) state.expandedReporterIds.delete(id);
+        }
+        updateRepCollapseAllButton();
+
+        const q = normalizeText(state.repSearch);
+        const byGroup = new Map();
+        for (const g of allGroups) {
+          let items = reporters.filter(r => ((r.groupName || '未分類記者').trim() || '未分類記者') === g);
+          if (state.repOnlyHits) {
+            items = items.filter(r => (byRepId.get(r.id) || []).length > 0);
+          }
+          if (!q) {
+            if (!state.repOnlyHits || items.length > 0) {
+              byGroup.set(g, items);
+            }
+          } else {
+            const matched = items.filter(r =>
+              normalizeText(r.name).includes(q) ||
+              normalizeText(r.siteName || '').includes(q) ||
+              normalizeText(r.siteDomain || '').includes(q) ||
+              normalizeText(r.beatNote || '').includes(q) ||
+              normalizeText(g).includes(q)
+            );
+            if (matched.length > 0 || (!state.repOnlyHits && normalizeText(g).includes(q))) {
+              byGroup.set(g, matched);
+            }
+          }
+        }
+
+        const container = document.getElementById('rep-groups-container');
+        if (byGroup.size === 0) {
+          const emptyMsg = state.repOnlyHits
+            ? `${rangeObj.label}尚無命中文章的追蹤記者，可切換上方時段（如「1～6小時」、「6～24小時」或「全部」）或取消「僅看有命中的文章」。`
+            : `可點上方「＋ 新增追蹤記者」或「新增記者群組」建立記者追蹤清單（上限 ${MAX_REPORTER_GROUPS} 組、每組 ${MAX_REPORTERS_PER_GROUP} 位）。`;
+          container.innerHTML = `
+            <div class="cw-card rounded-2xl p-8 text-center space-y-2">
+              <p class="text-sm font-semibold">找不到符合的記者或群組</p>
+              <p class="text-xs cw-muted">${emptyMsg}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const bmSet = new Set(state.bookmarks);
+
+        container.innerHTML = Array.from(byGroup.entries()).map(([groupName, items]) => {
+          const totalInGroup = countReportersInGroup(groupName);
+          const groupEnabled = items.filter(r => r.enabled).length;
+          const groupNewsCount = groupNewsCountMap.get(groupName) || 0;
+          const anyOn = groupEnabled > 0;
+          // Reporter groups default to collapsed unless explicitly expanded or actively searching
+          const isGroupExpanded = state.expandedReporterGroups.has(groupName) || Boolean(q);
+
+          const cardsHtml = items.length > 0
+            ? items.map(rep => {
+                const hits = byRepId.get(rep.id) || [];
+                const hitCount = hits.length;
+                const isExpanded = hitCount > 0 && state.expandedReporterIds.has(rep.id);
+
+                const siteLabel = rep.siteDomain
+                  ? `限：${rep.siteName || rep.siteDomain}`
+                  : '全站比對';
+
+                const ruleStyle = rep.rule === 'all'
+                  ? 'background-color: var(--warn-bg); color: var(--warn-text);'
+                  : 'background-color: rgba(255,255,255,0.06); color: var(--text-muted);';
+                const ruleText = rep.rule === 'all' ? '全抓文章' : '限命中關鍵字';
+
+                const hitBadgeHtml = hitCount > 0
+                  ? `<button type="button" data-rep-expand="${rep.id}"
+                      class="kw-hit-pill ${isExpanded ? 'is-active' : ''} inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer shrink-0"
+                      title="點擊展開或收合此記者文章預覽">
+                      <span>● 已抓取 ${hitCount} 則</span>
+                      <span class="rep-expand-arrow">${isExpanded ? '▴' : '▾'}</span>
+                    </button>`
+                  : `<span class="text-xs cw-muted shrink-0">● 已抓取 0 則</span>`;
+
+                const previewArticlesHtml = hitCount > 0
+                  ? hits.map(article => {
+                      const isSaved = bmSet.has(article.id);
+                      const kwTagsHtml = (article.matchedTerms || []).slice(0, 4).map(t =>
+                        `<span class="cw-tag px-1.5 py-0.5 rounded text-xs font-medium">#${escapeHtml(t)}</span>`
+                      ).join('') + ((article.matchedTerms || []).length > 4
+                        ? `<span class="text-xs cw-muted">+${article.matchedTerms.length - 4}</span>` : '');
+                      const exclusiveHtml = (article.matchedTerms || []).length === 0
+                        ? `<span class="px-1.5 py-0.5 rounded text-xs font-medium" style="background-color: var(--warn-bg); color: var(--warn-text);">全抓獨家</span>`
+                        : '';
+
+                      return `
+                        <div class="rounded-xl p-2.5 space-y-1.5 border cw-border" style="background-color: var(--bg-surface);">
+                          <div class="flex items-center justify-between gap-2 text-xs cw-muted">
+                            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                              <span class="font-semibold truncate" style="color: var(--text-main);">${escapeHtml(article.sourceName)}</span>
+                              <span>·</span>
+                              <span class="shrink-0">${formatRelativeTime(article.publishedAt)}</span>
+                              ${kwTagsHtml}${exclusiveHtml}
+                            </div>
+                            <button type="button" data-rep-bm="${escapeHtml(article.id)}"
+                              class="rep-preview-bm-btn text-sm px-1 leading-none shrink-0 cursor-pointer"
+                              style="color: ${isSaved ? '#fbbf24' : 'var(--text-subtle)'};"
+                              title="${isSaved ? '取消收藏' : '收藏以利選題追蹤'}">
+                              ${isSaved ? '★' : '☆'}
+                            </button>
+                          </div>
+                          <div class="text-xs sm:text-[13px] font-semibold leading-snug" style="color: var(--text-main);">
+                            ${highlightMatches(article.title, article.matchedTerms)}
+                          </div>
+                          ${article.summary ? `<p class="text-xs cw-muted leading-relaxed line-clamp-2">${highlightMatches(article.summary, article.matchedTerms)}</p>` : ''}
+                          <div class="flex items-center justify-end pt-0.5">
+                            <a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer"
+                               class="text-xs font-medium hover:underline" style="color: var(--cw-red-soft-text);">
+                              閱讀原文 ↗
+                            </a>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')
+                  : '';
+
+                const metaLineHtml = (rep.beatNote || rep.authorUrl)
+                  ? `<div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs cw-muted">
+                      ${rep.beatNote ? `<span class="truncate">${escapeHtml(rep.beatNote)}</span>` : ''}
+                      ${rep.authorUrl ? `<a href="${escapeHtml(rep.authorUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 hover:underline" style="color: var(--info-text);">作者專頁 ↗</a>` : ''}
+                    </div>`
+                  : '';
+
+                return `
+                  <div class="rep-item-card kw-item-card cw-elevated rounded-xl px-3 py-2.5 border cw-border ${isExpanded ? 'is-expanded' : ''}"
+                       data-rep-card="${rep.id}" data-group-name="${escapeHtml(groupName)}" data-rep-name="${escapeHtml(rep.name)}" data-rep-hits="已抓取 ${hitCount} 則">
+                    <div class="rep-card-row flex items-center justify-between gap-2.5 select-none">
+                      <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <span class="rep-drag-handle src-drag-handle shrink-0 select-none text-sm leading-none" title="按住上下拖拉調整記者排序或跨群組移動" aria-label="拖拉記者排序">⋮⋮</span>
+                        <div class="min-w-0 space-y-1 flex-1">
+                          <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold truncate" style="color: ${rep.enabled ? 'var(--text-main)' : 'var(--text-subtle)'};">
+                              ✍️ ${escapeHtml(rep.name)}
+                            </h4>
+                            <button type="button" data-rep-edit="${rep.id}"
+                              class="rep-edit-btn cw-muted hover:opacity-100 px-1.5 py-0.5 rounded text-xs shrink-0 transition cursor-pointer"
+                              style="background-color: rgba(255,255,255,0.05);"
+                              title="編輯記者資料與抓取規則" aria-label="編輯記者資料">✎</button>
+                            <span class="text-xs px-2 py-0.5 rounded-full font-medium shrink-0" style="background-color: var(--info-bg); color: var(--info-text);">
+                              ${escapeHtml(siteLabel)}
+                            </span>
+                            <button type="button" data-rep-rule-toggle="${rep.id}"
+                              class="rep-rule-btn text-xs px-2 py-0.5 rounded-full font-medium shrink-0 cursor-pointer transition"
+                              style="${ruleStyle}"
+                              title="點擊快速切換「全抓文章／限命中關鍵字」">
+                              ${ruleText}
+                            </button>
+                            ${hitBadgeHtml}
+                            ${!rep.enabled ? '<span class="text-xs cw-muted shrink-0">（已關閉）</span>' : ''}
+                          </div>
+                          ${metaLineHtml}
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <label class="cw-switch" title="啟用／停用追蹤此記者">
+                          <input type="checkbox" class="rep-toggle-input" data-rep-id="${rep.id}" ${rep.enabled ? 'checked' : ''} />
+                          <span class="cw-slider"></span>
+                        </label>
+                        <button type="button" data-rep-del="${rep.id}" class="rep-del-btn cw-muted hover:opacity-100 text-xs px-1 py-1" title="刪除此記者">刪除</button>
+                      </div>
+                    </div>
+                    ${hitCount > 0 ? `
+                      <div class="kw-acc-body ${isExpanded ? 'is-open' : ''}" data-rep-acc="${rep.id}">
+                        <div class="kw-acc-inner">
+                          <div class="pt-2.5 mt-2.5 border-t cw-border space-y-2">
+                            <div class="flex items-center justify-between gap-2 text-xs cw-muted">
+                              <span>${escapeHtml(rangeObj.label)}抓取到 ${hitCount} 則文章</span>
+                              <button type="button" data-rep-expand="${rep.id}" class="rep-acc-collapse-btn cw-muted hover:opacity-100 text-xs cursor-pointer">收合 ▴</button>
+                            </div>
+                            <div class="space-y-2 ${hitCount > 3 ? 'max-h-80 overflow-y-auto pr-1' : ''}">
+                              ${previewArticlesHtml}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')
+            : `<p class="rep-empty-hint text-xs cw-muted py-2">此群組目前尚無記者，可拖拉其他記者進來，或點上方「＋ 新增追蹤記者」加入。</p>`;
+
+          const groupNewsPillStyle = groupNewsCount > 0
+            ? 'background-color: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(52, 211, 153, 0.28);'
+            : 'background-color: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border-subtle);';
+
+          return `
+            <div class="rep-group-card cw-card rounded-2xl p-4 space-y-3 transition" data-group-name="${escapeHtml(groupName)}">
+              <div class="rep-group-header flex items-center justify-between gap-2 ${isGroupExpanded ? 'pb-2 border-b cw-border' : ''} select-none">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span class="rep-group-drag-handle src-drag-handle shrink-0 select-none text-base leading-none" title="按住上下拖拉調整記者群組排序" aria-label="拖拉記者群組排序">⋮⋮</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                      <h3 class="text-sm font-bold truncate">${escapeHtml(groupName)}</h3>
+                      <button type="button" data-rep-group-rename="${escapeHtml(groupName)}"
+                        class="rep-group-rename-btn cw-muted hover:opacity-100 px-1.5 py-0.5 rounded text-xs shrink-0 transition"
+                        style="background-color: rgba(255,255,255,0.06);"
+                        title="修改記者群組名稱" aria-label="修改記者群組名稱">✎</button>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shrink-0" style="${groupNewsPillStyle}">
+                        ● 已抓到 ${groupNewsCount} 則新聞
+                      </span>
+                    </div>
+                    <p class="text-xs cw-muted mt-0.5">啟用 ${groupEnabled} / 共 ${totalInGroup} 位（上限 ${MAX_REPORTERS_PER_GROUP} 位）</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-rep-group-collapse="${escapeHtml(groupName)}"
+                    class="rep-group-collapse-btn cw-muted hover:opacity-100 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer"
+                    style="background-color: rgba(255,255,255,0.06);"
+                    title="${isGroupExpanded ? '收合此群組' : '展開此群組'}">
+                    ${isGroupExpanded ? '收合 ▾' : '展開 ▸'}
+                  </button>
+                  <label class="cw-switch" title="整組開關">
+                    <input type="checkbox" class="rep-group-toggle-input" data-rep-group-toggle="${escapeHtml(groupName)}" ${anyOn ? 'checked' : ''} ${items.length === 0 ? 'disabled' : ''} />
+                    <span class="cw-slider"></span>
+                  </label>
+                  <button type="button" data-rep-group-del="${escapeHtml(groupName)}" class="rep-group-del-btn cw-muted hover:opacity-100 text-xs px-1.5 py-1" title="刪除整組記者">刪除</button>
+                </div>
+              </div>
+              ${isGroupExpanded ? `<div class="rep-group-items space-y-2 min-h-[28px]">${cardsHtml}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        // Bind reporter group collapse/expand toggle
+        container.querySelectorAll('.rep-group-collapse-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const g = btn.dataset.repGroupCollapse;
+            if (state.expandedReporterGroups.has(g)) state.expandedReporterGroups.delete(g);
+            else state.expandedReporterGroups.add(g);
+            renderReportersTab();
+          });
+        });
+
+        // Bind reporter group rename button
+        container.querySelectorAll('.rep-group-rename-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openRenameReporterGroupModal(btn.dataset.repGroupRename);
+          });
+        });
+
+        // Bind long-press & grip drag-and-drop on reporter group headers
+        container.querySelectorAll('.rep-group-header').forEach(headerEl => {
+          headerEl.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            if (e.target.closest('button, label, input, a')) return;
+            const groupEl = headerEl.closest('.rep-group-card');
+            if (!groupEl) return;
+            const gName = groupEl.dataset.groupName;
+            const isHandle = Boolean(e.target.closest('.rep-group-drag-handle'));
+            if (isHandle) e.preventDefault();
+            window.__cwStartRepGroupDrag(groupEl, gName, `已抓到 ${groupNewsCountMap.get(gName) || 0} 則新聞`, e, isHandle);
+          });
+        });
+
+        // Bind long-press & grip drag-and-drop on individual reporter cards
+        container.querySelectorAll('.rep-card-row').forEach(rowEl => {
+          rowEl.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            if (e.target.closest('button, label, input, a')) return;
+            const cardEl = rowEl.closest('.rep-item-card');
+            if (!cardEl) return;
+            const isHandle = Boolean(e.target.closest('.rep-drag-handle'));
+            if (isHandle) e.preventDefault();
+            window.__cwStartRepItemDrag(
+              cardEl,
+              cardEl.dataset.repCard,
+              cardEl.dataset.repName || '',
+              cardEl.dataset.repHits || '',
+              cardEl.dataset.groupName,
+              e,
+              isHandle
+            );
+          });
+        });
+
+        // Bind reporter edit modal
+        container.querySelectorAll('.rep-edit-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const rep = state.reporters.find(r => r.id === btn.dataset.repEdit);
+            if (rep) openEditReporterModal(rep);
+          });
+        });
+
+        // Bind quick capture rule toggle ('all' <-> 'kw')
+        container.querySelectorAll('.rep-rule-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const rep = state.reporters.find(r => r.id === btn.dataset.repRuleToggle);
+            if (!rep) return;
+            rep.rule = rep.rule === 'all' ? 'kw' : 'all';
+            persistState();
+            renderAll();
+            showToast(`已將「${rep.name}」切換為「${rep.rule === 'all' ? '全抓文章' : '限命中關鍵字'}」`);
+          });
+        });
+
+        // Bind Scheme B smooth inline accordion toggle for reporter articles
+        container.querySelectorAll('[data-rep-expand]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const repId = btn.dataset.repExpand;
+            const cardEl = container.querySelector(`.rep-item-card[data-rep-card="${repId}"]`);
+            const accEl = container.querySelector(`.kw-acc-body[data-rep-acc="${repId}"]`);
+            if (!cardEl || !accEl) return;
+
+            const willOpen = !state.expandedReporterIds.has(repId);
+            if (willOpen) state.expandedReporterIds.add(repId);
+            else state.expandedReporterIds.delete(repId);
+
+            accEl.classList.toggle('is-open', willOpen);
+            cardEl.classList.toggle('is-expanded', willOpen);
+            const pillBtn = cardEl.querySelector('.kw-hit-pill');
+            if (pillBtn) {
+              pillBtn.classList.toggle('is-active', willOpen);
+              const arrowEl = pillBtn.querySelector('.rep-expand-arrow');
+              if (arrowEl) arrowEl.textContent = willOpen ? '▴' : '▾';
+            }
+            updateRepCollapseAllButton();
+          });
+        });
+
+        // Bind bookmark button inside expanded reporter article preview
+        container.querySelectorAll('.rep-preview-bm-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.repBm;
+            const idx = state.bookmarks.indexOf(id);
+            const nowSaved = idx < 0;
+            if (nowSaved) {
+              state.bookmarks.push(id);
+              showToast('已加入選題收藏');
+            } else {
+              state.bookmarks.splice(idx, 1);
+            }
+            persistState();
+            container.querySelectorAll(`.rep-preview-bm-btn[data-rep-bm="${CSS.escape(id)}"]`).forEach(b => {
+              b.textContent = nowSaved ? '★' : '☆';
+              b.style.color = nowSaved ? '#fbbf24' : 'var(--text-subtle)';
+              b.title = nowSaved ? '取消收藏' : '收藏以利選題追蹤';
+            });
+            renderNewsTab();
+            renderKeywordsTab();
+            renderSourcesTab();
+          });
+        });
+
+        // Bind per-reporter toggle switch
+        container.querySelectorAll('.rep-toggle-input').forEach(input => {
+          input.addEventListener('change', () => {
+            const rep = state.reporters.find(r => r.id === input.dataset.repId);
+            if (rep) {
+              rep.enabled = input.checked;
+              persistState();
+              renderAll();
+            }
+          });
+        });
+
+        // Bind per-reporter delete button
+        container.querySelectorAll('.rep-del-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = state.reporters.find(r => r.id === btn.dataset.repDel);
+            if (target) {
+              const g = (target.groupName || '未分類記者').trim();
+              if (g && !state.customReporterGroups.includes(g)) state.customReporterGroups.push(g);
+            }
+            state.expandedReporterIds.delete(btn.dataset.repDel);
+            state.reporters = state.reporters.filter(r => r.id !== btn.dataset.repDel);
+            persistState();
+            renderAll();
+            if (target) showToast(`已移除追蹤記者「${target.name}」`);
+          });
+        });
+
+        // Bind reporter group toggle switch
+        container.querySelectorAll('.rep-group-toggle-input').forEach(input => {
+          input.addEventListener('change', () => {
+            const g = input.dataset.repGroupToggle;
+            state.reporters.forEach(r => {
+              if (((r.groupName || '未分類記者').trim() || '未分類記者') === g) {
+                r.enabled = input.checked;
+              }
+            });
+            persistState();
+            renderAll();
+            showToast(`已${input.checked ? '開啟' : '關閉'}記者群組「${g}」`);
+          });
+        });
+
+        // Bind reporter group delete button
+        container.querySelectorAll('.rep-group-del-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const g = btn.dataset.repGroupDel;
+            state.reporters = state.reporters.filter(r => ((r.groupName || '未分類記者').trim() || '未分類記者') !== g);
+            state.customReporterGroups = (state.customReporterGroups || []).filter(x => x !== g);
+            state.reporterGroupOrder = (state.reporterGroupOrder || []).filter(x => x !== g);
+            state.expandedReporterGroups.delete(g);
+            persistState();
+            renderAll();
+            showToast(`已刪除記者群組「${g}」`);
+          });
+        });
+      }
+
       function renderSettingsTab() {
         const intervals = [
           { mins: 15, label: '15 分鐘' },
@@ -3813,6 +5415,7 @@
         renderNewsTab();
         renderKeywordsTab();
         renderSourcesTab();
+        renderReportersTab();
         renderSettingsTab();
       }
 
@@ -4286,6 +5889,184 @@
         ]);
       });
 
+      // ---- Reporters Modals (10 groups, 100 reporters/group) ----
+      document.getElementById('btn-open-single-rep').addEventListener('click', () => {
+        const groups = getAllReporterGroups();
+        if (groups.length === 0) {
+          showToast('請先點「新增記者群組」建立至少一個分組');
+          return;
+        }
+        const sites = buildReporterSiteChoices();
+        const siteOptionsHtml = sites.map(s => {
+          const label = s.domain ? `${s.name} (${s.domain})` : '不限網站（全站比對署名）';
+          const val = `${s.domain}||${s.name}`;
+          return `<option value="${escapeHtml(val)}">${escapeHtml(label)}</option>`;
+        }).join('');
+
+        const groupOptionsHtml = groups.map(g => {
+          const cnt = countReportersInGroup(g);
+          const fullTag = cnt >= MAX_REPORTERS_PER_GROUP ? ' - 已滿' : '';
+          return `<option value="${escapeHtml(g)}">${escapeHtml(g)}（${cnt} / ${MAX_REPORTERS_PER_GROUP}${fullTag}）</option>`;
+        }).join('');
+
+        openModal('新增追蹤記者', `
+          <div class="space-y-2.5 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label class="cw-muted">記者姓名（或署名關鍵詞，上限 20 字元）</label>
+                <span id="m-single-rep-counter" class="cw-muted">0 / 20</span>
+              </div>
+              <input id="m-single-rep-name" type="text" maxlength="20" placeholder="例如：嚴雅芳、姚舜、林美欣" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">指定新聞網站（避免同名誤抓）</label>
+              <select id="m-single-rep-site" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
+                ${siteOptionsHtml}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">所屬記者群組（每組上限 ${MAX_REPORTERS_PER_GROUP} 位）</label>
+              <select id="m-single-rep-group" class="cw-input w-full rounded-xl px-3 py-2 text-sm">
+                ${groupOptionsHtml}
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">作者專頁網址（選填，若有作者主頁可直接貼上）</label>
+              <input id="m-single-rep-url" type="url" placeholder="https://www.ctee.com.tw/reporter/..." class="cw-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">主跑領域備註（選填）</label>
+              <input id="m-single-rep-note" type="text" maxlength="80" placeholder="例如：王品、瓦城、餐飲出海與財報" class="cw-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="space-y-1">
+              <label class="cw-muted block">抓取規則</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cw-elevated rounded-xl p-2 border cw-border flex items-start gap-1.5 cursor-pointer">
+                  <input type="radio" name="m-single-rep-rule" value="all" checked class="mt-0.5 accent-[#d60c17]" />
+                  <span><strong>全抓文章</strong><br><span class="cw-muted">不限關鍵字，獨家不漏接</span></span>
+                </label>
+                <label class="cw-elevated rounded-xl p-2 border cw-border flex items-start gap-1.5 cursor-pointer">
+                  <input type="radio" name="m-single-rep-rule" value="kw" class="mt-0.5 accent-[#d60c17]" />
+                  <span><strong>限命中關鍵字</strong><br><span class="cw-muted">只收提及企業／議題</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        `, [
+          { label: '取消', onClick: closeModal },
+          {
+            label: '加入追蹤',
+            primary: true,
+            onClick: () => {
+              const name = document.getElementById('m-single-rep-name').value.trim();
+              const siteVal = document.getElementById('m-single-rep-site').value || '||不限網站';
+              const [siteDomain, siteName] = siteVal.split('||');
+              const groupName = document.getElementById('m-single-rep-group').value.trim();
+              const authorUrl = document.getElementById('m-single-rep-url').value.trim();
+              const beatNote = document.getElementById('m-single-rep-note').value.trim();
+              const ruleRadio = document.querySelector('input[name="m-single-rep-rule"]:checked');
+              const rule = ruleRadio ? ruleRadio.value : 'all';
+
+              if (!name) {
+                showToast('請輸入記者姓名');
+                return;
+              }
+              if (charLen(name) > 20) {
+                showToast('記者姓名不可超過 20 個字元');
+                return;
+              }
+              if (countReportersInGroup(groupName) >= MAX_REPORTERS_PER_GROUP) {
+                showToast(`「${groupName}」已達每組 ${MAX_REPORTERS_PER_GROUP} 位上限`);
+                return;
+              }
+              const exists = state.reporters.some(r =>
+                normalizeText(r.name) === normalizeText(name) &&
+                normalizeText(r.siteDomain || '') === normalizeText(siteDomain || '')
+              );
+              if (exists) {
+                showToast('此媒體的同名記者已在名冊中');
+                return;
+              }
+              state.reporters.push({
+                id: 'rep_' + Date.now(),
+                name,
+                siteName: (siteName || '不限網站').trim(),
+                siteDomain: (siteDomain || '').trim(),
+                authorUrl,
+                groupName,
+                rule,
+                beatNote,
+                enabled: true
+              });
+              state.expandedReporterGroups.add(groupName);
+              persistState();
+              renderAll();
+              closeModal();
+              showToast(`已新增追蹤記者「${name}」至「${groupName}」`);
+            }
+          }
+        ]);
+
+        const repInput = document.getElementById('m-single-rep-name');
+        const counterEl = document.getElementById('m-single-rep-counter');
+        if (repInput && counterEl) {
+          repInput.focus();
+          repInput.addEventListener('input', () => {
+            const len = charLen(repInput.value);
+            counterEl.textContent = `${len} / 20`;
+            counterEl.style.color = len >= 20 ? 'var(--warn-text)' : 'var(--text-muted)';
+          });
+        }
+      });
+
+      document.getElementById('btn-open-new-rep-group').addEventListener('click', () => {
+        const groups = getAllReporterGroups();
+        if (groups.length >= MAX_REPORTER_GROUPS) {
+          showToast(`記者群組已達上限（最多 ${MAX_REPORTER_GROUPS} 個分組），請先刪除現有群組再新增`);
+          return;
+        }
+        openModal(`新增記者群組（目前 ${groups.length} / ${MAX_REPORTER_GROUPS}）`, `
+          <p class="text-xs cw-muted">最多可建立 <strong>${MAX_REPORTER_GROUPS} 個</strong>記者群組，每組上限 <strong>${MAX_REPORTERS_PER_GROUP} 位記者</strong>。</p>
+          <div class="space-y-1">
+            <label class="text-xs cw-muted block">記者群組名稱</label>
+            <input id="m-new-rep-group-name" type="text" maxlength="20" placeholder="例如：海外餐飲專欄、生技零售線" class="cw-input w-full rounded-xl px-3 py-2 text-sm" />
+          </div>
+        `, [
+          { label: '取消', onClick: closeModal },
+          {
+            label: '建立群組',
+            primary: true,
+            onClick: () => {
+              const name = document.getElementById('m-new-rep-group-name').value.trim();
+              if (!name) {
+                showToast('請輸入記者群組名稱');
+                return;
+              }
+              const curGroups = getAllReporterGroups();
+              if (curGroups.includes(name)) {
+                showToast(`群組「${name}」已存在`);
+                return;
+              }
+              if (curGroups.length >= MAX_REPORTER_GROUPS) {
+                showToast(`已達 ${MAX_REPORTER_GROUPS} 個記者群組上限`);
+                return;
+              }
+              if (!state.customReporterGroups.includes(name)) {
+                state.customReporterGroups.push(name);
+              }
+              state.reporterGroupOrder = [...getAllReporterGroups()];
+              persistState();
+              renderAll();
+              closeModal();
+              showToast(`已建立記者群組「${name}」`);
+            }
+          }
+        ]);
+
+        const input = document.getElementById('m-new-rep-group-name');
+        if (input) input.focus();
+      });
+
       // ---- Event Bindings ----
       document.querySelectorAll('[data-nav]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4326,6 +6107,11 @@
       document.getElementById('src-search-input').addEventListener('input', (e) => {
         state.srcSearch = e.target.value;
         renderSourcesTab();
+      });
+
+      document.getElementById('rep-search-input').addEventListener('input', (e) => {
+        state.repSearch = e.target.value;
+        renderReportersTab();
       });
 
       document.getElementById('btn-toggle-bookmarks').addEventListener('click', () => {
