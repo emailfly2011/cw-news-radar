@@ -816,11 +816,6 @@
                 <span class="cw-muted">點擊上方任一有數字的熱力方格，立即預覽該「企業 × 議題」的命中報導摘要</span>
               </div>
             </section>
-
-            <div id="lab-all-hidden-hint" class="hidden cw-card rounded-2xl p-8 text-center space-y-2">
-              <p class="text-sm font-semibold">Lab 統計分析模組目前皆已收合</p>
-              <p class="text-xs cw-muted">可點擊上方模組標籤或「全部開啟模組」立即展開分析圖表。</p>
-            </div>
           </div>
         </div>
       </section>
@@ -6071,13 +6066,8 @@
             if (modEl.nextSibling !== insertBeforeEl) {
               listContainer.insertBefore(modEl, insertBeforeEl);
             }
-          } else {
-            const emptyHint = document.getElementById('lab-all-hidden-hint');
-            if (emptyHint && emptyHint.parentNode === listContainer) {
-              if (modEl.nextSibling !== emptyHint) listContainer.insertBefore(modEl, emptyHint);
-            } else if (listContainer.lastElementChild !== modEl) {
-              listContainer.appendChild(modEl);
-            }
+          } else if (listContainer.lastElementChild !== modEl) {
+            listContainer.appendChild(modEl);
           }
         }
 
@@ -6291,20 +6281,15 @@
         });
 
         // Apply persisted vertical order & visibility to DOM cards inside #lab-modules-body
-        const emptyHint = document.getElementById('lab-all-hidden-hint');
         if (modulesBody) {
+          modulesBody.classList.toggle('hidden', enabledCount === 0);
           for (const m of orderedMeta) {
             const el = document.getElementById('lab-mod-' + m.id);
             if (!el) continue;
             el.classList.toggle('hidden', !state.labModules[m.id]);
-            if (emptyHint && emptyHint.parentNode === modulesBody) {
-              modulesBody.insertBefore(el, emptyHint);
-            } else {
-              modulesBody.appendChild(el);
-            }
+            modulesBody.appendChild(el);
           }
         }
-        if (emptyHint) emptyHint.classList.toggle('hidden', enabledCount > 0);
 
         // Render active modules with live data
         if (state.labModules['1']) renderLabModule1(activeList, rangeObj, termToGroup);
