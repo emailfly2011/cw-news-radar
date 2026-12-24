@@ -65,6 +65,24 @@
       --cw-red-soft-text: #fda4af;
       --cw-mark-bg: rgba(209, 42, 62, 0.28);
       --cw-mark-text: #fecdd3;
+      --cw-accent-bar: #d60c17;
+      --cw-accent-glass-bg: linear-gradient(135deg, rgba(225, 45, 68, 0.68) 0%, rgba(182, 18, 46, 0.48) 100%);
+      --cw-accent-glass-hover: linear-gradient(135deg, rgba(235, 58, 82, 0.78) 0%, rgba(196, 24, 54, 0.58) 100%);
+      --cw-accent-glass-border: rgba(255, 214, 220, 0.34);
+      --cw-accent-glass-border-hover: rgba(255, 224, 230, 0.46);
+      --cw-accent-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), inset 0 -1px 2px rgba(90, 6, 20, 0.35), 0 6px 18px -4px rgba(200, 16, 46, 0.48);
+      --cw-accent-glass-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.44), inset 0 -1px 2px rgba(90, 6, 20, 0.35), 0 8px 22px -4px rgba(200, 16, 46, 0.58);
+      --cw-accent-switch-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), inset 0 -1px 2px rgba(90, 6, 20, 0.35), 0 4px 14px -2px rgba(200, 16, 46, 0.48);
+      --cw-accent-pill-bg: rgba(214, 12, 23, 0.16);
+      --cw-accent-pill-text: #f87171;
+      --cw-accent-pill-border: rgba(214, 12, 23, 0.35);
+      --cw-accent-glow-radial: rgba(200, 16, 46, 0.11);
+      --cw-accent-gate-radial: rgba(200, 16, 46, 0.16);
+      --cw-accent-line: rgba(225, 45, 68, 0.75);
+      --cw-accent-veil-num: #ff3b4f;
+      --cw-accent-drag-bg: rgba(209, 42, 62, 0.08);
+      --cw-accent-drag-ring: rgba(209, 42, 62, 0.25);
+      --cw-accent-rgb: 214, 12, 23;
       --ok-text: #34d399;
       --ok-bg: rgba(52, 211, 153, 0.14);
       --warn-text: #fbbf24;
@@ -73,6 +91,35 @@
       --info-bg: rgba(56, 189, 248, 0.14);
       --grid-line: rgba(148, 163, 184, 0.12);
       --err-text: #f87171;
+    }
+
+    /* Secret KGI Royal Blue (#00367B) Frosted Glass Accent Theme */
+    #app-root[data-theme="dark"][data-accent="blue"] {
+      --cw-red: #0047a3;
+      --cw-red-active: #1266d4;
+      --cw-red-hover: #2076e4;
+      --cw-red-soft-bg: rgba(0, 54, 123, 0.44);
+      --cw-red-soft-text: #93c5fd;
+      --cw-mark-bg: rgba(0, 82, 186, 0.36);
+      --cw-mark-text: #bfdbfe;
+      --cw-accent-bar: #0047a3;
+      --cw-accent-glass-bg: linear-gradient(135deg, rgba(18, 102, 212, 0.76) 0%, rgba(0, 54, 123, 0.72) 100%);
+      --cw-accent-glass-hover: linear-gradient(135deg, rgba(32, 118, 228, 0.84) 0%, rgba(0, 66, 148, 0.80) 100%);
+      --cw-accent-glass-border: rgba(165, 212, 255, 0.38);
+      --cw-accent-glass-border-hover: rgba(191, 224, 255, 0.50);
+      --cw-accent-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), inset 0 -1px 2px rgba(0, 18, 48, 0.48), 0 6px 20px -4px rgba(0, 82, 186, 0.56);
+      --cw-accent-glass-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.46), inset 0 -1px 2px rgba(0, 18, 48, 0.48), 0 8px 24px -4px rgba(0, 96, 214, 0.66);
+      --cw-accent-switch-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), inset 0 -1px 2px rgba(0, 18, 48, 0.48), 0 4px 14px -2px rgba(0, 82, 186, 0.56);
+      --cw-accent-pill-bg: rgba(0, 74, 173, 0.22);
+      --cw-accent-pill-text: #93c5fd;
+      --cw-accent-pill-border: rgba(59, 130, 246, 0.40);
+      --cw-accent-glow-radial: rgba(0, 71, 163, 0.20);
+      --cw-accent-gate-radial: rgba(0, 71, 163, 0.24);
+      --cw-accent-line: rgba(37, 116, 224, 0.85);
+      --cw-accent-veil-num: #60a5fa;
+      --cw-accent-drag-bg: rgba(0, 82, 186, 0.12);
+      --cw-accent-drag-ring: rgba(59, 130, 246, 0.32);
+      --cw-accent-rgb: 18, 102, 212;
     }
 
     #app-root[data-theme="light"] {
@@ -134,16 +181,13 @@
     .nav-btn.is-active {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(225, 45, 68, 0.68) 0%, rgba(182, 18, 46, 0.48) 100%);
+      background: var(--cw-accent-glass-bg);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       backdrop-filter: blur(18px) saturate(175%);
-      border: 1px solid rgba(255, 214, 220, 0.34);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.38),
-        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
-        0 6px 18px -4px rgba(200, 16, 46, 0.48);
-      color: #fff5f6;
-      transition: background 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+      border: 1px solid var(--cw-accent-glass-border);
+      box-shadow: var(--cw-accent-glass-shadow);
+      color: #f8fafc;
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, transform 0.1s ease;
     }
     .cw-red-glass::after,
     .cw-btn-primary::after,
@@ -156,12 +200,9 @@
       pointer-events: none;
     }
     .cw-btn-primary:hover {
-      background: linear-gradient(135deg, rgba(235, 58, 82, 0.78) 0%, rgba(196, 24, 54, 0.58) 100%);
-      border-color: rgba(255, 224, 230, 0.46);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.44),
-        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
-        0 8px 22px -4px rgba(200, 16, 46, 0.58);
+      background: var(--cw-accent-glass-hover);
+      border-color: var(--cw-accent-glass-border-hover);
+      box-shadow: var(--cw-accent-glass-shadow-hover);
     }
     .cw-btn-primary:active { transform: scale(0.98); }
     .cw-sync-cooldown-btn {
@@ -198,13 +239,13 @@
       background: rgba(72, 79, 94, 0.56);
       backdrop-filter: blur(1px);
       -webkit-backdrop-filter: blur(1px);
-      color: #ff3b4f;
+      color: var(--cw-accent-veil-num);
       font-weight: 800;
       letter-spacing: 0.03em;
       text-shadow: 0 1px 6px rgba(10, 12, 18, 0.9), 0 0 2px rgba(10, 12, 18, 0.85);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, color 0.25s ease;
     }
     .cw-sync-cooldown-btn.is-cooldown .cw-sync-veil {
       opacity: 1;
@@ -254,7 +295,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .cw-slider::before {
       content: "";
@@ -281,14 +322,11 @@
       transition: opacity 0.2s ease;
     }
     .cw-switch input:checked + .cw-slider {
-      background: linear-gradient(135deg, rgba(225, 45, 68, 0.68) 0%, rgba(182, 18, 46, 0.48) 100%);
+      background: var(--cw-accent-glass-bg);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       backdrop-filter: blur(18px) saturate(175%);
-      border-color: rgba(255, 214, 220, 0.34);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.38),
-        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
-        0 4px 14px -2px rgba(200, 16, 46, 0.48);
+      border-color: var(--cw-accent-glass-border);
+      box-shadow: var(--cw-accent-switch-shadow);
     }
     .cw-switch input:checked + .cw-slider::after {
       opacity: 1;
@@ -304,7 +342,7 @@
     /* Frosted-Glass Sliding Segmented Switch */
     .glass-filter-wrap {
       position: relative;
-      background-image: radial-gradient(ellipse 60% 120% at 28% 50%, rgba(200, 16, 46, 0.11), transparent 70%);
+      background-image: radial-gradient(ellipse 60% 120% at 28% 50%, var(--cw-accent-glow-radial), transparent 70%);
     }
     #app-root[data-theme="light"] .glass-filter-wrap {
       background-image: radial-gradient(ellipse 60% 120% at 28% 50%, rgba(200, 16, 46, 0.06), transparent 70%);
@@ -348,17 +386,16 @@
       width: 20%;
       height: 100%;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(225, 45, 68, 0.68) 0%, rgba(182, 18, 46, 0.48) 100%);
+      background: var(--cw-accent-glass-bg);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
       backdrop-filter: blur(18px) saturate(175%);
-      border: 1px solid rgba(255, 214, 220, 0.34);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.38),
-        inset 0 -1px 2px rgba(90, 6, 20, 0.35),
-        0 6px 18px -4px rgba(200, 16, 46, 0.48);
+      border: 1px solid var(--cw-accent-glass-border);
+      box-shadow: var(--cw-accent-glass-shadow);
       transform: translate3d(0%, 0, 0);
       transition:
         transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+        background 0.25s ease,
+        border-color 0.25s ease,
         box-shadow 0.25s ease;
       will-change: transform;
       overflow: hidden;
@@ -375,9 +412,7 @@
 
     .glass-thumb.is-dragging {
       transition: none;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.48),
-        0 8px 22px -4px rgba(200, 16, 46, 0.62);
+      box-shadow: var(--cw-accent-glass-shadow-hover);
     }
 
     #app-root[data-theme="light"] .glass-thumb {
@@ -592,7 +627,7 @@
   <div id="app-root" data-theme="dark" class="flex flex-col min-h-screen">
     <!-- Top Navigation Header (with iOS notch safe-area + #D60C17 masthead trim) -->
     <header class="cw-surface pwa-header-safe border-b cw-border sticky top-0 z-30">
-      <div style="height: 3px; background-color: #d60c17;" class="w-full shrink-0"></div>
+      <div style="height: 3px; background-color: var(--cw-accent-bar); transition: background-color 0.25s ease;" class="w-full shrink-0"></div>
       <div class="max-w-6xl mx-auto px-3.5 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3">
         <!-- Pure Red Square Logo + Title -->
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -710,7 +745,7 @@
           <!-- Plain-Language Matching Rule Strip -->
           <div class="rounded-xl px-3.5 py-2.5 border cw-border cw-elevated flex flex-wrap items-center gap-2 text-xs">
             <span class="font-bold">命中規則：</span>
-            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">主體（單獨即命中）</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold" style="background: var(--cw-accent-pill-bg); color: var(--cw-accent-pill-text); border: 1px solid var(--cw-accent-pill-border);">主體（單獨即命中）</span>
             <span class="cw-muted font-bold">＋</span>
             <span class="px-2 py-0.5 rounded-md font-semibold" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">議題（需搭配主體）</span>
             <span class="cw-muted">· 僅命中議題但未提到主體的新聞將自動過濾</span>
@@ -822,7 +857,7 @@
               </span>
             </div>
             <div class="flex flex-wrap items-start gap-2 leading-relaxed">
-              <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">僅抓命中關鍵字</span>
+              <span class="px-2 py-0.5 rounded-md font-semibold shrink-0" style="background: var(--cw-accent-pill-bg); color: var(--cw-accent-pill-text); border: 1px solid var(--cw-accent-pill-border);">僅抓命中關鍵字</span>
               <span class="cw-muted flex-1 min-w-[200px]">
                 必須符合「追蹤網站 ＋ 記者名冊」<strong style="color: var(--text-main);">且同時符合關鍵字規則</strong>（命中主體，或主體＋議題雙命中）才顯示；純議題不計入。
               </span>
@@ -1049,7 +1084,7 @@
         </div>
 
         <!-- ADMIN-ONLY CONTROL CENTER (Strictly hidden unless signed-in Google email matches hashed admin identity) -->
-        <div id="admin-panel-card" class="hidden cw-card rounded-2xl p-4 sm:p-5 space-y-4" style="border-color: rgba(214, 12, 23, 0.35);">
+        <div id="admin-panel-card" class="hidden cw-card rounded-2xl p-4 sm:p-5 space-y-4" style="border-color: var(--cw-accent-pill-border);">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b cw-border">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text);">
@@ -1108,13 +1143,18 @@
 
         <!-- Credits / Magazine Colophon Card (Plan C) -->
         <div class="cw-card rounded-2xl overflow-hidden text-center">
-          <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, rgba(225, 45, 68, 0.75), transparent);"></div>
+          <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, var(--cw-accent-line), transparent);"></div>
           <div class="px-5 py-5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-center gap-2">
-              <div class="cw-red-glass w-4 h-4 rounded shrink-0" aria-hidden="true"></div>
+              <button
+                id="btn-secret-accent-toggle"
+                type="button"
+                class="cw-red-glass w-4 h-4 rounded shrink-0 cursor-pointer active:scale-90 transition-transform"
+                aria-label="切換系統主題色"
+              ></button>
               <span class="text-xs font-bold tracking-widest uppercase" style="color: #d1d5db;">新聞雷達 · NEWS RADAR</span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-mono tabular-nums border" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: #9ca3af;">
-                <span class="font-bold" style="color: #fda4af;">v2.3.0</span>
+                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.3.0</span>
                 <span style="color: #4b5563;">|</span>
                 <span>2026/12/25</span>
               </span>
@@ -1122,7 +1162,7 @@
             <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
               <span>
                 <span class="text-xs cw-muted mr-1.5">創意發想</span>
-                <a href="https://www.cw.com.tw/author/8948" target="_blank" rel="noopener noreferrer" class="font-bold text-white underline decoration-white/30 underline-offset-4 hover:text-rose-200 hover:decoration-rose-300 transition">張方毓</a>
+                <a href="https://www.cw.com.tw/author/8948" target="_blank" rel="noopener noreferrer" class="font-bold text-white underline decoration-white/30 underline-offset-4 hover:opacity-80 transition">張方毓</a>
               </span>
               <span class="cw-subtle">｜</span>
               <span><span class="text-xs cw-muted mr-1.5">系統設計</span><strong class="text-white">邱振盛</strong></span>
@@ -1172,7 +1212,7 @@
     </div>
 
     <!-- Mandatory Google Login & Disabled-Account Gate Overlay (z-40) -->
-    <div id="auth-gate-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, rgba(200, 16, 46, 0.16), #11141b 60%);">
+    <div id="auth-gate-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, var(--cw-accent-gate-radial), #11141b 60%);">
       <div id="auth-gate-card" class="cw-card rounded-3xl w-full max-w-sm p-6 sm:p-7 space-y-5 shadow-2xl" style="border-color: rgba(255,255,255,0.12);">
         <div class="flex flex-col items-center text-center space-y-3">
           <div id="auth-gate-logo" role="img" aria-label="新聞雷達" class="cw-red-glass w-11 h-11 rounded-xl"></div>
@@ -3896,14 +3936,37 @@
       }
 
       // ---- Render Functions ----
+      const ACCENT_THEME_KEY = 'cw_news_radar_accent_v1';
+      function getSavedAccentTheme() {
+        try {
+          return localStorage.getItem(ACCENT_THEME_KEY) === 'blue' ? 'blue' : 'red';
+        } catch (_) {
+          return 'red';
+        }
+      }
+      function isBlueAccentTheme() {
+        const root = document.getElementById('app-root');
+        return root ? root.getAttribute('data-accent') === 'blue' : getSavedAccentTheme() === 'blue';
+      }
       function applyTheme() {
         state.theme = 'dark';
-        document.getElementById('app-root').setAttribute('data-theme', 'dark');
+        const root = document.getElementById('app-root');
+        root.setAttribute('data-theme', 'dark');
+        root.setAttribute('data-accent', getSavedAccentTheme());
         const bgColor = '#11141b';
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) metaTheme.setAttribute('content', bgColor);
         document.documentElement.style.backgroundColor = bgColor;
         document.body.style.backgroundColor = bgColor;
+      }
+      function toggleSecretAccentTheme() {
+        const next = isBlueAccentTheme() ? 'red' : 'blue';
+        try { localStorage.setItem(ACCENT_THEME_KEY, next); } catch (_) {}
+        const root = document.getElementById('app-root');
+        if (root) root.setAttribute('data-accent', next);
+        renderHeader();
+        if (state.activeTab === 'settings') renderLabSection();
+        showToast(next === 'blue' ? '已切換為凱基藍毛玻璃主題' : '已切回經典紅毛玻璃主題');
       }
 
       function renderHeader() {
@@ -5004,7 +5067,7 @@
             : 'background-color: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border-subtle);';
 
           const roleBadgeHtml = isSubject
-            ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">主體</span>`
+            ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: var(--cw-accent-pill-bg); color: var(--cw-accent-pill-text); border: 1px solid var(--cw-accent-pill-border);">主體</span>`
             : `<span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">議題 · 需搭配主體</span>`;
 
           const filteredPillHtml = (!isSubject && anyOn && filteredPureCount > 0)
@@ -5058,7 +5121,7 @@
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);">主體</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: var(--cw-accent-pill-bg); color: var(--cw-accent-pill-text); border: 1px solid var(--cw-accent-pill-border);">主體</span>
                 <span class="text-xs cw-muted">只要命中下列任一群組即會顯示（單獨命中 ✓）</span>
               </div>
               <span class="text-xs cw-muted">${subjectEntries.length} 組</span>
@@ -6953,7 +7016,7 @@
 
                 const ruleStyle = rep.rule === 'all'
                   ? 'background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);'
-                  : 'background: rgba(214, 12, 23, 0.16); color: #f87171; border: 1px solid rgba(214, 12, 23, 0.35);';
+                  : 'background: var(--cw-accent-pill-bg); color: var(--cw-accent-pill-text); border: 1px solid var(--cw-accent-pill-border);';
                 const ruleText = rep.rule === 'all' ? '全抓文章' : '僅抓命中關鍵字';
 
                 const hitBadgeHtml = hitCount > 0
@@ -7394,9 +7457,12 @@
           return;
         }
 
+        const blueAccent = isBlueAccentTheme();
         barsEl.innerHTML = top.map(([term, cnt], i) => {
           const pct = Math.max(12, Math.round((cnt / maxVal) * 100));
-          const barColor = i === 0 ? '#d60c17' : (i < 3 ? '#e11d48' : '#64748b');
+          const barColor = i === 0
+            ? (blueAccent ? '#0047a3' : '#d60c17')
+            : (i < 3 ? (blueAccent ? '#1266d4' : '#e11d48') : '#64748b');
           return `
             <button type="button" data-lab-rank-term="${escapeHtml(term)}" class="w-full text-left group cursor-pointer space-y-1">
               <div class="flex items-center justify-between text-xs">
@@ -7536,14 +7602,16 @@
           gridSvg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${tick}</text>`;
         }
 
+        const spikeAccentText = isBlueAccentTheme() ? '#93c5fd' : '#fca5a5';
+        const spikeAccentStroke = isBlueAccentTheme() ? 'rgba(18,102,212,0.52)' : 'rgba(214,12,23,0.4)';
         let xLabelsSvg = '';
         days.forEach((d, i) => {
           const x = xAt(i);
           const isSpike = bestSpike && bestSpike.dayIdx === i;
-          xLabelsSvg += `<text x="${x}" y="${H - 6}" text-anchor="middle" fill="${isSpike ? '#fca5a5' : 'var(--text-muted)'}" font-size="11" font-weight="${isSpike ? '700' : '400'}">${d.label}</text>`;
+          xLabelsSvg += `<text x="${x}" y="${H - 6}" text-anchor="middle" fill="${isSpike ? spikeAccentText : 'var(--text-muted)'}" font-size="11" font-weight="${isSpike ? '700' : '400'}">${d.label}</text>`;
           if (isSpike) {
-            xLabelsSvg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + innerH}" stroke="rgba(214,12,23,0.4)" stroke-dasharray="3 3" />`;
-            xLabelsSvg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">🔥 爆量</text>`;
+            xLabelsSvg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + innerH}" stroke="${spikeAccentStroke}" stroke-dasharray="3 3" />`;
+            xLabelsSvg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" fill="${spikeAccentText}" font-size="11" font-weight="700">🔥 爆量</text>`;
           }
         });
 
@@ -7630,7 +7698,8 @@
             const hits = cellArticles.get(key) || [];
             const cnt = hits.length;
             const alpha = cnt === 0 ? 0 : (0.24 + (cnt / maxHit) * 0.66);
-            const bg = cnt === 0 ? 'var(--bg-elevated)' : `rgba(214, 12, 23, ${alpha.toFixed(2)})`;
+            const hmRgb = isBlueAccentTheme() ? '18, 102, 212' : '214, 12, 23';
+            const bg = cnt === 0 ? 'var(--bg-elevated)' : `rgba(${hmRgb}, ${alpha.toFixed(2)})`;
             const fg = cnt === 0 ? 'var(--text-subtle)' : '#ffffff';
             const sel = state.labSelectedHeatmapCell === key ? 'is-selected' : '';
             return `
@@ -9475,6 +9544,8 @@
       document.getElementById('btn-account-sync-now').addEventListener('click', () => pushCloudConfig(false));
       document.getElementById('btn-account-signout').addEventListener('click', () => signOutGoogleCloud());
       document.getElementById('btn-admin-refresh-users').addEventListener('click', () => refreshAdminUsersList());
+      const secretAccentBtn = document.getElementById('btn-secret-accent-toggle');
+      if (secretAccentBtn) secretAccentBtn.addEventListener('click', toggleSecretAccentTheme);
       document.getElementById('btn-load-default-presets').addEventListener('click', () => {
         openModal('載入內建預設追蹤清單', `
           <div class="space-y-2.5 text-xs leading-relaxed">
