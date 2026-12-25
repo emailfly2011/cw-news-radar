@@ -1154,7 +1154,7 @@
               ></button>
               <span class="text-xs font-bold tracking-widest uppercase" style="color: #d1d5db;">新聞雷達 · NEWS RADAR</span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-mono tabular-nums border" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: #9ca3af;">
-                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.3.0</span>
+                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.4.0</span>
                 <span style="color: #4b5563;">|</span>
                 <span>2026/12/25</span>
               </span>
@@ -3686,6 +3686,31 @@
         }
       }
 
+      async function fetchVercelLiveApiFeed(forceRefresh) {
+        if (!location.protocol.startsWith('http')) return null;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 22000);
+        try {
+          const url = forceRefresh ? `./api/news?force=1&t=${Date.now()}` : './api/news';
+          const res = await fetch(url, {
+            cache: forceRefresh ? 'no-store' : 'default',
+            signal: controller.signal
+          });
+          if (!res.ok) return null;
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (!ct.includes('application/json')) return null;
+          const json = await res.json();
+          if (json && json.mode === 'live' && Array.isArray(json.articles) && json.articles.length > 0) {
+            return json;
+          }
+          return null;
+        } catch (_) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function fetchSchemeAStaticFeed() {
         if (!location.protocol.startsWith('http')) return null;
         const controller = new AbortController();
@@ -3708,7 +3733,7 @@
         }
       }
 
-      async function syncNews(preferLive) {
+      async function syncNews(preferLive, forceRefresh = false) {
         if (state.isSyncing) return;
         state.isSyncing = true;
         renderHeader();
@@ -3716,10 +3741,12 @@
         const enabledSources = state.sources.filter(s => s.enabled);
         const enabledKeywords = state.keywords.filter(k => k.enabled);
 
-        // Priority 1: Scheme A GitHub Actions 30-min static pool (./data/articles.json)
-        const staticFeed = await fetchSchemeAStaticFeed();
-        if (staticFeed) {
-          const normalized = staticFeed.articles.map((a, idx) => ({
+        // Priority 1: Vercel Live Serverless API (/api/news, 15-min CDN cache or ?force=1 on manual click)
+        // Priority 2: GitHub Actions static backup pool (./data/articles.json)
+        const liveApiFeed = await fetchVercelLiveApiFeed(Boolean(forceRefresh));
+        const feed = liveApiFeed || (await fetchSchemeAStaticFeed());
+        if (feed) {
+          const normalized = feed.articles.map((a, idx) => ({
             id: a.id || ('web_' + idx),
             channel: a.channel || 'web',
             title: a.title || '',
@@ -3733,20 +3760,26 @@
 
           state.articles = normalized;
           state.dataMode = 'live';
-          state.lastSyncAt = staticFeed.generatedAt || Date.now();
-          const statsById = new Map((staticFeed.sourceStats || []).map(st => [st.id, st]));
+          state.lastSyncAt = feed.generatedAt || Date.now();
+          const statsById = new Map((feed.sourceStats || []).map(st => [st.id, st]));
           state.sources.forEach(s => {
             const dom = extractDomain(s.urlOrDomain);
             const stat = statsById.get(s.id);
             const matchedCount = normalized.filter(a => a.sourceName === s.name || (dom && a.sourceDomain === dom)).length;
             s.lastCount = matchedCount;
-            s.lastError = stat && !stat.ok && matchedCount === 0 ? '本次排程暫無新文章' : null;
+            s.lastError = stat && !stat.ok && matchedCount === 0 ? '本次更新暫無新文章' : null;
           });
-          state.syncMessage = `方案 A 自動排程同步（${staticFeed.okSources || enabledSources.length}/${staticFeed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`;
+          state.syncMessage = liveApiFeed
+            ? `Vercel 即時 API 同步（${feed.okSources || enabledSources.length}/${feed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`
+            : `自動排程備援同步（${feed.okSources || enabledSources.length}/${feed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`;
           state.isSyncing = false;
           persistState(true);
           renderAll();
-          if (preferLive) showToast(`已更新最新新聞池（共 ${normalized.length} 則）`);
+          if (preferLive || forceRefresh) {
+            showToast(liveApiFeed
+              ? `已即時更新最新新聞（${feed.okSources || enabledSources.length}/${feed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則）`
+              : `已更新新聞池（共 ${normalized.length} 則）`);
+          }
           return;
         }
 
@@ -9446,7 +9479,7 @@
       document.getElementById('btn-sync-now').addEventListener('click', () => {
         if (syncCooldownRemaining > 0) return;
         startSyncCooldown();
-        syncNews(state.dataMode === 'live');
+        syncNews(true, true);
       });
 
       document.getElementById('news-sort-select').addEventListener('change', (e) => {

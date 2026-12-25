@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cw-news-radar-shell-v2-17';
+const CACHE_NAME = 'cw-news-radar-shell-v2-18';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first for same-origin app shell & live /data/ JSON feeds so 30-min updates arrive immediately
+// Network-first for live /api/news & /data/ JSON feeds so updates arrive immediately
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -38,8 +38,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Live Scheme A news data (/data/*.json) -> strictly network-first, cache fallback when offline
-  if (url.pathname.includes('/data/')) {
+  // Live news API (/api/news) & backup JSON (/data/*.json) -> strictly network-first, cache fallback when offline
+  if (url.pathname.startsWith('/api/news') || url.pathname.includes('/data/')) {
     event.respondWith(
       fetch(req)
         .then((res) => {

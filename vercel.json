@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/news.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "data/**"
+    }
+  }
+}
