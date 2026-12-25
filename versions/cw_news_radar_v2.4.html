@@ -1042,6 +1042,30 @@
           </button>
         </div>
 
+        <!-- Mobile Haptic Feedback Toggle Card (Default ON) -->
+        <div id="haptic-settings-card" class="cw-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-sm font-bold">手機觸控微震動回饋</h2>
+              <span id="haptic-status-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background-color: var(--ok-bg); color: var(--ok-text);">
+                已開啟
+              </span>
+            </div>
+            <p class="text-xs cw-muted leading-relaxed">
+              在手機上切換時段、分組與開關時提供輕微震動手感（Android 需開啟系統「觸控震動」且關閉省電模式；iPhone 需使用 iOS 17.4 以上 Safari）。
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="btn-test-haptic" type="button" class="cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">
+              測試震動
+            </button>
+            <label class="cw-switch" title="開啟／關閉手機觸控微震動">
+              <input id="toggle-haptic-enabled" type="checkbox" checked />
+              <span class="cw-slider"></span>
+            </label>
+          </div>
+        </div>
+
         <!-- LAB CATEGORY: EXPERIMENTAL ANALYTICS MODULES -->
         <div class="pt-2 space-y-4">
           <div class="cw-card glass-filter-wrap rounded-2xl p-4 space-y-3">
@@ -1359,8 +1383,8 @@
       <button type="button" data-dev-role="login" class="dev-role-btn px-2 py-1 rounded-xl text-[11px] font-semibold cursor-pointer transition">🔒 登入頁</button>
     </div>
 
-    <!-- Invisible iOS 17.4+ Safari Taptic Engine Switch Trigger (zero scroll jump, mobile-only) -->
-    <div aria-hidden="true" style="position:fixed;bottom:0;right:0;width:0;height:0;overflow:hidden;opacity:0.001;pointer-events:none;z-index:-1;">
+    <!-- Invisible iOS 17.4+ Safari Taptic Engine Switch Trigger (1px in-viewport, zero scroll jump) -->
+    <div aria-hidden="true" style="position:fixed;bottom:0;right:0;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none;z-index:-1;">
       <input id="cw-ios-haptic-input" type="checkbox" switch tabindex="-1" />
       <label id="cw-ios-haptic-label" for="cw-ios-haptic-input"></label>
     </div>
@@ -4137,26 +4161,55 @@
       }
 
       // ---- Mobile Haptic Feedback (Android Vibration API + iOS 17.4+ Safari Taptic Engine) ----
+      const HAPTIC_PREF_KEY = 'cw_news_radar_haptic_v1';
       let lastHapticAt = 0;
       const IS_IOS_TOUCH = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const IS_COARSE_POINTER = () =>
-        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-        ('ontouchstart' in window) ||
-        (navigator.maxTouchPoints > 0);
 
-      function triggerHaptic(style = 'selection') {
-        if (!IS_COARSE_POINTER()) return;
+      function isHapticEnabled() {
+        try {
+          const raw = localStorage.getItem(HAPTIC_PREF_KEY);
+          if (raw === '0' || raw === 'false') return false;
+          return true; // Default ON
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function setHapticEnabled(enabled) {
+        try {
+          localStorage.setItem(HAPTIC_PREF_KEY, enabled ? '1' : '0');
+        } catch (_) {}
+        renderHapticSettingsUI();
+      }
+
+      function renderHapticSettingsUI() {
+        const enabled = isHapticEnabled();
+        const toggleEl = document.getElementById('toggle-haptic-enabled');
+        const pillEl = document.getElementById('haptic-status-pill');
+        if (toggleEl) toggleEl.checked = enabled;
+        if (pillEl) {
+          pillEl.textContent = enabled ? '已開啟' : '已關閉';
+          pillEl.style.backgroundColor = enabled ? 'var(--ok-bg)' : 'var(--bg-elevated)';
+          pillEl.style.color = enabled ? 'var(--ok-text)' : 'var(--text-muted)';
+        }
+      }
+
+      function triggerHaptic(style = 'selection', forceBypassPref = false) {
+        if (!forceBypassPref && !isHapticEnabled()) return false;
         const now = Date.now();
-        if (now - lastHapticAt < 35) return;
+        if (!forceBypassPref && now - lastHapticAt < 35) return false;
         lastHapticAt = now;
 
         // 1. Android (Chrome / Edge / Firefox / PWA): native Vibration API
+        //    22-35ms ensures linear/ERM vibration motors reliably spin up cleanly
         if (typeof navigator.vibrate === 'function') {
           try {
-            const ms = style === 'tick' ? 8 : (style === 'light' ? 10 : 12);
-            navigator.vibrate(ms);
-            return;
+            const pattern = style === 'test'
+              ? [35, 45, 35]
+              : (style === 'tick' ? 22 : (style === 'light' ? 28 : 35));
+            const ok = navigator.vibrate(pattern);
+            return Boolean(ok !== false);
           } catch (_) {}
         }
 
@@ -4164,9 +4217,13 @@
         if (IS_IOS_TOUCH) {
           try {
             const iosLabel = document.getElementById('cw-ios-haptic-label');
-            if (iosLabel) iosLabel.click();
+            if (iosLabel) {
+              iosLabel.click();
+              return true;
+            }
           } catch (_) {}
         }
+        return false;
       }
 
       const initializedGlassSliders = new Set();
@@ -8933,6 +8990,7 @@
 
       function renderSettingsTab() {
         renderUserIdentityUI();
+        renderHapticSettingsUI();
         renderLabSection();
       }
 
@@ -9772,6 +9830,31 @@
       document.getElementById('btn-admin-refresh-users').addEventListener('click', () => refreshAdminUsersList());
       const secretAccentBtn = document.getElementById('btn-secret-accent-toggle');
       if (secretAccentBtn) secretAccentBtn.addEventListener('click', toggleSecretAccentTheme);
+
+      const hapticToggleEl = document.getElementById('toggle-haptic-enabled');
+      if (hapticToggleEl) {
+        hapticToggleEl.addEventListener('change', (e) => {
+          const next = Boolean(e.target.checked);
+          setHapticEnabled(next);
+          if (next) {
+            triggerHaptic('selection', true);
+            showToast('已開啟手機觸控微震動回饋');
+          } else {
+            showToast('已關閉手機觸控微震動回饋');
+          }
+        });
+      }
+      const testHapticBtn = document.getElementById('btn-test-haptic');
+      if (testHapticBtn) {
+        testHapticBtn.addEventListener('click', () => {
+          const fired = triggerHaptic('test', true);
+          if (fired) {
+            showToast('已發送震動訊號！若手機無感，請確認系統「觸控震動」已開且未開省電模式');
+          } else {
+            showToast('此瀏覽器或裝置不支援網頁震動（Android 請用 Chrome、iPhone 請用 iOS 17.4+ Safari）');
+          }
+        });
+      }
       document.getElementById('btn-load-default-presets').addEventListener('click', () => {
         openModal('載入內建預設追蹤清單', `
           <div class="space-y-2.5 text-xs leading-relaxed">
