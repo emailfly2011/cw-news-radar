@@ -1359,6 +1359,12 @@
       <button type="button" data-dev-role="login" class="dev-role-btn px-2 py-1 rounded-xl text-[11px] font-semibold cursor-pointer transition">🔒 登入頁</button>
     </div>
 
+    <!-- Invisible iOS 17.4+ Safari Taptic Engine Switch Trigger (zero scroll jump, mobile-only) -->
+    <div aria-hidden="true" style="position:fixed;bottom:0;right:0;width:0;height:0;overflow:hidden;opacity:0.001;pointer-events:none;z-index:-1;">
+      <input id="cw-ios-haptic-input" type="checkbox" switch tabindex="-1" />
+      <label id="cw-ios-haptic-label" for="cw-ios-haptic-input"></label>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="hidden fixed bottom-16 md:bottom-6 right-4 z-[70] px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg" style="background-color: #222836; color: #f3f4f6; border: 1px solid #374151;"></div>
   </div>
@@ -4130,6 +4136,39 @@
         });
       }
 
+      // ---- Mobile Haptic Feedback (Android Vibration API + iOS 17.4+ Safari Taptic Engine) ----
+      let lastHapticAt = 0;
+      const IS_IOS_TOUCH = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const IS_COARSE_POINTER = () =>
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        ('ontouchstart' in window) ||
+        (navigator.maxTouchPoints > 0);
+
+      function triggerHaptic(style = 'selection') {
+        if (!IS_COARSE_POINTER()) return;
+        const now = Date.now();
+        if (now - lastHapticAt < 35) return;
+        lastHapticAt = now;
+
+        // 1. Android (Chrome / Edge / Firefox / PWA): native Vibration API
+        if (typeof navigator.vibrate === 'function') {
+          try {
+            const ms = style === 'tick' ? 8 : (style === 'light' ? 10 : 12);
+            navigator.vibrate(ms);
+            return;
+          } catch (_) {}
+        }
+
+        // 2. iPhone / iPad (iOS 17.4+ Safari & Home Screen PWA): hidden native <input switch> Taptic Engine trigger
+        if (IS_IOS_TOUCH) {
+          try {
+            const iosLabel = document.getElementById('cw-ios-haptic-label');
+            if (iosLabel) iosLabel.click();
+          } catch (_) {}
+        }
+      }
+
       const initializedGlassSliders = new Set();
 
       function initGlassTimeRangeSlider(barId, thumbId) {
@@ -4148,6 +4187,7 @@
           btn.innerHTML = `<span>${r.short}</span><span class="time-range-count opacity-80">(0)</span>`;
           btn.addEventListener('click', () => {
             if (state.selectedRange !== r.key) {
+              triggerHaptic('selection');
               state.selectedRange = r.key;
               state.labSelectedHeatmapCell = null;
               persistState();
@@ -4165,6 +4205,7 @@
         let dragging = false;
         let dragMoved = false;
         let startX = 0;
+        let lastHoverIdx = -1;
 
         function indexFromClientX(clientX) {
           const rect = bar.getBoundingClientRect();
@@ -4189,6 +4230,7 @@
           dragging = true;
           dragMoved = false;
           startX = e.clientX;
+          lastHoverIdx = indexFromClientX(e.clientX);
         });
 
         window.addEventListener('pointermove', (e) => {
@@ -4199,6 +4241,11 @@
           }
           if (dragMoved) {
             setThumbFraction(e.clientX);
+            const hoverIdx = indexFromClientX(e.clientX);
+            if (hoverIdx !== lastHoverIdx) {
+              lastHoverIdx = hoverIdx;
+              triggerHaptic('tick');
+            }
           }
         });
 
@@ -4210,6 +4257,9 @@
             const idx = indexFromClientX(e.clientX);
             const targetRange = TIME_RANGES[idx];
             if (targetRange) {
+              if (state.selectedRange !== targetRange.key) {
+                triggerHaptic('selection');
+              }
               state.selectedRange = targetRange.key;
               state.labSelectedHeatmapCell = null;
               persistState();
@@ -4311,6 +4361,9 @@
 
           groupBar.querySelectorAll('.group-glass-btn').forEach(btn => {
             btn.addEventListener('click', () => {
+              if (state.selectedGroup !== btn.dataset.group) {
+                triggerHaptic('selection');
+              }
               state.selectedGroup = btn.dataset.group;
               renderNewsTab();
             });
@@ -9604,11 +9657,13 @@
 
       document.getElementById('btn-sync-now').addEventListener('click', () => {
         if (syncCooldownRemaining > 0) return;
+        triggerHaptic('selection');
         startSyncCooldown();
         syncNews(true, true);
       });
 
       document.getElementById('news-sort-select').addEventListener('change', (e) => {
+        triggerHaptic('light');
         state.sortBy = e.target.value;
         renderNewsTab();
       });
@@ -9630,9 +9685,21 @@
 
       document.getElementById('app-root').addEventListener('click', (e) => {
         const shareBtn = e.target.closest('.share-url-btn');
-        if (!shareBtn) return;
-        e.stopPropagation();
-        copyArticleUrl(shareBtn.dataset.shareUrl, shareBtn);
+        if (shareBtn) {
+          e.stopPropagation();
+          triggerHaptic('light');
+          copyArticleUrl(shareBtn.dataset.shareUrl, shareBtn);
+          return;
+        }
+        if (e.target.closest('.mobile-nav-btn') || e.target.closest('#btn-secret-accent-toggle')) {
+          triggerHaptic('tick');
+        }
+      });
+
+      document.getElementById('app-root').addEventListener('change', (e) => {
+        if (e.target && e.target.matches('.cw-switch input[type="checkbox"]')) {
+          triggerHaptic('light');
+        }
       });
 
       // ---- PWA Registration & Standalone Install Prompt ----
