@@ -465,6 +465,89 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     }
 
+    /* Plan A: Responsive Full-Width Frosted-Glass Group Filter Bar */
+    .group-glass-track {
+      position: relative;
+      display: grid;
+      width: 100%;
+      padding: 4px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(14, 18, 27, 0.58) 100%);
+      -webkit-backdrop-filter: blur(16px) saturate(145%);
+      backdrop-filter: blur(16px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        0 4px 16px rgba(0, 0, 0, 0.25);
+      user-select: none;
+    }
+
+    .group-glass-thumb {
+      position: relative;
+      height: 100%;
+      border-radius: 12px;
+      background: var(--cw-accent-glass-bg);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid var(--cw-accent-glass-border);
+      box-shadow: var(--cw-accent-glass-shadow);
+      transform: translate3d(0%, 0, 0);
+      transition:
+        transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+        width 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .group-glass-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0) 60%);
+      pointer-events: none;
+    }
+
+    .group-glass-btn {
+      position: relative;
+      z-index: 2;
+      padding: 7px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.22s ease, transform 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-glass-btn:hover {
+      color: var(--text-main);
+    }
+
+    .group-glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .group-glass-btn.is-reporter:not(.is-active) {
+      color: var(--info-text);
+    }
+
+    .group-glass-btn.is-active {
+      color: #fff7f8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
     /* Long-Press Drag & Cross-Group Drop Styles */
     .src-item-card {
       user-select: none;
@@ -706,8 +789,8 @@
             </div>
           </div>
 
-          <!-- Group Filter Chips -->
-          <div id="news-group-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t cw-border pb-0.5">
+          <!-- Group Filter Bar (Plan A: Responsive Full-Width Frosted Glass) -->
+          <div id="news-group-chips" class="w-full pt-2.5 border-t cw-border">
             <!-- Rendered by JS -->
           </div>
         </div>
@@ -4185,35 +4268,78 @@
         const sortSelect = document.getElementById('news-sort-select');
         if (sortSelect) sortSelect.value = state.sortBy;
 
-        // Group filter chips (follow keyword group drag-and-drop order + tracked reporters chip)
+        // Group filter bar (Plan A: Responsive Full-Width Frosted-Glass Sliding Track)
         const enabledGroupSet = new Set(state.keywords.filter(k => k.enabled).map(k => ((k.groupName || '未分類').trim() || '未分類')));
         const groups = getAllKeywordGroups().filter(g => enabledGroupSet.has(g));
         const hasEnabledReporters = (state.reporters || []).some(r => r.enabled);
         const groupBar = document.getElementById('news-group-chips');
         const allGroups = ['', ...groups, ...(hasEnabledReporters ? [REPORTER_FILTER_TOKEN] : [])];
-        groupBar.innerHTML = allGroups.map(g => {
-          const active = state.selectedGroup === g;
-          const isRepChip = g === REPORTER_FILTER_TOKEN;
-          const label = !g ? '全部分組' : (isRepChip ? '✍️ 追蹤記者' : g);
-          const chipStyle = active
-            ? 'background-color: var(--cw-red-soft-bg); color: var(--cw-red-soft-text); border: 1px solid var(--cw-red-active);'
-            : (isRepChip
-              ? 'background-color: var(--info-bg); color: var(--info-text); border: 1px solid transparent;'
-              : 'background-color: var(--bg-elevated); color: var(--text-muted); border: 1px solid transparent;');
-          return `
-            <button type="button" data-group="${escapeHtml(g)}"
-              class="group-chip-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium transition"
-              style="${chipStyle}">
-              ${escapeHtml(label)}
-            </button>
-          `;
-        }).join('');
-        groupBar.querySelectorAll('.group-chip-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.selectedGroup = btn.dataset.group;
-            renderNewsTab();
+        if (!allGroups.includes(state.selectedGroup)) {
+          state.selectedGroup = '';
+        }
+        const activeGroupIdx = Math.max(0, allGroups.indexOf(state.selectedGroup));
+        const trackWidth = groupBar.clientWidth || window.innerWidth || 768;
+        const useWrappedGrid = trackWidth < 520 && allGroups.length > 5;
+        const nextSig = JSON.stringify(allGroups) + '::' + (useWrappedGrid ? 'wrap' : 'slide');
+
+        if (groupBar.dataset.groupSig !== nextSig) {
+          groupBar.dataset.groupSig = nextSig;
+          if (useWrappedGrid) {
+            groupBar.innerHTML = `
+              <div class="group-glass-track gap-1" role="tablist" aria-label="新聞分組篩選" style="grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));">
+                ${allGroups.map((g, i) => {
+                  const isRepChip = g === REPORTER_FILTER_TOKEN;
+                  const label = !g ? '全部分組' : (isRepChip ? '✍️ 追蹤記者' : g);
+                  return `<button type="button" role="tab" data-group="${escapeHtml(g)}" data-group-idx="${i}" class="group-glass-btn ${isRepChip ? 'is-reporter' : ''}" title="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+                }).join('')}
+              </div>
+            `;
+          } else {
+            groupBar.innerHTML = `
+              <div class="group-glass-track" role="tablist" aria-label="新聞分組篩選" style="grid-template-columns: repeat(${allGroups.length}, minmax(0, 1fr));">
+                <div class="glass-thumb-layer">
+                  <div id="news-group-thumb" class="group-glass-thumb" style="width: ${(100 / allGroups.length).toFixed(4)}%;"></div>
+                </div>
+                ${allGroups.map((g, i) => {
+                  const isRepChip = g === REPORTER_FILTER_TOKEN;
+                  const label = !g ? '全部分組' : (isRepChip ? '✍️ 追蹤記者' : g);
+                  return `<button type="button" role="tab" data-group="${escapeHtml(g)}" data-group-idx="${i}" class="group-glass-btn ${isRepChip ? 'is-reporter' : ''}" title="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+                }).join('')}
+              </div>
+            `;
+          }
+
+          groupBar.querySelectorAll('.group-glass-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.selectedGroup = btn.dataset.group;
+              renderNewsTab();
+            });
           });
+        }
+
+        // Smoothly update active state & slide thumb without recreating DOM
+        const groupThumb = document.getElementById('news-group-thumb');
+        if (groupThumb && !useWrappedGrid) {
+          groupThumb.style.width = `${(100 / allGroups.length).toFixed(4)}%`;
+          groupThumb.style.transform = `translate3d(${activeGroupIdx * 100}%, 0, 0)`;
+        }
+        groupBar.querySelectorAll('.group-glass-btn').forEach((btn, idx) => {
+          const active = idx === activeGroupIdx;
+          btn.classList.toggle('is-active', active);
+          btn.classList.toggle('cw-red-glass', Boolean(useWrappedGrid && active));
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+
+        if (!window._cwGroupBarResizeBound) {
+          window._cwGroupBarResizeBound = true;
+          let resizeDebounce = null;
+          window.addEventListener('resize', () => {
+            clearTimeout(resizeDebounce);
+            resizeDebounce = setTimeout(() => {
+              if (state.activeTab === 'news') renderNewsTab();
+            }, 120);
+          });
+        }
 
         // Summary count
         const activeRangeObj = getRangeObj(state.selectedRange);
