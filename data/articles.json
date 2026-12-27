@@ -2,11 +2,11 @@
   "version": 1,
   "mode": "live",
   "source": "github-actions",
-  "generatedAt": 1798326016078,
-  "generatedAtIso": "2026-12-26T23:00:16.078Z",
-  "okSources": 27,
+  "generatedAt": 1798338680424,
+  "generatedAtIso": "2026-12-27T02:31:20.424Z",
+  "okSources": 26,
   "totalSources": 33,
-  "freshCount": 1056,
+  "freshCount": 978,
   "totalArticles": 1200,
   "sourceStats": [
     {
@@ -37,7 +37,7 @@
       "id": "s11",
       "name": "名廚 MINGCHU（最新報導）",
       "domain": "mingchu.io",
-      "count": 9,
+      "count": 19,
       "ok": true,
       "error": null
     },
@@ -117,7 +117,7 @@
       "id": "s6",
       "name": "民報（專欄作者 hsuan）",
       "domain": "peoplenews.tw",
-      "count": 60,
+      "count": 67,
       "ok": true,
       "error": null
     },
@@ -181,7 +181,7 @@
       "id": "s22",
       "name": "自由財經（即時）",
       "domain": "ec.ltn.com.tw",
-      "count": 13,
+      "count": 17,
       "ok": true,
       "error": null
     },
@@ -189,7 +189,7 @@
       "id": "s23",
       "name": "自由財經（證券）",
       "domain": "ec.ltn.com.tw",
-      "count": 13,
+      "count": 17,
       "ok": true,
       "error": null
     },
@@ -229,9 +229,9 @@
       "id": "s28",
       "name": "今周刊",
       "domain": "businesstoday.com.tw",
-      "count": 100,
-      "ok": true,
-      "error": null
+      "count": 0,
+      "ok": false,
+      "error": "gnews: HTTP 429"
     },
     {
       "id": "s29",
@@ -276,6 +276,622 @@
   ],
   "articles": [
     {
+      "id": "art_b4cef1ff355563",
+      "channel": "web",
+      "title": "${item.LTRT_Title} ${item.LTRT_VideoFlag ? ' ' : ''}",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/$%7Bitem.LTRT_Url%7D",
+      "publishedAt": 1798338684098
+    },
+    {
+      "id": "art_55a2875550bce6",
+      "channel": "web",
+      "title": "生活 2026十大網路熱議暢銷書！冠軍橫掃三大書店榜首 台灣原創文學大放異彩",
+      "summary": "",
+      "sourceName": "網路溫度計 DailyView（總覽）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://dailyview.tw/daily/5592",
+      "publishedAt": 1798338682630
+    },
+    {
+      "id": "art_17d706c24ec621",
+      "channel": "web",
+      "title": "從頭到尾的根本（下）：他們不知道什麼是 Nose-to-Tail，卻自然實踐之 相比許多大力標榜 Nose-to-Tail 卻沒有能力消化整副屠體的餐廳，意大利鄉間的餐館老闆、肉店屠夫對於新興的飲食理念毫無概念，而是理所當然地在日常裡善用整頭動物。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/dining/article/2081",
+      "publishedAt": 1798338682574
+    },
+    {
+      "id": "art_8f7204aaa3f5fc",
+      "channel": "web",
+      "title": "美股多收高台指期夜盤跌 投顧：晶片管制添變數",
+      "summary": "美股24日主要指數多數收高，費城半導體指數下跌0.9%，台指期夜盤下跌299點。投顧表示，年底關注集團與法人作帳，除輝達...",
+      "sourceName": "經濟日報（產業）",
+      "sourceDomain": "money.udn.com",
+      "author": "",
+      "url": "https://money.udn.com/money/story/5612/9964280",
+      "publishedAt": 1798338087000
+    },
+    {
+      "id": "art_d263b3c5839cd1",
+      "channel": "web",
+      "title": "${item.LTRT_Title}",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/$%7Bitem.LTRT_Url%7D",
+      "publishedAt": 1798338084098
+    },
+    {
+      "id": "art_3e7a57a03bee53",
+      "channel": "web",
+      "title": "量子電腦還沒普及，全球資金已搶先卡位！台灣能靠半導體優勢搶下哪些商機？",
+      "summary": "量子電腦還沒普及，全球資金已搶先卡位！台灣能靠半導體優勢搶下哪些商機？ 數位時代",
+      "sourceName": "數位時代（最新文章）",
+      "sourceDomain": "bnext.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcDNRZHUtbnJ0eEJDQjZnNGtkeEhJMGZGc0tYcHp2SHZyV0VvWnUwWGFRN2NrQUlFUjd4VmY4ZjBfRHotR3NtS1MzVjlUcHdIeUxvZThrS1J4TkJ0WXhIaDA3THpmSTVmYmNReWkydm80MnByd0ZnZEdUSVYybWZUazU2Zkx4a3FqUUdIYWltdHUxTm1xMXc?oc=5",
+      "publishedAt": 1798338060000
+    },
+    {
+      "id": "art_e2e459081fd1b2",
+      "channel": "web",
+      "title": "2027高油價續燒 航空業引進新機、動態調價抗衝擊",
+      "summary": "國際航空運輸協會（IATA）指出，今年能源市場經歷了極不尋常的複合式危機，儘管煉油廠透過調整產能比例，成功避免了最嚴重的斷供危機，但受限於基礎設施受損、庫存低迷及供應鏈瓶頸，...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684717",
+      "publishedAt": 1798338000000
+    },
+    {
+      "id": "art_86cab45485bb8f",
+      "channel": "web",
+      "title": "AI駭客掀數位大疫 企業「清零」無望、危機中練出資安韌性",
+      "summary": "「AI代理（AI Agent）攻擊1秒完成3個指令，駭入網頁、植入後門、執行惡意程式，速度快到人類追不上。」安碁資訊總經...",
+      "sourceName": "經濟日報（產業）",
+      "sourceDomain": "money.udn.com",
+      "author": "",
+      "url": "https://money.udn.com/money/story/5612/9964273",
+      "publishedAt": 1798337567000
+    },
+    {
+      "id": "art_04aa51c5a8c208",
+      "channel": "web",
+      "title": "資安攻防進入速度戰 數發部以AI對抗AI力拚打造聯防網絡",
+      "summary": "「10月、11月政府資安通報事件，較去年同期增加2倍，大部分是駭客用AI進行攻擊。」數發部資安署長蔡福隆接受中央社專訪時...",
+      "sourceName": "經濟日報（產業）",
+      "sourceDomain": "money.udn.com",
+      "author": "",
+      "url": "https://money.udn.com/money/story/5612/9964272",
+      "publishedAt": 1798337547000
+    },
+    {
+      "id": "art_8e0b3e916d7946",
+      "channel": "web",
+      "title": "財經即時 Breakingnews",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/breakingnews",
+      "publishedAt": 1798337484098
+    },
+    {
+      "id": "art_ad04d29af3819c",
+      "channel": "web",
+      "title": "#Nose-to-Tail",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=Nose-to-Tail",
+      "publishedAt": 1798337482574
+    },
+    {
+      "id": "art_0c4b98bc11b21d",
+      "channel": "web",
+      "title": "奇鋐、雙鴻ASIC產品加速出貨 Q4與明年營運看增",
+      "summary": "奇鋐、雙鴻受GPU穩健出貨與ASIC出貨加速帶動，第四季營運看增。 奇鋐第四季營收季增雙位數，且明年ASIC營收貢獻將超越GPU。 雙鴻本月ASIC營收比重估20%至30%，明年新專案加入後ASIC將過半並超越GPU。",
+      "sourceName": "鉅亨網 Anue（台股）",
+      "sourceDomain": "news.cnyes.com",
+      "author": "",
+      "url": "https://news.cnyes.com/news/id/6705010",
+      "publishedAt": 1798337405000
+    },
+    {
+      "id": "art_5469fc0591f4e8",
+      "channel": "web",
+      "title": "台積電目標價3000元有料？資深分析師點「震盪6大避風港」 破解套牢韭菜3大迷思：不開槓桿、不重壓",
+      "summary": "[FTNN新聞網]記者何亞軒／綜合報導隨著台股即將迎來年底封關，摩爾投顧分析師陳昆仁針對台股及台積電趨勢分析，表示年尾盤勢預期維持震盪整理格局，儘管台積...",
+      "sourceName": "Yahoo 奇摩財經",
+      "sourceDomain": "tw.news.yahoo.com",
+      "author": "何亞軒",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%9B%AE%E6%A8%99%E5%83%B93000%E5%85%83%E6%9C%89%E6%96%99-%E8%B3%87%E6%B7%B1%E5%88%86%E6%9E%90%E5%B8%AB%E9%BB%9E-%E9%9C%87%E7%9B%AA6%E5%A4%A7%E9%81%BF%E9%A2%A8%E6%B8%AF-%E7%A0%B4%E8%A7%A3%E5%A5%97%E7%89%A2%E9%9F%AD%E8%8F%9C3%E5%A4%A7%E8%BF%B7%E6%80%9D-%E4%B8%8D%E9%96%8B%E6%A7%93%E6%A1%BF-021000841.html",
+      "publishedAt": 1798337400000
+    },
+    {
+      "id": "art_bb8c8f38d0e5e9",
+      "channel": "web",
+      "title": "AI紅利續熱 國籍航空擴充貨機搶商機",
+      "summary": "國際航空運輸協會（IATA）報告顯示，受到AI榮景，今年航空貨運成長力道強勁，年成長率高達5.3%，2027年雖然航空貨運需求在人工智能（AI）相關科技產品帶動下保持增長，但...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684709",
+      "publishedAt": 1798337400000
+    },
+    {
+      "id": "art_9c518065ea1ee5",
+      "channel": "web",
+      "title": "2027超商福袋懶人包｜7-11、全家逾200款福袋，開賣時間、價格、抽獎攻略一次看",
+      "summary": "2027超商福袋懶人包｜7-11、全家逾200款福袋，開賣時間、價格、抽獎攻略一次看 數位時代",
+      "sourceName": "數位時代（最新文章）",
+      "sourceDomain": "bnext.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9XRDdHbDh3MzYwNHJHS2lsZkRuU0daSENSc25CWUUzeHZSOFB6dUpoZW9wYVYwY0w1OEY2Wlg4Z2tMbHVaVl9wVDBzZmdWVTVHQmFrYTRWUkZzaWQ2YUpfUXJQWXNLZWktUmVUQ0NBVlV3ak9OZFlyOVBvZ2tZZw?oc=5",
+      "publishedAt": 1798337242000
+    },
+    {
+      "id": "art_fba407873369b5",
+      "channel": "web",
+      "title": "美國晶片封鎖反而不用怕？外媒點出輝達2027年「逆襲2大理由」",
+      "summary": "〔財經頻道／綜合報導〕美國國會通過新一輪晶片出口管制法案，半導體類股再度遭遇賣壓，輝達股價也因出口管制及公司自身爭議而承壓。不過，美國財經網站《Motley Fool》分析指出，儘管面臨出口限...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684769",
+      "publishedAt": 1798337189000
+    },
+    {
+      "id": "art_3e7ad3ab98a27a",
+      "channel": "web",
+      "title": "財經政策 Strategy",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/strategy",
+      "publishedAt": 1798336884098
+    },
+    {
+      "id": "art_0750f6da8ac663",
+      "channel": "web",
+      "title": "產經 換外幣做什麼？2026十大熱門用途一次看 儲蓄聲量超越投資",
+      "summary": "",
+      "sourceName": "網路溫度計 DailyView（總覽）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://dailyview.tw/daily/5572",
+      "publishedAt": 1798336882630
+    },
+    {
+      "id": "art_08848270f0e5eb",
+      "channel": "web",
+      "title": "從頭到尾的根本（上）：對自然的謙遜，對生命的珍惜 意大利南部經營近百年的家庭餐館，每週從肉鋪購入一整頭羊，從頭到尾地用在店內的各種菜式中。慎重對待眼前的生命，是他們的日常。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/dining/article/2080",
+      "publishedAt": 1798336882574
+    },
+    {
+      "id": "art_464438e41da408",
+      "channel": "web",
+      "title": "鴻海、旺宏、佳世達、台塑集團財務長 今年做出的最佳決策：借錢",
+      "summary": "今年9月央行理監事會後，媒體問央行總裁楊金龍為什麼沒有決定升息，當時央行的回答是",
+      "sourceName": "Yahoo 奇摩財經",
+      "sourceDomain": "tw.news.yahoo.com",
+      "author": "",
+      "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7-%E6%97%BA%E5%AE%8F-%E4%BD%B3%E4%B8%96%E9%81%94-%E5%8F%B0%E5%A1%91%E9%9B%86%E5%9C%98%E8%B2%A1%E5%8B%99%E9%95%B7-%E4%BB%8A%E5%B9%B4%E5%81%9A%E5%87%BA%E7%9A%84%E6%9C%80%E4%BD%B3%E6%B1%BA%E7%AD%96-020003888.html",
+      "publishedAt": 1798336803000
+    },
+    {
+      "id": "art_35a56d238c6fd7",
+      "channel": "web",
+      "title": "營收破1.3兆美元卻難賺？ 航空4雄審慎樂觀拚突圍",
+      "summary": "全球航空業2027年面臨「營收創高、利潤變薄」局面，面對高油價壓力，台灣4大航空公司對2027年抱持審慎樂觀態度，將各自透過新機交付、新航點、增班以及貨運、轉機紅利布局來突圍...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684706",
+      "publishedAt": 1798336800000
+    },
+    {
+      "id": "art_340b27d45ed561",
+      "channel": "web",
+      "title": "2027台股風向球 台積電法說預計1／14登場",
+      "summary": "摩根大通先前表示，此次法說會聚焦明年資本支出與財測、英特爾先進製程競爭等，並持續看好台積電未來獲利表現，給予目標價維持3300元，評等為「買進」及「優於大盤」。美國總統川普日前接受外媒專訪，直言台積電",
+      "sourceName": "Yahoo 奇摩財經",
+      "sourceDomain": "tw.news.yahoo.com",
+      "author": "",
+      "url": "https://tw.news.yahoo.com/2027%E5%8F%B0%E8%82%A1%E9%A2%A8%E5%90%91%E7%90%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%95%E8%AA%AA%E9%A0%90%E8%A8%881-14%E7%99%BB%E5%A0%B4-015835755.html",
+      "publishedAt": 1798336715000
+    },
+    {
+      "id": "art_6738cdd47751c3",
+      "channel": "web",
+      "title": "影音專區 video",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/video",
+      "publishedAt": 1798336284098
+    },
+    {
+      "id": "art_cb9006a281912c",
+      "channel": "web",
+      "title": "小小樹食聯手 MOVETABLE、VERMICULAR，靠發酵與鑄鐵鍋做無火無水鍋物 熱度來自蓄熱，湯汁取自蔬菜，再用酸白菜、大麥麴和鹹柿子，為蔬食鍋物添上酸香、醬香與鹹味。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/trends/article/2082",
+      "publishedAt": 1798336282574
+    },
+    {
+      "id": "art_8d3d6ab20b3b3f",
+      "channel": "web",
+      "title": "外資賣超史上最慘、台股漲點卻史上最狂！全年暴漲9076點 封關倒數4天拚破萬",
+      "summary": "[FTNN新聞網]記者莊蕙如／綜合報導外資大舉提款，台股卻逆勢締造史上最狂年度漲點！2026年台股將於本周四（31日）封關，截至24日，加權指數今年以來已累計大...",
+      "sourceName": "Yahoo 奇摩財經",
+      "sourceDomain": "tw.news.yahoo.com",
+      "author": "莊蕙如",
+      "url": "https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E8%B3%A3%E8%B6%85%E5%8F%B2%E4%B8%8A%E6%9C%80%E6%85%98-%E5%8F%B0%E8%82%A1%E6%BC%B2%E9%BB%9E%E5%8D%BB%E5%8F%B2%E4%B8%8A%E6%9C%80%E7%8B%82-%E5%85%A8%E5%B9%B4%E6%9A%B4%E6%BC%B29076%E9%BB%9E-%E5%B0%81%E9%97%9C%E5%80%92%E6%95%B84%E5%A4%A9%E6%8B%9A%E7%A0%B4%E8%90%AC-015000344.html",
+      "publishedAt": 1798336200000
+    },
+    {
+      "id": "art_cdc8708dc2e178",
+      "channel": "web",
+      "title": "國際財經 International",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/international",
+      "publishedAt": 1798335684098
+    },
+    {
+      "id": "art_859ca932c74b8f",
+      "channel": "web",
+      "title": "#MOVETABLE",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=MOVETABLE",
+      "publishedAt": 1798335682574
+    },
+    {
+      "id": "art_e93f508eaaf1fe",
+      "channel": "web",
+      "title": "SK海力士提前布局HBM4E 三星急起直追 明年出貨競爭升溫",
+      "summary": "〔財經頻道／綜合報導〕南韓記憶體大廠SK海力士（SK Hynix）今（27日）稍早宣布，已啟動新一代八層堆疊HBM4E高頻寬記憶體晶片生產，進一步布局AI資料中心與次世代AI加速器市場。隨著三星...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684791",
+      "publishedAt": 1798335116000
+    },
+    {
+      "id": "art_854c25dfe6b788",
+      "channel": "web",
+      "title": "證券產業 Securities",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/securities",
+      "publishedAt": 1798335084098
+    },
+    {
+      "id": "art_762e4c1213baba",
+      "channel": "web",
+      "title": "美食 健康餐盒吃哪間？排行榜TOP 10出爐！蛋白盒子奪冠 野餐日、能量小姐也入榜",
+      "summary": "",
+      "sourceName": "網路溫度計 DailyView（總覽）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://dailyview.tw/daily/5558",
+      "publishedAt": 1798335082630
+    },
+    {
+      "id": "art_4786d1a14361d6",
+      "channel": "web",
+      "title": "#VERMICULAR",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=VERMICULAR",
+      "publishedAt": 1798335082574
+    },
+    {
+      "id": "art_235afdc8fdaa75",
+      "channel": "web",
+      "title": "房產資訊 Estate",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/estate",
+      "publishedAt": 1798334484098
+    },
+    {
+      "id": "art_5064d6def08feb",
+      "channel": "web",
+      "title": "在名為 La Grenouillère 的青蛙花園，以詩與藝術喚醒青蛙的鳴叫 青蛙不僅是主廚 Alexandre Gauthier 的個人故事，也是他的經典名菜，一道蛙腿菜式反映著廚師對於人文與生態的思考。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/dining/article/2076",
+      "publishedAt": 1798334482574
+    },
+    {
+      "id": "art_81848d36647e16",
+      "channel": "web",
+      "title": "財經週報 Weeklybiz",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/weeklybiz",
+      "publishedAt": 1798333884098
+    },
+    {
+      "id": "art_917eecaa159476",
+      "channel": "web",
+      "title": "AI需求引爆晶圓代工市場！Counterpoint：2026年營收估增37%、台積電包辦Q4近9成新增營收",
+      "summary": "Counterpoint預估2026年全球純晶圓代工市場營收達2,360億美元，年增37%，台積電貢獻近9成新增營收。 台積電第三季營收年增41%至467億美元，市占率達75%，CoWoS產能仍是AI出貨瓶頸。 AI帶動先進封裝、矽光子及設備需求，全年先進封裝產能估增80%。",
+      "sourceName": "鉅亨網 Anue（台股）",
+      "sourceDomain": "news.cnyes.com",
+      "author": "",
+      "url": "https://news.cnyes.com/news/id/6705457",
+      "publishedAt": 1798333802000
+    },
+    {
+      "id": "art_1edc68b142dede",
+      "channel": "web",
+      "title": "投資理財 Investment",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/list/investment",
+      "publishedAt": 1798333284098
+    },
+    {
+      "id": "art_39303f4071e733",
+      "channel": "web",
+      "title": "#La Grenouillère",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=La%20Grenouill%C3%A8re",
+      "publishedAt": 1798333282574
+    },
+    {
+      "id": "art_9078a8a6584583",
+      "channel": "web",
+      "title": "網通產業迎OCS全光交換器升級潮 智邦、啓碁搶先卡位",
+      "summary": "AI資料中心傳輸速率升至1.6T、3.2T，OCS接棒CPO與矽光子成網通新升級題材。 花旗估2030年全球商用OCS市場110億美元；Cignal AI、Lumentum也上修商用需求展望。 台廠智邦、啟碁積極布局全光交換；但放量仍待雲端大廠導入與技術瓶頸突破。",
+      "sourceName": "鉅亨網 Anue（台股）",
+      "sourceDomain": "news.cnyes.com",
+      "author": "",
+      "url": "https://news.cnyes.com/news/id/6704499",
+      "publishedAt": 1798333209000
+    },
+    {
+      "id": "art_54c916902af04a",
+      "channel": "web",
+      "title": "AI時代的股神投資準則 巴菲特最後一筆大單為何是Google｜熱門話題",
+      "summary": "AI時代的股神投資準則 巴菲特最後一筆大單為何是Google｜熱門話題 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAwY2l0QzdIZ2xQT1phTElqdjRLT3hYSnVtSDdqOXBxVnFjeHk4N0IwWmVkcEI4TUUxei1FYVg4NWM3TTg1TGZXUklCeWpRSDJHakZz?oc=5",
+      "publishedAt": 1798333200000
+    },
+    {
+      "id": "art_78e01f4cf90e04",
+      "channel": "web",
+      "title": "予島一週年四手餐會，楊柏偉與廖偉廷重寫台南海味 兩人放下招牌菜，以漁光島牡蠣、虱目魚和雞佛，端出一套從頭構思的菜單。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/trends/article/2075",
+      "publishedAt": 1798332682574
+    },
+    {
+      "id": "art_6d07daa5a343bd",
+      "channel": "web",
+      "title": "打造主權基金強化經濟安全 專家建議：300億國家自有資本起步",
+      "summary": "因應全球地緣政治變動、國際供應鏈重組，台灣智庫日前發布「台灣主權財富基金政策白皮書」，倡議以新台幣300億元國家自有資本起步，透過海外投資取得關鍵資源、技術與通路，強化經濟安全，為下一世代累...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684394",
+      "publishedAt": 1798332466000
+    },
+    {
+      "id": "art_2303f729d6cf4b",
+      "channel": "web",
+      "title": "雄獅系統遭異常存取 已更新防護機制",
+      "summary": "雄獅旅行社今天公告，部分系統遭受異常存取事件，已第一時間完成系統控管與防護機制更新，目前各項產品與服務均正常運作。 雄獅表示，公司資安團隊偵測到部分系統異常存取情形，已第一時間完成系統控管...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684420",
+      "publishedAt": 1798332457000
+    },
+    {
+      "id": "art_9505a8c7bd200c",
+      "channel": "web",
+      "title": "晶豪科資訊系統遭駭 已採取必要防護及風險控管措施",
+      "summary": "晶豪科今天公告，公司部分資訊系統遭受攻擊，駭客組織於暗網宣稱取得部分資料。公司已採取必要防護及風險控管措施，並持續強化網路安全防護。 晶豪科表示，發現異常後，立即啟動資安應變機制，已確認受...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684563",
+      "publishedAt": 1798332448000
+    },
+    {
+      "id": "art_d3484b79e3a8b2",
+      "channel": "web",
+      "title": "台灣超越中國成美國第3大進口來源 近一年達9.7兆元",
+      "summary": "美國最新貿易統計顯示，去年11月至今年10月，台灣超越中國，成為美國第3大商品進口來源。這12個月，美國從台灣進口商品總值達2933億美元（約新台幣9.7兆元），高於從中國進口的2895億美...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684775",
+      "publishedAt": 1798332425000
+    },
+    {
+      "id": "art_6539bb75c4854f",
+      "channel": "web",
+      "title": "倉頡輸入法發明人朱邦復辭世 享壽89歲",
+      "summary": "有「中文電腦之父」美譽、倉頡輸入法發明人朱邦復25日凌晨辭世，享壽89歲。朱邦復於1976年發明「形意檢字法」，後定名「倉頡輸入法」，並於1982年登報放棄專利權，讓業界免費採用，惠及使用繁...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684607",
+      "publishedAt": 1798332403000
+    },
+    {
+      "id": "art_8cc8d82cfeb2a0",
+      "channel": "web",
+      "title": "從技術引進到在地扎根，當代烘焙的風土與創新 美國小麥進口、日本技師來台授課，以及本土烘焙師赴海外參與競賽，台灣烘焙產業的每一步發展，都有著不同世代職人的投入與累積。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/event/article/2071",
+      "publishedAt": 1798332082574
+    },
+    {
+      "id": "art_28f39008b0bf95",
+      "channel": "web",
+      "title": "S3 EP459 ／【未來人才】別再用純興趣學AI！想卡位未來職場，科技老闆教你用「這招」練出真功夫 ft.通泰克科技執行長林世強",
+      "summary": "S3 EP459 ／【未來人才】別再用純興趣學AI！想卡位未來職場，科技老闆教你用「這招」練出真功夫 ft.通泰克科技執行長林世強 遠見雜誌",
+      "sourceName": "遠見雜誌",
+      "sourceDomain": "gvm.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1VMmpjTnNlZFhJX1BEeGk0VkY2UEN2TGFGS1QzeE5rclNhVWxGUWNKRGExU0hLYlhtaXNlbEYweXlGMG0wOER0ZnZFcjVVbFlkMzc5bnZQYw?oc=5",
+      "publishedAt": 1798332064000
+    },
+    {
+      "id": "art_05729b0f88855a",
+      "channel": "web",
+      "title": "〈ETF教戰手則〉74%台人明年很「E」！2026歲末布局攻略搶先看",
+      "summary": "安碩調查：74.4%台灣成年人未來12個月有意投資ETF，46%採定期定額，目標以累積財富、退休規劃為主。 台灣ETF滲透率53%居亞太5市場之首；持有者偏好股票型55%、高股息52%，主動式ETF也達40%。 2027年建議以定期定額分批進場，並搭配指數股票型與高股息ETF，兼顧成長與現金流。",
+      "sourceName": "鉅亨網 Anue（台股）",
+      "sourceDomain": "news.cnyes.com",
+      "author": "",
+      "url": "https://news.cnyes.com/news/id/6705620",
+      "publishedAt": 1798332005000
+    },
+    {
+      "id": "art_af85d3ab86a1fd",
+      "channel": "web",
+      "title": "重新拆解你的味覺記憶，Panettone 如何轉化為不同的品嘗形式？ 「我想做的並不是改變 Panettone 的本質，而是透過不同的料理方式，讓大家發現它原本就存在、卻容易被忽略的風味。」",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/trends/article/2070",
+      "publishedAt": 1798331482574
+    },
+    {
+      "id": "art_204569dcbbee90",
+      "channel": "web",
+      "title": "#周柏宏 Scott",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=%E5%91%A8%E6%9F%8F%E5%AE%8F%20Scott",
+      "publishedAt": 1798330882574
+    },
+    {
+      "id": "art_da7e21293df66e",
+      "channel": "web",
+      "title": "2026/12/27 10:20 2027高油價續燒 航空業引進新機、動態調價抗衝擊",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684717",
+      "publishedAt": 1798330284098
+    },
+    {
+      "id": "art_74b260888f5bd2",
+      "channel": "web",
+      "title": "2026/12/27 07:05 熱門族群》量子密碼題材發酵 網通族群吸睛",
+      "summary": "",
+      "sourceName": "自由財經（證券）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5683096",
+      "publishedAt": 1798330283649
+    },
+    {
+      "id": "art_1d048c6702802f",
+      "channel": "web",
+      "title": "#聖誕麵包 Panettone",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=%E8%81%96%E8%AA%95%E9%BA%B5%E5%8C%85%20Panettone",
+      "publishedAt": 1798330282574
+    },
+    {
+      "id": "art_8e4fe0ce826a72",
+      "channel": "web",
+      "title": "Meta AI新聞授權合約曝！每年砸逾1億美元、法庭文件揭單筆授權費1559萬美元",
+      "summary": "Meta與未具名新聞機構簽AI授權，2024年10月年費1559萬美元。 文件稱Meta新聞內容授權年支出已逾1億美元，另洽兩家雜誌每筆約1000萬美元。 內部文件指Meta AI僅0.24%回答附外部引用，並承認在未分享收益下從媒體內容獲利。",
+      "sourceName": "鉅亨網 Anue（24H 即時）",
+      "sourceDomain": "news.cnyes.com",
+      "author": "",
+      "url": "https://news.cnyes.com/news/id/6705344",
+      "publishedAt": 1798330205000
+    },
+    {
+      "id": "art_3d631b6216bb3c",
+      "channel": "web",
+      "title": "粵菜大廚陳泰榮客座 Lab 10，上陽明山做私房小料理 失傳的老派沙茶、存放 15 年的鹹檸檬，陳泰榮放下大菜排場，用小巧菜色展現 40 多年的粵菜功夫。",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/trends/article/2069",
+      "publishedAt": 1798329682574
+    },
+    {
+      "id": "art_a4c44fc7f4d4aa",
+      "channel": "web",
+      "title": "「6大行李箱清潔保養攻略」清除托運條碼避免運送異常、降低病毒傳播風險、軟硬殼專屬清潔建議！秋冬新款推薦打造型格旅人",
+      "summary": "行李箱在假期途中會經過不少人的觸摸，專家教學正確清理行李箱的方法。",
+      "sourceName": "Vogue Taiwan（美食）",
+      "sourceDomain": "vogue.com.tw",
+      "author": "Rachel Chang, Silvia Sun",
+      "url": "https://www.vogue.com.tw/article/行李箱-清潔-產品-方法",
+      "publishedAt": 1798329600000
+    },
+    {
       "id": "art_e45ffd7ce2b2ed",
       "channel": "web",
       "title": "娛樂 《逐玉》狂飆46萬筆聲量奪冠！ 2026十大話題陸劇人氣榜出爐",
@@ -284,6 +900,50 @@
       "sourceDomain": "dailyview.tw",
       "author": "",
       "url": "https://dailyview.tw/daily/5591",
+      "publishedAt": 1798329600000
+    },
+    {
+      "id": "art_35eb85b9b622e9",
+      "channel": "web",
+      "title": "2026/12/27 10:10 AI紅利續熱 國籍航空擴充貨機搶商機",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684709",
+      "publishedAt": 1798329600000
+    },
+    {
+      "id": "art_aaf43cc68a64ea",
+      "channel": "web",
+      "title": "2026/12/27 10:06 美國晶片封鎖反而不用怕？外媒點出輝達2027年「逆襲2大理由」",
+      "summary": "",
+      "sourceName": "自由財經（即時）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684769",
+      "publishedAt": 1798329600000
+    },
+    {
+      "id": "art_8296f2a628a519",
+      "channel": "web",
+      "title": "2026/12/27 07:00 熱門族群》生技股利多一波波 指標股看浩鼎、藥華藥",
+      "summary": "",
+      "sourceName": "自由財經（證券）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5682936",
+      "publishedAt": 1798329600000
+    },
+    {
+      "id": "art_5db6d7b3d1d3cc",
+      "channel": "web",
+      "title": "2026/12/26 16:14 台股漲不動好煎熬！股市菜鳥拋「1解方」 網急搖頭：最慘下場曝光",
+      "summary": "",
+      "sourceName": "自由財經（證券）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5684372",
       "publishedAt": 1798329600000
     },
     {
@@ -309,81 +969,147 @@
       "publishedAt": 1798329600000
     },
     {
-      "id": "art_b4cef1ff355563",
+      "id": "art_48faa93899cee2",
       "channel": "web",
-      "title": "${item.LTRT_Title} ${item.LTRT_VideoFlag ? ' ' : ''}",
+      "title": "#張舒涵 Angela",
       "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
       "author": "",
-      "url": "https://ec.ltn.com.tw/list/$%7Bitem.LTRT_Url%7D",
-      "publishedAt": 1798326020349
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=%E5%BC%B5%E8%88%92%E6%B6%B5%20Angela",
+      "publishedAt": 1798329082574
     },
     {
-      "id": "art_55a2875550bce6",
+      "id": "art_0b19d0ba5437c6",
       "channel": "web",
-      "title": "生活 2026十大網路熱議暢銷書！冠軍橫掃三大書店榜首 台灣原創文學大放異彩",
+      "title": "#YMS by onefifteen",
       "summary": "",
-      "sourceName": "網路溫度計 DailyView（總覽）",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=YMS%20by%20onefifteen",
+      "publishedAt": 1798328482574
+    },
+    {
+      "id": "art_f21bcd08d40e15",
+      "channel": "web",
+      "title": "青安幫到誰3》歷年違規最多是轉租！ 占比近95％",
+      "summary": "歷次青安房貸利息補貼專案，出現最多違規情形就是轉租。根據監察院發布報告，截至2026年初，歷次青安房貸專案累積查出違規案件已有上萬件、為1萬499件，其中將近1萬件、也就...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5682208",
+      "publishedAt": 1798328400000
+    },
+    {
+      "id": "art_0f6665a9457988",
+      "channel": "web",
+      "title": "青安幫到誰2》青安2.0推房價？ 1％核貸戶年收入逾400萬元",
+      "summary": "曾被外界視為是前一波房價飆漲主因之一的青安2.0（新青安），根據監察院發布報告，超過6成核貸人的年所得不到100萬元，甚至有超過1%核貸人、將近2千人的年所得為400萬元...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5682204",
+      "publishedAt": 1798328100000
+    },
+    {
+      "id": "art_ce3bb83de6d0f4",
+      "channel": "web",
+      "title": "Terms of Use",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/TermsOfUse/index",
+      "publishedAt": 1798327882574
+    },
+    {
+      "id": "art_c732156c5da4b3",
+      "channel": "web",
+      "title": "青安幫到誰1》青安3.0上路4個月 育兒家庭申貸占比逾13％",
+      "summary": "青安3.0上路至今已進入第5個月，根據財政部國庫署最新統計，上路前4月（8至11月）全國累積受理件數近1.26萬件，其中育兒家庭占比約13.49%、新婚家庭占比約5.50...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5682202",
+      "publishedAt": 1798327800000
+    },
+    {
+      "id": "art_b2c450e63ada0d",
+      "channel": "web",
+      "title": "AI算力版圖洗牌！小摩：輝達合作占比僅28%、ASIC方案合計逾5成",
+      "summary": "摩根大通指出，主要AI實驗室2026年後部署協議規模約43.86GW，輝達GPU占12.11GW、28%居首。 博通客製化AI晶片、亞馬遜Trainium及Google TPU三大ASIC合計52.4%，約為輝達GPU的1.9倍。 市場關注客戶自研晶片與軟體生態對輝達高市占與溢價的影響。",
+      "sourceName": "鉅亨網 Anue（24H 即時）",
+      "sourceDomain": "news.cnyes.com",
+      "author": "",
+      "url": "https://news.cnyes.com/news/id/6705441",
+      "publishedAt": 1798326604000
+    },
+    {
+      "id": "art_53c02db0794fce",
+      "channel": "web",
+      "title": "台股盤前／費半尾盤翻黑！台積電期貨跌17元 台股明開盤恐不妙",
+      "summary": "美中延長貿易休戰半年，美股三大指數收紅、儘管美國總統川普對晶片出口管制法案仍有顧慮，但可能很快簽署相關法案，北京則正考慮採取反制措施，消息拖累半導體股尾盤走弱。費半翻黑，台指期夜盤跌299點，外資買超",
+      "sourceName": "Yahoo 奇摩財經",
+      "sourceDomain": "tw.news.yahoo.com",
+      "author": "",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%89%8D-%E8%B2%BB%E5%8D%8A%E5%B0%BE%E7%9B%A4%E7%BF%BB%E9%BB%91-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%9C%9F%E8%B2%A8%E8%B7%8C17%E5%85%83-%E5%8F%B0%E8%82%A1%E6%98%8E%E9%96%8B%E7%9B%A4%E6%81%90%E4%B8%8D%E5%A6%99-230700413.html",
+      "publishedAt": 1798326420000
+    },
+    {
+      "id": "art_21a0356d618d55",
+      "channel": "web",
+      "title": "熱門族群》量子密碼題材發酵 網通族群吸睛",
+      "summary": "受到後量子密碼（PQC）題材發酵，推升股價基期相對較低的網通族群上週表現亮眼，其中，中磊（5388）週漲幅高達42.02%，而明年成長力較今年強的智易（3596），週漲幅...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5683096",
+      "publishedAt": 1798326300000
+    },
+    {
+      "id": "art_faecbf834f9d86",
+      "channel": "web",
+      "title": "熱門族群》生技股利多一波波 指標股看浩鼎、藥華藥",
+      "summary": "上週台股表現不佳，加權指數下跌1%，不過生技股受惠資金轉進，以及中國傳出不明病毒，加上多家生技公司傳出營運好消息，帶動上週上市生技指數逆勢大漲7.5%、上櫃生技指數上漲4...…",
+      "sourceName": "自由財經（策略）",
+      "sourceDomain": "ec.ltn.com.tw",
+      "author": "",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5682936",
+      "publishedAt": 1798326000000
+    },
+    {
+      "id": "art_d8125a656b2e09",
+      "channel": "web",
+      "title": "防失智別只補B12！研究揭攝取適量「維生素B3」，失智風險低2成",
+      "summary": "防失智別只補B12！研究揭攝取適量「維生素B3」，失智風險低2成 遠見雜誌",
+      "sourceName": "遠見雜誌",
+      "sourceDomain": "gvm.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE95cF96cHNjMU5GejB1SUtGem5fM1Jsak42NWctelQ5UlhIeTYzeEgtZ3AzSHZENjNTMDZrQmI1Ukl1VEdmTHYzaWI2WXZUZw?oc=5",
+      "publishedAt": 1798326000000
+    },
+    {
+      "id": "art_d0e820657b2bb2",
+      "channel": "web",
+      "title": "台積電CoWoS下一棒來了！群創、采鈺、弘塑…官股盤點22檔CoPoS概念股1次看",
+      "summary": "隨著AI晶片運算效能不斷提升，單一封裝內整合的晶粒（Chiplet）及高頻寬記憶體（HBM）數量持續增加，現行CoWoS先進封裝技術面臨尺寸限制，促使台積電(2330)朝面板級先進封裝CoPoS（Ch",
+      "sourceName": "Yahoo 奇摩財經",
+      "sourceDomain": "tw.news.yahoo.com",
+      "author": "",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBcowos%E4%B8%8B-%E6%A3%92%E4%BE%86%E4%BA%86-%E7%BE%A4%E5%89%B5-%E9%87%87%E9%88%BA-%E5%BC%98%E5%A1%91-224530219.html",
+      "publishedAt": 1798325130000
+    },
+    {
+      "id": "art_157cbd3e930690",
+      "channel": "web",
+      "title": "artex - 網路溫度計DailyView",
+      "summary": "artex - 網路溫度計DailyView 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
       "sourceDomain": "dailyview.tw",
       "author": "",
-      "url": "https://dailyview.tw/daily/5592",
-      "publishedAt": 1798326017826
-    },
-    {
-      "id": "art_d263b3c5839cd1",
-      "channel": "web",
-      "title": "${item.LTRT_Title}",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/$%7Bitem.LTRT_Url%7D",
-      "publishedAt": 1798325420349
-    },
-    {
-      "id": "art_8e0b3e916d7946",
-      "channel": "web",
-      "title": "財經即時 Breakingnews",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/breakingnews",
-      "publishedAt": 1798324820349
-    },
-    {
-      "id": "art_3e7ad3ab98a27a",
-      "channel": "web",
-      "title": "財經政策 Strategy",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/strategy",
-      "publishedAt": 1798324220349
-    },
-    {
-      "id": "art_0750f6da8ac663",
-      "channel": "web",
-      "title": "產經 換外幣做什麼？2026十大熱門用途一次看 儲蓄聲量超越投資",
-      "summary": "",
-      "sourceName": "網路溫度計 DailyView（總覽）",
-      "sourceDomain": "dailyview.tw",
-      "author": "",
-      "url": "https://dailyview.tw/daily/5572",
-      "publishedAt": 1798324217826
-    },
-    {
-      "id": "art_6738cdd47751c3",
-      "channel": "web",
-      "title": "影音專區 video",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/video",
-      "publishedAt": 1798323620349
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAzeElRQnBYUVluRkRNeW5HWW9Sb3paanAyXzY3Q0xJVnoybXFJcXVaR0JHUV9HSFdTTUZDY3VKaENYOS10TFRvZTNHbGVXNmxCbUs3VQ?oc=5",
+      "publishedAt": 1798324548000
     },
     {
       "id": "art_fc5334d9161a74",
@@ -408,17 +1134,6 @@
       "publishedAt": 1798323450000
     },
     {
-      "id": "art_cdc8708dc2e178",
-      "channel": "web",
-      "title": "國際財經 International",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/international",
-      "publishedAt": 1798323020349
-    },
-    {
       "id": "art_064c8ded50ffdd",
       "channel": "web",
       "title": "收藏新風向2》不只買名畫！ 新世代藏家掀名錶、球鞋收藏熱",
@@ -430,26 +1145,70 @@
       "publishedAt": 1798322460000
     },
     {
-      "id": "art_854c25dfe6b788",
+      "id": "art_25645a3a3f3519",
       "channel": "web",
-      "title": "證券產業 Securities",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/securities",
-      "publishedAt": 1798322420349
+      "title": "麥可喬丹",
+      "summary": "麥可喬丹 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOamVubV9GSEQ3eVNrN2hKa0ZwbndmSGtwTlZ6cGl3V3NRUFVHOWJ1eFNBRjl5d1RrZnR0Ry1rdkdhVVdTZGctZWVyeS1JREJGV2QxUUFLQW9qakVYYTA4UTdQQzR4OEo1TzNET1o3ZFVNWGRMc3pJSVRhZGpRZnQ1Nw?oc=5",
+      "publishedAt": 1798322460000
     },
     {
-      "id": "art_762e4c1213baba",
+      "id": "art_786c082c48c71d",
       "channel": "web",
-      "title": "美食 健康餐盒吃哪間？排行榜TOP 10出爐！蛋白盒子奪冠 野餐日、能量小姐也入榜",
-      "summary": "",
-      "sourceName": "網路溫度計 DailyView（總覽）",
-      "sourceDomain": "dailyview.tw",
-      "author": "",
-      "url": "https://dailyview.tw/daily/5558",
-      "publishedAt": 1798322417826
+      "title": "精品收藏",
+      "summary": "精品收藏 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZk5WeVFYeWJRbERKQWY5RVVTbkc5ek5iY08yenlOUTQ1MzV4TnVUN0x6QjduWHZKWnM5ODA4Y0lfbDA5NzJTS2w0LU1ESUIxOWNZV2x5NWdXYUNNNE5pWEcyQjI4dDdsUWFFLUpvWFpUUXphMXp2U0JNZHBPZmxRTQ?oc=5",
+      "publishedAt": 1798322460000
+    },
+    {
+      "id": "art_42f8b9457b98fc",
+      "channel": "web",
+      "title": "球鞋收藏",
+      "summary": "球鞋收藏 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMG5MaVoxLUdIY1pMTjBqX0VLeHdPbWlZeVk4ejdtVzQ0eHNoRUUtcG9SbVFlZF95VUlsQWFfSXo3d0JpWllYTmtvdzR0aXBMV3F0TGVLQ3ZjMDZNS3pmVG5OdjBvUjRJNjdQNjBWdmk0OU1YT0dsWGN3WS1uQ0xwbQ?oc=5",
+      "publishedAt": 1798322460000
+    },
+    {
+      "id": "art_e12e0366a5afdd",
+      "channel": "web",
+      "title": "名錶拍賣",
+      "summary": "名錶拍賣 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOS3Ftc0RVTDA0dngwbnVlNkZTUzNxV2NzU2NEdm8xOC1tQmRENnpRWTdubzg3TEFReUNhUkJCam9uN196cnRITzFzZVBoWG9xUmZLcjR6SnBycmRzMTk2WG9JOXhlSUcyYW9WcDNVRHU3TFd5aVRFckFNMkRQMHRYYg?oc=5",
+      "publishedAt": 1798322460000
+    },
+    {
+      "id": "art_3b7e1ab39ea415",
+      "channel": "web",
+      "title": "運動收藏品",
+      "summary": "運動收藏品 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQTzNNLUM2MkU2dVdiRHgtXzlZOG5wYXROajAwaVVOUnB2a3QwaWg5b1kwM0JtY1J1SGxaSTQ2RmZCSkpfQW0wTW9HMklucnZ1cngtakREVnZKd0NpSVpDUzA0bjE0RjQ5QzBsbDIxVXdNbm1Tclk2S3JkNkxrZ1RPMFJ3NXdObnVLMzNBaw?oc=5",
+      "publishedAt": 1798322460000
+    },
+    {
+      "id": "art_f586ce02690f29",
+      "channel": "web",
+      "title": "新世代藏家",
+      "summary": "新世代藏家 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVmZsOGZGRW1YMVhndE0wcFd4YTItcHloXzdXejRFZExnYUZ6eUk4dmVIaHpLOXlIcHBQc1pva2h6OVI4Ml9sSnI4aGp4QXVUZEJKaUdRMlliRGZ6RGRYcG16OTVJQ3EzeGgtcTJtQjhXU2ZZNm03bnFTd0VwYWN6S3hYUlNUMnZ3M2lMVA?oc=5",
+      "publishedAt": 1798322460000
     },
     {
       "id": "art_b9242ba6ba81c4",
@@ -463,37 +1222,26 @@
       "publishedAt": 1798322400000
     },
     {
-      "id": "art_235afdc8fdaa75",
+      "id": "art_708d5655cce795",
       "channel": "web",
-      "title": "房產資訊 Estate",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/estate",
-      "publishedAt": 1798321820349
+      "title": "富藝斯",
+      "summary": "富藝斯 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBudzFqTF8zOTU5ekwtMjdTWXhZeUp6ZnZjSjIzbUZFRVJyUXZUNnJCa1Z6TFduVF9SZWJ0Tmo2ZmxfYjJWa3hyd3JuTEpEd2JZcUU1ZGt5dHBqT0VibGVXcHF1Zkt2RERSTWlraU9IYzJwVUsy?oc=5",
+      "publishedAt": 1798322400000
     },
     {
-      "id": "art_81848d36647e16",
+      "id": "art_7b1e3c8f041738",
       "channel": "web",
-      "title": "財經週報 Weeklybiz",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
+      "title": "2027大預測》 記憶體飆5倍後恐翻車？半導體大洗牌誰是下一輪贏家- 產業",
+      "summary": "2027大預測》 記憶體飆5倍後恐翻車？半導體大洗牌誰是下一輪贏家- 產業 工商時報",
+      "sourceName": "工商時報（產業）",
+      "sourceDomain": "ctee.com.tw",
       "author": "",
-      "url": "https://ec.ltn.com.tw/list/weeklybiz",
-      "publishedAt": 1798321220349
-    },
-    {
-      "id": "art_1edc68b142dede",
-      "channel": "web",
-      "title": "投資理財 Investment",
-      "summary": "",
-      "sourceName": "自由財經（即時）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/list/investment",
-      "publishedAt": 1798320620349
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBsSHFEV0YxZzdyUHhiWFl1R0VNVTlWWXlHVUhIUkJpLTFNXzBoUnh3a3l6NFcycGMycjE2aTRnX2FfRkpMQWRuLWNBYWRuaXg3TXlqLThQZFpENTIxU0Jz?oc=5",
+      "publishedAt": 1798322400000
     },
     {
       "id": "art_89d0cb25e8fd52",
@@ -595,17 +1343,6 @@
       "publishedAt": 1798320600000
     },
     {
-      "id": "art_5db6d7b3d1d3cc",
-      "channel": "web",
-      "title": "2026/12/26 16:14 台股漲不動好煎熬！股市菜鳥拋「1解方」 網急搖頭：最慘下場曝光",
-      "summary": "",
-      "sourceName": "自由財經（證券）",
-      "sourceDomain": "ec.ltn.com.tw",
-      "author": "",
-      "url": "https://ec.ltn.com.tw/article/breakingnews/5684372",
-      "publishedAt": 1798320025302
-    },
-    {
       "id": "art_d5d3dd3fe33d99",
       "channel": "web",
       "title": "2026/12/27 05:30 中竊台晶片機密 威脅全球安全 紐時揭中國透過間諜、挖角與走私 竭 ...",
@@ -648,17 +1385,6 @@
       "author": "",
       "url": "https://tw.news.yahoo.com/%E9%99%B8%E5%8F%8D%E5%88%B6%E6%89%93%E5%85%89%E9%80%9A%E8%A8%8A%E5%8F%B0%E5%BB%A0-%E5%8F%B0%E8%82%A1%E5%85%83%E6%9C%88%E7%BA%8C%E4%BD%8E-201000310.html",
       "publishedAt": 1798315800000
-    },
-    {
-      "id": "art_9c518065ea1ee5",
-      "channel": "web",
-      "title": "2027超商福袋懶人包｜7-11、全家逾200款福袋，開賣時間、價格、抽獎攻略一次看",
-      "summary": "2027超商福袋懶人包｜7-11、全家逾200款福袋，開賣時間、價格、抽獎攻略一次看 數位時代",
-      "sourceName": "數位時代（最新文章）",
-      "sourceDomain": "bnext.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9XRDdHbDh3MzYwNHJHS2lsZkRuU0daSENSc25CWUUzeHZSOFB6dUpoZW9wYVYwY0w1OEY2Wlg4Z2tMbHVaVl9wVDBzZmdWVTVHQmFrYTRWUkZzaWQ2YUpfUXJQWXNLZWktUmVUQ0NBVlV3ak9OZFlyOVBvZ2tZZw?oc=5",
-      "publishedAt": 1798315458000
     },
     {
       "id": "art_943098cffb4032",
@@ -870,6 +1596,17 @@
       "publishedAt": 1798303964000
     },
     {
+      "id": "art_2007b16c8e905e",
+      "channel": "web",
+      "title": "受惠AI熱潮 中研院估上修經濟成長！明年AI投資動能市場焦點",
+      "summary": "受惠AI熱潮 中研院估上修經濟成長！明年AI投資動能市場焦點 UDN",
+      "sourceName": "聯合新聞網（產經）",
+      "sourceDomain": "udn.com",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1vbVVfYkZHZ2lFMnpORE9NdEpRbDZiaXVKS1JtMDRWRkxiQ3A2bzZ4VHItSkxHdTlESjd2TDdoc0ZCMVRGY3QzWkZORXpoX2hQ0gFWQVVfeXFMUDRTa0k0eEptQjZmR0o5bWNKZXFpd0JUWE10clY0MDBVLWI0WFJwSkJ0ZUNoSDNDQ2c4bFYzUm5uX01wTXRwTU8tMWpEcXNMWkJyandRR3c?oc=5",
+      "publishedAt": 1798303764000
+    },
+    {
       "id": "art_a3448de58733d3",
       "channel": "web",
       "title": "科技大廠法說來了展望聚焦 景氣風向搶先看",
@@ -936,6 +1673,17 @@
       "publishedAt": 1798300800000
     },
     {
+      "id": "art_b9d2ec0040fb3f",
+      "channel": "web",
+      "title": "白話財經／新世代密碼 能擋AI、量子運算",
+      "summary": "白話財經／新世代密碼 能擋AI、量子運算 UDN",
+      "sourceName": "聯合新聞網（產經）",
+      "sourceDomain": "udn.com",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02QUp0U2h3VGN2cHY5cXkxM2M3TlZDOE0zS0t5NUUzY3pwZ0hjNDlyQlQyWnk1RHdUS3d6T1hNeldxMjd0NjVYM0d6VE8wbjdy0gFWQVVfeXFMUHY4RUJUdFQtOTJiWDdtUHFmNWM5NGlhSmFLSjJZVDJQWk5XWjUtUGpsZlNseVdVekNHbDJjbm1zbzJFdVlyOEx6VTlkV0hFV2JQRy1mWGc?oc=5",
+      "publishedAt": 1798300800000
+    },
+    {
       "id": "art_6a0b678419cfb2",
       "channel": "web",
       "title": "電商角力 把物流變武器",
@@ -955,17 +1703,6 @@
       "sourceDomain": "udn.com",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9naVFOSl91Y0JEVVEtTlhGX2REV3dxb0hkSThscmdGTWR0QVhJSEtocHQ3dVJyRXR5c0FxbnB5eXplV1oyRTRXYWlkeWU3U0RB0gFWQVVfeXFMTTdfcnhzTVZ1RVNMNTZXdmJVZWdXUnBTTHRqaGszc3ltdEZSd3ZvenViQmJkSUVjZndBWEY0R1c2V3dXeUZJUVI0UnF6ZGRxbkVac1I3Mmc?oc=5",
-      "publishedAt": 1798300800000
-    },
-    {
-      "id": "art_b9d2ec0040fb3f",
-      "channel": "web",
-      "title": "白話財經／新世代密碼 能擋AI、量子運算",
-      "summary": "白話財經／新世代密碼 能擋AI、量子運算 UDN",
-      "sourceName": "聯合新聞網（產經）",
-      "sourceDomain": "udn.com",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02QUp0U2h3VGN2cHY5cXkxM2M3TlZDOE0zS0t5NUUzY3pwZ0hjNDlyQlQyWnk1RHdUS3d6T1hNeldxMjd0NjVYM0d6VE8wbjdy0gFWQVVfeXFMUHY4RUJUdFQtOTJiWDdtUHFmNWM5NGlhSmFLSjJZVDJQWk5XWjUtUGpsZlNseVdVekNHbDJjbm1zbzJFdVlyOEx6VTlkV0hFV2JQRy1mWGc?oc=5",
       "publishedAt": 1798300800000
     },
     {
@@ -2784,28 +3521,6 @@
       "publishedAt": 1798243200000
     },
     {
-      "id": "art_14baaecbce6078",
-      "channel": "web",
-      "title": "景觀餐廳",
-      "summary": "景觀餐廳 民報",
-      "sourceName": "民報（專欄作者 hsuan）",
-      "sourceDomain": "peoplenews.tw",
-      "author": "李孟璇",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNd2tsQ3QyMHk2cEJ4cEIzMVhmOUJ4aXRXRlhDQ3lJLTFzTTVrLVpOS2FZQlIwaEJWcjRKalljWDBVUjdIMkNEUzhpcGM1bW5CZ24ySG1VZ1NtdmV2VHR6elVUdTJSNHdWSUw0NllVYUwzUnRVbmo1aHJKUDVRc1FDSA?oc=5",
-      "publishedAt": 1798243200000
-    },
-    {
-      "id": "art_3854eb9ece3253",
-      "channel": "web",
-      "title": "跨年商機",
-      "summary": "跨年商機 民報",
-      "sourceName": "民報（專欄作者 hsuan）",
-      "sourceDomain": "peoplenews.tw",
-      "author": "李孟璇",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZjVXMmJEbFBsZ2IwSG0xZHBnOUk1UFJhajdzRGJVZi1ISHc1QkxnUnZIV2V0bFJMRTJFRzk3Y1FzT05hc29sQzNZMjhMNnpLemlpNExYWnVjeFBlaXhSR1lRbW93aERnc3pBWmltTkhJNkJFb0dSTE5OUUJfNl80Tw?oc=5",
-      "publishedAt": 1798243200000
-    },
-    {
       "id": "art_e169f6ffe142c4",
       "channel": "web",
       "title": "節慶經濟",
@@ -2828,6 +3543,39 @@
       "publishedAt": 1798243200000
     },
     {
+      "id": "art_14baaecbce6078",
+      "channel": "web",
+      "title": "景觀餐廳",
+      "summary": "景觀餐廳 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNd2tsQ3QyMHk2cEJ4cEIzMVhmOUJ4aXRXRlhDQ3lJLTFzTTVrLVpOS2FZQlIwaEJWcjRKalljWDBVUjdIMkNEUzhpcGM1bW5CZ24ySG1VZ1NtdmV2VHR6elVUdTJSNHdWSUw0NllVYUwzUnRVbmo1aHJKUDVRc1FDSA?oc=5",
+      "publishedAt": 1798243200000
+    },
+    {
+      "id": "art_3854eb9ece3253",
+      "channel": "web",
+      "title": "跨年商機",
+      "summary": "跨年商機 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZjVXMmJEbFBsZ2IwSG0xZHBnOUk1UFJhajdzRGJVZi1ISHc1QkxnUnZIV2V0bFJMRTJFRzk3Y1FzT05hc29sQzNZMjhMNnpLemlpNExYWnVjeFBlaXhSR1lRbW93aERnc3pBWmltTkhJNkJFb0dSTE5OUUJfNl80Tw?oc=5",
+      "publishedAt": 1798243200000
+    },
+    {
+      "id": "art_09d4fb28de9fb1",
+      "channel": "web",
+      "title": "全球PC出貨重挫20%！聯想、惠普、戴爾全跌逾兩成，為何蘋果、華碩最抗跌？",
+      "summary": "全球PC出貨重挫20%！聯想、惠普、戴爾全跌逾兩成，為何蘋果、華碩最抗跌？ 數位時代",
+      "sourceName": "數位時代（最新文章）",
+      "sourceDomain": "bnext.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9RSk16ekNvZFVvODgxUTBuandpX2hST2FmVDZ2SjA0MHdzUHFDVWNmUjdUTDB6ZTloa24yMHkyODlJd0l3YTBIV0ZNbE1EYWNMV05NWkVTczFEQ3RxY0JJRkJaaFRudzYxYkIwcXBYR2lKRC15ZnBwc2VVa2ljc3c?oc=5",
+      "publishedAt": 1798243200000
+    },
+    {
       "id": "art_b6f6fddeab2ed0",
       "channel": "web",
       "title": "2026/12/26 09:43 台股下週開盤刺激了？台指期夜盤翻車 網兩極反應曝光",
@@ -2847,17 +3595,6 @@
       "sourceDomain": "ec.ltn.com.tw",
       "author": "",
       "url": "https://ec.ltn.com.tw/article/breakingnews/5683142",
-      "publishedAt": 1798243200000
-    },
-    {
-      "id": "art_09d4fb28de9fb1",
-      "channel": "web",
-      "title": "全球PC出貨重挫20%！聯想、惠普、戴爾全跌逾兩成，為何蘋果、華碩最抗跌？",
-      "summary": "全球PC出貨重挫20%！聯想、惠普、戴爾全跌逾兩成，為何蘋果、華碩最抗跌？ 數位時代",
-      "sourceName": "數位時代（最新文章）",
-      "sourceDomain": "bnext.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9RSk16ekNvZFVvODgxUTBuandpX2hST2FmVDZ2SjA0MHdzUHFDVWNmUjdUTDB6ZTloa24yMHkyODlJd0l3YTBIV0ZNbE1EYWNMV05NWkVTczFEQ3RxY0JJRkJaaFRudzYxYkIwcXBYR2lKRC15ZnBwc2VVa2ljc3c?oc=5",
       "publishedAt": 1798243200000
     },
     {
@@ -3378,17 +4115,6 @@
       "publishedAt": 1798219089000
     },
     {
-      "id": "art_e4bba2761bacfe",
-      "channel": "web",
-      "title": "生技國際授權今年大豐收 六大指標案潛在總值衝破千億元",
-      "summary": "台灣生技業2026年國際授權大豐收，今年共有12項生技業對外授權案，其中浩鼎、逸達、TLC(台微體)-KY、博晟及台康生技的六項指標性授權案，潛在交易總金額逾33.5億美元，突破新台幣千億元大關，其中浩鼎以逾20億美元居冠。",
-      "sourceName": "經濟日報（產業）",
-      "sourceDomain": "money.udn.com",
-      "author": "",
-      "url": "https://money.udn.com/money/story/5612/9962836",
-      "publishedAt": 1798218973000
-    },
-    {
       "id": "art_7e4584beabf3ac",
       "channel": "web",
       "title": "生技國際授權今年大豐收 六大指標案潛在總值衝破千億元",
@@ -3397,6 +4123,17 @@
       "sourceDomain": "udn.com",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1naGJhXzJRUGtXOHdqTHZ5WkJrTjIwYm1JUF9sanNfcFdVUmpJQkcwZkoyVEJPQk9qMXR0MkVZNnpfSHlZcFJjVG5pNm1kS1AyYjNFSGhxM0t6YUJFU2tEd2NOTzR3UnBvR1MwTTVZZ1Znd9IBVkFVX3lxTFB4aXRBUnB2UXJ2OVFOSU5PRmtERllZMW9IRVp3M1FENjZPb0tma0haYVZRQkU4Z2tSQVhIS3hMbEk2UDJZNWxCakhobVkzNVFRakZUN2lR?oc=5",
+      "publishedAt": 1798218973000
+    },
+    {
+      "id": "art_e4bba2761bacfe",
+      "channel": "web",
+      "title": "生技國際授權今年大豐收 六大指標案潛在總值衝破千億元",
+      "summary": "台灣生技業2026年國際授權大豐收，今年共有12項生技業對外授權案，其中浩鼎、逸達、TLC(台微體)-KY、博晟及台康生技的六項指標性授權案，潛在交易總金額逾33.5億美元，突破新台幣千億元大關，其中浩鼎以逾20億美元居冠。",
+      "sourceName": "經濟日報（產業）",
+      "sourceDomain": "money.udn.com",
+      "author": "",
+      "url": "https://money.udn.com/money/story/5612/9962836",
       "publishedAt": 1798218973000
     },
     {
@@ -3411,17 +4148,6 @@
       "publishedAt": 1798218973000
     },
     {
-      "id": "art_bf0fd3d3d554b3",
-      "channel": "web",
-      "title": "生技業國際合作商機湧現 明年有戲可期",
-      "summary": "生技產業2027年可望迎來新一波國際授權商機，包括泰合、TLC-KY、瀚陽、益安等多家公司，隨著新藥及高階醫材臨床、藥證與商業化進程推進，後續授權進展將成為資本市場關注焦點。",
-      "sourceName": "經濟日報（產業）",
-      "sourceDomain": "money.udn.com",
-      "author": "",
-      "url": "https://money.udn.com/money/story/5612/9962844",
-      "publishedAt": 1798218875000
-    },
-    {
       "id": "art_9d2608f4aa12f5",
       "channel": "web",
       "title": "生技業國際合作商機湧現明年有戲可期| 產業綜合| 產經",
@@ -3430,6 +4156,17 @@
       "sourceDomain": "udn.com",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE94YzlhWnNWQlR1WlFRZmxkYlVsZTZqRHpmV3pleUhvZ3RfdWp6Q0Zlek95c2V2NTJmVjdwOEtxUnkyS2hkOFFtME5KeS1HNmFtdlF6Wnd0RjNLYnRKYVJCN0dzU1RVU3JqZ21ZbV9qWm4zdw?oc=5",
+      "publishedAt": 1798218875000
+    },
+    {
+      "id": "art_bf0fd3d3d554b3",
+      "channel": "web",
+      "title": "生技業國際合作商機湧現 明年有戲可期",
+      "summary": "生技產業2027年可望迎來新一波國際授權商機，包括泰合、TLC-KY、瀚陽、益安等多家公司，隨著新藥及高階醫材臨床、藥證與商業化進程推進，後續授權進展將成為資本市場關注焦點。",
+      "sourceName": "經濟日報（產業）",
+      "sourceDomain": "money.udn.com",
+      "author": "",
+      "url": "https://money.udn.com/money/story/5612/9962844",
       "publishedAt": 1798218875000
     },
     {
@@ -3532,17 +4269,6 @@
       "publishedAt": 1798214666000
     },
     {
-      "id": "art_38de434ba34367",
-      "channel": "web",
-      "title": "企業生日快樂／崇舜 Team Taiwan精神 合作取勝",
-      "summary": "學化工的崇舜董事長鍾文清，從5萬元設備起家，做到如今年營收逾10億元，並憑藉關鍵特化品技術，使公司在國際化工大廠供應體系中，占據一席之地。",
-      "sourceName": "經濟日報（產業）",
-      "sourceDomain": "money.udn.com",
-      "author": "",
-      "url": "https://money.udn.com/money/story/5612/9962692",
-      "publishedAt": 1798214529000
-    },
-    {
       "id": "art_825c8bf359a8bc",
       "channel": "web",
       "title": "企業生日快樂／崇舜Team Taiwan精神 合作取勝",
@@ -3551,6 +4277,17 @@
       "sourceDomain": "udn.com",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE94YS1ydW5vOE03OG1XWVpkVFZNdjBzdWIta2owSXZ3RDVSMU92WHZZaHc3TkE2cjlKSG5iT0VWM3JIWUM1dlMtU0ExdER6cGZP0gFWQVVfeXFMTlViOGdPUVlPUERCMHRpUlFHRVo4aEJvNzYzQ0ZxZzFWU29YWGgtVkF6MHZLMU1xOUxPQzRMQW5tNDNvWjUyVXl4RURPTmprbnRYUjJ3aVE?oc=5",
+      "publishedAt": 1798214529000
+    },
+    {
+      "id": "art_38de434ba34367",
+      "channel": "web",
+      "title": "企業生日快樂／崇舜 Team Taiwan精神 合作取勝",
+      "summary": "學化工的崇舜董事長鍾文清，從5萬元設備起家，做到如今年營收逾10億元，並憑藉關鍵特化品技術，使公司在國際化工大廠供應體系中，占據一席之地。",
+      "sourceName": "經濟日報（產業）",
+      "sourceDomain": "money.udn.com",
+      "author": "",
+      "url": "https://money.udn.com/money/story/5612/9962692",
       "publishedAt": 1798214529000
     },
     {
@@ -3838,6 +4575,17 @@
       "author": "",
       "url": "https://money.udn.com/money/story/5612/9962757",
       "publishedAt": 1798208498000
+    },
+    {
+      "id": "art_00292ed63963b1",
+      "channel": "web",
+      "title": "科學園區宅不香了？三年解約量破1,500件，最慘園區宅是它| 產業綜合| 產經",
+      "summary": "科學園區宅不香了？三年解約量破1,500件，最慘園區宅是它| 產業綜合| 產經 UDN",
+      "sourceName": "聯合新聞網（產經）",
+      "sourceDomain": "udn.com",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPcFhfUm5QN0pxdnJGdVNwbWV0THB2Sk1kUG1DTmxsQXN3VGJVTU03WUd0c2JxODAzZ1JTd0VYMHhGdF91VGZkY0tPbk5kZ1UyY29oX1ZDR09LWjJESGF2MWFjenF6N2NMaC1jLW41Wm5aMWJHYlp1b1RMYnpud0tMSQ?oc=5",
+      "publishedAt": 1798207637000
     },
     {
       "id": "art_fdd00a7e5841b9",
@@ -4421,6 +5169,17 @@
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSk1nLWFLQVZHSnRQSW9rdEVSM0tiT3ktMFVocE1GSjNvTWxUWXgwaDFMYUZWV1NaVGFGWk9ESmk4SDF4R1hsT1lXVUFyNEZRUVFNVnFWVDRWbVRfVWl6bEhvTUoxZ1pPdlNIUm1ZOGtoU0FfS1FWUFBjcFZkNmNpQQ?oc=5",
       "publishedAt": 1798185840000
+    },
+    {
+      "id": "art_c3d20df9cf8b50",
+      "channel": "web",
+      "title": "SCFI聖誕行情連五紅中美貿易戰休兵延長歐美線運價漲勢收斂- 產業",
+      "summary": "SCFI聖誕行情連五紅中美貿易戰休兵延長歐美線運價漲勢收斂- 產業 工商時報",
+      "sourceName": "工商時報（產業）",
+      "sourceDomain": "ctee.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XbDdfRWZ0RTdvWEJRdmU0UHFZX3Zma0tzTWhET3Z0el9ycUI3SEhYOEtKdERPbk9lSmRQQXUySUJKazkzbnpYTmhvVEw2UGVIWWhXTUdLZ201cENXSldZ?oc=5",
+      "publishedAt": 1798185600000
     },
     {
       "id": "art_5c160d5c98781b",
@@ -5567,17 +6326,6 @@
       "publishedAt": 1798166746000
     },
     {
-      "id": "art_ebd317f8dc4ea5",
-      "channel": "web",
-      "title": "交易30年管控風險、從沒大賠，資深操盤手揭高效穩賺心法",
-      "summary": "交易30年管控風險、從沒大賠，資深操盤手揭高效穩賺心法 商周",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9pc3lDSzhMOGQtdFpiUWlLX2ExZ2tYMkU0MGZGdVIwYXJwMHBEQnNBU3hmLU1EV0p1Tkt5MUpoRDh3V0sxSl9FWFVHelgyVFM1VEx1eTdMZmI1T2RUMHBPRHRJNnJCN1lWNmF3WmVHa08?oc=5",
-      "publishedAt": 1798166597000
-    },
-    {
       "id": "art_bd6b648fbedc32",
       "channel": "web",
       "title": "Innovation",
@@ -6304,6 +7052,17 @@
       "publishedAt": 1798156800000
     },
     {
+      "id": "art_5c7d077c9aefea",
+      "channel": "web",
+      "title": "#Trattoria Di Pietro",
+      "summary": "",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://www.mingchu.io/hashtag/index?hashtag=Trattoria%20Di%20Pietro",
+      "publishedAt": 1798156800000
+    },
+    {
       "id": "art_9a156e3bf12aaf",
       "channel": "web",
       "title": "你達標了嗎？今年每位股民平均賺進210萬 台股市值狂增逾30兆",
@@ -6876,17 +7635,6 @@
       "publishedAt": 1798149720000
     },
     {
-      "id": "art_74132bed3cb330",
-      "channel": "web",
-      "title": "凰金遊程",
-      "summary": "凰金遊程 民報",
-      "sourceName": "民報（專欄作者 hsuan）",
-      "sourceDomain": "peoplenews.tw",
-      "author": "李孟璇",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQLXVLZGVCNEo5YmZFYVhaOEo3Nml1ZEkzVndfdEF5ZVg2X0lJZXdzLU5DV08tLWpvR1lidFV0ZG5IQTZKanpSR1RPM3Y0N0ZzNHJHV29yN09kVDlHb256MFhwbVE4VVM1N1JiaEZMWkg0bWRvTVRpZEg0Tm1jVWtHVA?oc=5",
-      "publishedAt": 1798149720000
-    },
-    {
       "id": "art_da3cf4ecd4e900",
       "channel": "web",
       "title": "多扶旅行社",
@@ -6928,6 +7676,17 @@
       "sourceDomain": "peoplenews.tw",
       "author": "李孟璇",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUW9zR0pIcURHS2p5OWxfcFZqbVFNVk1kZFd4T3o5TnJnMnZJTFN5b3RIZFRCRGhRSmdKOEFITXRla0xucEVMaUF0LUd5N1Z0OG8zaGQxcGkwY21zSndvbTU1T3JrS0pkMy1zNmVkYnJqRXFrd2VQNDhsNVJjR3VhUw?oc=5",
+      "publishedAt": 1798149720000
+    },
+    {
+      "id": "art_74132bed3cb330",
+      "channel": "web",
+      "title": "凰金遊程",
+      "summary": "凰金遊程 民報",
+      "sourceName": "民報（專欄作者 hsuan）",
+      "sourceDomain": "peoplenews.tw",
+      "author": "李孟璇",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQLXVLZGVCNEo5YmZFYVhaOEo3Nml1ZEkzVndfdEF5ZVg2X0lJZXdzLU5DV08tLWpvR1lidFV0ZG5IQTZKanpSR1RPM3Y0N0ZzNHJHV29yN09kVDlHb256MFhwbVE4VVM1N1JiaEZMWkg0bWRvTVRpZEg0Tm1jVWtHVA?oc=5",
       "publishedAt": 1798149720000
     },
     {
@@ -7566,6 +8325,17 @@
       "sourceDomain": "ctee.com.tw",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1SeVRpVnZoZU5VYlBTRUFvYlRYREhZWERfY0RSdE0zeVlvSnZVVEJOWDlURXVpdTM0eHBHRmk3QnRYWUI5d25OaXZxWTJxM2p0YkNWYUtMZjVYTFpIczJz?oc=5",
+      "publishedAt": 1798138800000
+    },
+    {
+      "id": "art_19a44be0eb334a",
+      "channel": "web",
+      "title": "MIC：2027年人形機器人出貨上看8.6萬台- 日報",
+      "summary": "MIC：2027年人形機器人出貨上看8.6萬台- 日報 工商時報",
+      "sourceName": "工商時報（產業）",
+      "sourceDomain": "ctee.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5fOW94b3k5R1lra1M0NXZsU01MMFBGNy1lWlBZeEdVNm5QWE9JNGZYZGgtQ3NDUTBQWVZpS3JZcndYNlVkVGZRSXZrZ1NOZ0R3YnYzSG5pOFk4Y19qMlVZ?oc=5",
       "publishedAt": 1798138800000
     },
     {
@@ -10198,17 +10968,6 @@
       "publishedAt": 1798106613000
     },
     {
-      "id": "art_0ab98afa54666b",
-      "channel": "web",
-      "title": "全國首發打造安心宜居…北市老宅延壽首波核准27案挹注逾2,310萬元| 產業綜合| 產經",
-      "summary": "全國首發打造安心宜居…北市老宅延壽首波核准27案挹注逾2,310萬元| 產業綜合| 產經 udn",
-      "sourceName": "聯合新聞網（產經）",
-      "sourceDomain": "udn.com",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBsRlUyaXNTM3p4UTRvZUxyQmhDTjNURS16QXFIM1daSzR3TTZwQS1pdGdBcWg3MU8wZld3NFNWYzlUVU5fUkVMSXdydzlzRi1ENW9HcFZkVlprbHQ1djAzeV9DWXJGamZpMlI1VG94a09Ldw?oc=5",
-      "publishedAt": 1798106612000
-    },
-    {
       "id": "art_c16ada2a230da3",
       "channel": "web",
       "title": "全國首發打造安心宜居…北市老宅延壽首波核准27案 挹注逾2,310萬元",
@@ -10217,6 +10976,17 @@
       "sourceDomain": "udn.com",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41LVRTZVY3SmE4YzhJYUFjMm9WY1lhUl9lWWh6YlFyMXY1aUNVSjUxejFkNnlJSnBmVFBaS2syekVlZ1VzUnFmbWJ0REVvRW0t0gFWQVVfeXFMTUk5U2RDMnFULXl2OXhtSVF0NXRMb2lHSEczUUIydlhTRWdLTkxvVGhOYUlQTXFBSmVtRFVnb1VISUNSNHIxQmF1Tlo1ZC1vVzRBMjlwcnc?oc=5",
+      "publishedAt": 1798106612000
+    },
+    {
+      "id": "art_0ab98afa54666b",
+      "channel": "web",
+      "title": "全國首發打造安心宜居…北市老宅延壽首波核准27案挹注逾2,310萬元| 產業綜合| 產經",
+      "summary": "全國首發打造安心宜居…北市老宅延壽首波核准27案挹注逾2,310萬元| 產業綜合| 產經 udn",
+      "sourceName": "聯合新聞網（產經）",
+      "sourceDomain": "udn.com",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBsRlUyaXNTM3p4UTRvZUxyQmhDTjNURS16QXFIM1daSzR3TTZwQS1pdGdBcWg3MU8wZld3NFNWYzlUVU5fUkVMSXdydzlzRi1ENW9HcFZkVlprbHQ1djAzeV9DWXJGamZpMlI1VG94a09Ldw?oc=5",
       "publishedAt": 1798106612000
     },
     {
@@ -11628,17 +12398,6 @@
       "publishedAt": 1798099894000
     },
     {
-      "id": "art_f2bad62cff3c22",
-      "channel": "web",
-      "title": "力挺22好手摘亞運金台塑助林昀儒排名飆第6 奪體育推手獎- 產業",
-      "summary": "力挺22好手摘亞運金台塑助林昀儒排名飆第6 奪體育推手獎- 產業 工商時報",
-      "sourceName": "工商時報（產業）",
-      "sourceDomain": "ctee.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB1T3lqRlgxNGg2ZUFIWjhKSWx6UkZYbzBySEFQZGRiekdHWFlSc2xfNzRjZVNjdGcwWnlqVi1Fc3N6b1dXVTBGYXlUcklYcXJVaWtacUhRSXBJUDBFWWVB?oc=5",
-      "publishedAt": 1798099860000
-    },
-    {
       "id": "art_aaa0cc94ca777a",
       "channel": "web",
       "title": "從材料創新到產業應用，欣榮材料、台灣若美科技開拓科技產業新契機",
@@ -11647,6 +12406,17 @@
       "sourceDomain": "bnext.com.tw",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ta0gwemFySTlXODE3RlNSUm1vV3BILTlySlFnSlR5ZmZLeVlYcURkQzlpMWFXUDB0Y2hzZFp4UHo1R0FxUEp2c3pxd3FxdGlocFpJS0V5Nl92QWVIaWhGcmRFSlI?oc=5",
+      "publishedAt": 1798099860000
+    },
+    {
+      "id": "art_f2bad62cff3c22",
+      "channel": "web",
+      "title": "力挺22好手摘亞運金台塑助林昀儒排名飆第6 奪體育推手獎- 產業",
+      "summary": "力挺22好手摘亞運金台塑助林昀儒排名飆第6 奪體育推手獎- 產業 工商時報",
+      "sourceName": "工商時報（產業）",
+      "sourceDomain": "ctee.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB1T3lqRlgxNGg2ZUFIWjhKSWx6UkZYbzBySEFQZGRiekdHWFlSc2xfNzRjZVNjdGcwWnlqVi1Fc3N6b1dXVTBGYXlUcklYcXJVaWtacUhRSXBJUDBFWWVB?oc=5",
       "publishedAt": 1798099860000
     },
     {
@@ -11837,14 +12607,58 @@
       "publishedAt": 1798099223000
     },
     {
-      "id": "art_037f92f760fdb3",
+      "id": "art_3f5a0a75ff72e5",
       "channel": "web",
-      "title": "從頭到尾的根本（上）：對自然的謙遜，對生命的珍惜",
-      "summary": "從頭到尾的根本（上）：對自然的謙遜，對生命的珍惜 MINGCHU 名廚",
-      "sourceName": "名廚 MINGCHU（最新報導）",
-      "sourceDomain": "mingchu.io",
+      "title": "海雲韓式料理｜韓式連鎖｜美食｜口碑聲量排行",
+      "summary": "海雲韓式料理｜韓式連鎖｜美食｜口碑聲量排行 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
+      "sourceDomain": "dailyview.tw",
       "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iY3VTUEhlNnpTS0pxbWJLRlgyclhmTTdDbUVLZ25FOGw4VVFfNDhsY1c5bk16WDFIZ213Y3k0ajRYWFBGcUU4TGFEclV1Y3UydzZtNw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GM0lmeHVsWnpaelFzaVlEc0pUeUtGRkM0Qmh1UHlTNlBkc1NRQ2tJNjFYMXAzbmRHc1dCVTlZcUN3WWZYVU5Mc2JSNEdKcE0?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
+      "id": "art_c057c0b7dd9ae8",
+      "channel": "web",
+      "title": "網路溫度計 DailyView：時事網路大數據分析",
+      "summary": "網路溫度計 DailyView：時事網路大數據分析 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtd0FGVXByY3hsYWFqUUZReW1UZUV5cTk0U1R4SU00VkJyOGJzTm54T1A2TGUtcncwemFKTEk5SkJVSG9OZmdsNmtwTW5jTFE?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
+      "id": "art_73755aa7ce4192",
+      "channel": "web",
+      "title": "中冠礁溪大飯店｜親子飯店｜旅遊｜口碑聲量排行",
+      "summary": "中冠礁溪大飯店｜親子飯店｜旅遊｜口碑聲量排行 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5jSG0yeWg1bGdXeXYzZXJPVENITF95YUo0emNwMGJVOWhjdDdPdG9MdDVEdWFZOFVicE5pSnRob1dKdG5XbVRUTmRmSHJmVVU?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
+      "id": "art_c3a5848870eb44",
+      "channel": "web",
+      "title": "漫威宇宙入侵｜PC 線上遊戲｜娛樂｜口碑聲量排行",
+      "summary": "漫威宇宙入侵｜PC 線上遊戲｜娛樂｜口碑聲量排行 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1lQXZQSzZqeFFQbHVSNGphLWJTOHgycHVuUDM1UFVWUEVzMGQyR1RIR0dLMS1kLXFEc04xUmhyTENWSFhvbVc0ZWZQNHBSNEU?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
+      "id": "art_d0cb34230fe49b",
+      "channel": "web",
+      "title": "Sunny 于晴｜職業賽事啦啦隊｜人物｜口碑聲量排行",
+      "summary": "Sunny 于晴｜職業賽事啦啦隊｜人物｜口碑聲量排行 網路溫度計 DailyView",
+      "sourceName": "網路溫度計 DailyView（熱門）",
+      "sourceDomain": "dailyview.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9BeTJ2N3c3SEEyOEdCVlJ5aU9SUkJ2Nmx6QXlPOUFBUnhqUHVmSmtPLS1HTFR4cEtyRXQ1OVE5ek9RdkM2Unp3V2dPQjZXNDg?oc=5",
       "publishedAt": 1798099200000
     },
     {
@@ -11991,6 +12805,39 @@
       "publishedAt": 1798099200000
     },
     {
+      "id": "art_ebd317f8dc4ea5",
+      "channel": "web",
+      "title": "交易30年管控風險、從沒大賠，資深操盤手揭高效穩賺心法",
+      "summary": "交易30年管控風險、從沒大賠，資深操盤手揭高效穩賺心法 商周",
+      "sourceName": "商業周刊",
+      "sourceDomain": "businessweekly.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9pc3lDSzhMOGQtdFpiUWlLX2ExZ2tYMkU0MGZGdVIwYXJwMHBEQnNBU3hmLU1EV0p1Tkt5MUpoRDh3V0sxSl9FWFVHelgyVFM1VEx1eTdMZmI1T2RUMHBPRHRJNnJCN1lWNmF3WmVHa08?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
+      "id": "art_885e10ddeeb45a",
+      "channel": "web",
+      "title": "116高中免試入學簡章何時公布？15就學區官網、日程一次看",
+      "summary": "116高中免試入學簡章何時公布？15就學區官網、日程一次看 親子天下",
+      "sourceName": "親子天下",
+      "sourceDomain": "parenting.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Ta2JWRlhPb292NTVFSkpkNGZCX0VHLXk2d0NwY2Z4UDJjUTVfN0pJdG00eXc1dUVzTnl1MmpJUWd3aDZXdzV3aXBiVEo2YnRjd19FSHFBVQ?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
+      "id": "art_037f92f760fdb3",
+      "channel": "web",
+      "title": "從頭到尾的根本（上）：對自然的謙遜，對生命的珍惜",
+      "summary": "從頭到尾的根本（上）：對自然的謙遜，對生命的珍惜 MINGCHU 名廚",
+      "sourceName": "名廚 MINGCHU（最新報導）",
+      "sourceDomain": "mingchu.io",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iY3VTUEhlNnpTS0pxbWJLRlgyclhmTTdDbUVLZ25FOGw4VVFfNDhsY1c5bk16WDFIZ213Y3k0ajRYWFBGcUU4TGFEclV1Y3UydzZtNw?oc=5",
+      "publishedAt": 1798099200000
+    },
+    {
       "id": "art_89e91c8822faa5",
       "channel": "web",
       "title": "謝金河遊京都，走訪金閣寺、嵐山老街、渡月橋...最愛這景點！5度低溫「自由自在，不知不覺走了9K」",
@@ -12010,17 +12857,6 @@
       "sourceDomain": "parenting.com.tw",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE93ZnNxZkFZbWppektVVGZKYTNIcDA2cjdhOE9tcGNjSGI2REZMNDdjMm4xTWQ5aDN5MjZ2MHpPRUVCSWh6VnAydVZPWU5xMDAwR1RrMDFSYw?oc=5",
-      "publishedAt": 1798099200000
-    },
-    {
-      "id": "art_885e10ddeeb45a",
-      "channel": "web",
-      "title": "116高中免試入學簡章何時公布？15就學區官網、日程一次看",
-      "summary": "116高中免試入學簡章何時公布？15就學區官網、日程一次看 親子天下",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Ta2JWRlhPb292NTVFSkpkNGZCX0VHLXk2d0NwY2Z4UDJjUTVfN0pJdG00eXc1dUVzTnl1MmpJUWd3aDZXdzV3aXBiVEo2YnRjd19FSHFBVQ?oc=5",
       "publishedAt": 1798099200000
     },
     {
@@ -12508,17 +13344,6 @@
       "publishedAt": 1798096505000
     },
     {
-      "id": "art_751e47dd6b2e93",
-      "channel": "web",
-      "title": "2026台北金融科技展串聯產官學研與全球創新能量從智慧金融到跨國共創三大展區亮點看見金融服務新未來",
-      "summary": "2026台北金融科技展串聯產官學研與全球創新能量從智慧金融到跨國共創三大展區亮點看見金融服務新未來 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMzd6UVZxdmtwQ1oxcnFhb2VQSjlJUVRObWNjRXM5bHJuN0RpZlcySkFkY1RhSHk1aXh1UlltNXNQcXZoVXExRDF2akV0eVZLUE5uemlfRGp3dW1yMmp4Vk9VTUVBZlNkWllORno5b0U3enc0d0lVblctSmJGcjRXOA?oc=5",
-      "publishedAt": 1798096500000
-    },
-    {
       "id": "art_8692a7b1d3f4a5",
       "channel": "web",
       "title": "孩子每天笑著上學，也可能正在經歷憂鬱？老師必知的6個陪伴方法",
@@ -12527,6 +13352,17 @@
       "sourceDomain": "parenting.com.tw",
       "author": "",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9KTjhmOFdMU2NtVXByRHZBV0Z6X2ZYWmVNTFlUOFpyYzB1ZjJWYktYb1gxRm9LNUxDNTVkSlB2STZjRmpSa29vMGl6Y3J3eFF3UGFySGs1LXFHeXc?oc=5",
+      "publishedAt": 1798096500000
+    },
+    {
+      "id": "art_751e47dd6b2e93",
+      "channel": "web",
+      "title": "2026台北金融科技展串聯產官學研與全球創新能量從智慧金融到跨國共創三大展區亮點看見金融服務新未來",
+      "summary": "2026台北金融科技展串聯產官學研與全球創新能量從智慧金融到跨國共創三大展區亮點看見金融服務新未來 今周刊",
+      "sourceName": "今周刊",
+      "sourceDomain": "businesstoday.com.tw",
+      "author": "",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMzd6UVZxdmtwQ1oxcnFhb2VQSjlJUVRObWNjRXM5bHJuN0RpZlcySkFkY1RhSHk1aXh1UlltNXNQcXZoVXExRDF2akV0eVZLUE5uemlfRGp3dW1yMmp4Vk9VTUVBZlNkWllORno5b0U3enc0d0lVblctSmJGcjRXOA?oc=5",
       "publishedAt": 1798096500000
     },
     {
@@ -12638,842 +13474,6 @@
       "author": "",
       "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
       "publishedAt": 1798095645000
-    },
-    {
-      "id": "art_983c73faf63bf2",
-      "channel": "web",
-      "title": "[上櫃重訊] 倚強科(3219)：公告本公司董事會通過提高美國子公司投資額度案",
-      "summary": "符合條款：第53款｜1.事實發生日:115/12/24 2.公司名稱:倚強科技股份有限公司 3.與公司關係(請輸入本公司或子公司):本公司 4.相互持股比例:不適用 5.發生緣由: (1)本公司美國子公司已於115年09月17日董事會決議通過，並於115年11月17日 完成設立登記。 (2)承上，因應北美未來發展趨勢，並考量客戶指定之量產區域，故擬提高本公司 美國子公司之資本額至美金1,500萬元，由本公司100%持有，於額度內授權董事長 視實際情形全權處理之。 6.因應措施:無 7.其他應敘明事項(若事件發生或決",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798095601000
-    },
-    {
-      "id": "art_4992e25c86137d",
-      "channel": "web",
-      "title": "劉建國首波小內閣出爐 謝金河女兒謝盈盈策展《阿嬤的家》被看見 將掌雲林縣文觀局長",
-      "summary": "劉建國首波小內閣出爐 謝金河女兒謝盈盈策展《阿嬤的家》被看見 將掌雲林縣文觀局長 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOT0F3M0FtM3J0U2diRkJDRW03QUNrS085WERBN0pQeGIzR2UwLUZDaHhVQkJ3Z21uanlBSXY5d0ZqZG42d0FuZkhOYmx2c3Vrck9hUERwbGdhMll0cEdpeEljeElhelBqUXh1NjB2bDA1OUNCUTJLYVlBZlJnQnZ4Yg?oc=5",
-      "publishedAt": 1798095540000
-    },
-    {
-      "id": "art_ba237c8e4effa1",
-      "channel": "web",
-      "title": "[上櫃重訊] 欣銓(3264)：本公司取得機器設備公告",
-      "summary": "符合條款：第20款｜1.標的物之名稱及性質（如坐落台中市北區ＸＸ段ＸＸ小段土地）: 生產用之機器設備 2.事實發生日:115/1/19~115/12/24 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:依本公司核決權限規定辦理 民國115年12月24日 5.交易單位數量（如ＸＸ平方公尺，折合ＸＸ坪）、每單位價格及交易總金額: 交易數量 : 一批 本批交易總金額 : NTD 903,422,000 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且非公司之關 係人者，得免揭露其姓名）: 交易相對人",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798095437000
-    },
-    {
-      "id": "art_70e1e09cda5612",
-      "channel": "web",
-      "title": "[上櫃重訊] 榮昌(3684)：公告本公司董事會重要決議",
-      "summary": "符合條款：第53款｜1.事實發生日:115/12/24 2.公司名稱:榮昌科技股份有限公司 3.與公司關係(請輸入本公司或子公司):本公司 4.相互持股比例:不適用 5.發生緣由:董事會重要決議事項 報告事項 (1)本公司從事衍生性商品交易報告。 (2)第一次無擔保轉換公司債報告。 討論事項 (1)通過修訂本公司「公司章程」部分條文案。 (2)通過修訂本公司「內控準則」部分條文案。 (3)通過本公司董事長、總經理及經理人115年年終獎金報酬案。 (4)通過本公司董事長及董事之現行報酬標準與結構，於116年度繼續沿用",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798095375000
-    },
-    {
-      "id": "art_bc892dcec68657",
-      "channel": "web",
-      "title": "宋慧喬分享人際關係哲學：「有必要特地花時間與自己頻率不合的人相處嗎？」",
-      "summary": "如何不被他人影響是許多人的人生課題，宋慧喬以自身建議學習多愛自己，不要過度關注身邊的人，並表示：「或許會比別人慢一些，但只要按照自己的步調前進，似乎終究會迎來好的結果。」",
-      "sourceName": "Vogue Taiwan（美食）",
-      "sourceDomain": "vogue.com.tw",
-      "author": "Yoyo Su, Jenna Kao",
-      "url": "https://www.vogue.com.tw/article/song-hye-kyo-relationship-advice-and-self-love",
-      "publishedAt": 1798095369000
-    },
-    {
-      "id": "art_3d462cd7a6df86",
-      "channel": "web",
-      "title": "[上櫃重訊] 南良(5450)：本公司修訂「國內第一次有擔保轉換公司債發行及轉換辦法」 業經金融監督管理委員會同意備查",
-      "summary": "符合條款：第53款｜1.事實發生日:115/12/24 2.公司名稱:南良國際股份有限公司 3.與公司關係(請輸入本公司或子公司):本公司 4.相互持股比例:不適用 5.發生緣由: 依照公司法第248條第4項規定，修訂「國內第一次有擔保轉換公司債發行及轉換 辦法」案，業經金融監督管理委員會115年12月23日金管證發字第1150364787號 函申報生效在案。 6.因應措施:無。 7.其他應敘明事項(若事件發生或決議之主體係屬公開發行以上公司， 本則重大訊息同時符合證券交易法施行細則第7條第9款所定 對股東權益或證",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798095268000
-    },
-    {
-      "id": "art_d598d8625f6f96",
-      "channel": "web",
-      "title": "益智 磁吸連接推薦",
-      "summary": "益智 磁吸連接推薦 親子天下Shopping",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPR25QSkV6RHp5YWRBR3ZXMUh6WXVWY1pFX1lHOTBVdnVLNl92ckxIOXFuTG9qVFM3czRjSXhVZC1ia0lpUE5nQnJ3NWUwRkpodlR1SjdWanMyT19NZXNUbmc4V2RkUG1wRXRTQXMtOExUWU5panVPSVNoUXlNdmxnZ3NyQnN1NmVMeVBPYlBVWU1nRENuNHpRZXNRSVpJZkpWcVBXc2Z5ZjBSSjRydmpPUkFVMmM?oc=5",
-      "publishedAt": 1798095145000
-    },
-    {
-      "id": "art_be052ae9bf235a",
-      "channel": "web",
-      "title": "翻轉一滴廢水、創造新價值 環境部將修法推動含銅廢水資源化",
-      "summary": "翻轉一滴廢水、創造新價值 環境部將修法推動含銅廢水資源化 UDN",
-      "sourceName": "聯合新聞網（產經）",
-      "sourceDomain": "udn.com",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBUUGNGYUhEOFlFcnBURmdMNFlfY1daQkFuVURuZkN1LVlzQ2p1YVhrRko5cUJHOUhrTFRaOWtkVGxRQmdVR2F1cWpfNGlTQzlS0gFWQVVfeXFMTTdOMk1JbmJ1SXZ0RFRrTVRfV3VYVDJRdEQtZlZXLThZa2pEcERUYU1kX0d0SU94OHByckhUZEQwWmZSa0QwWGt4cUdvY3pTbUVaX2FvVWc?oc=5",
-      "publishedAt": 1798094783000
-    },
-    {
-      "id": "art_018a6363411564",
-      "channel": "web",
-      "title": "超商烤地瓜為什麼特別甜？農糧署揭9種地瓜特色：煮地瓜粥、想吃鬆軟口感該怎麼選？",
-      "summary": "超商烤地瓜為什麼特別甜？農糧署揭9種地瓜特色：煮地瓜粥、想吃鬆軟口感該怎麼選？ 良醫健康網",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuRWFfTVBIc2F6T1dJa0I2eVBYX0FWZmV2U0tzeXJpZW5NNjZwRk9YeVdaLUlmMnpnNm5pQVNNdFlZZ3FOd1Z2RmpqTUl4RUNoWTRxQ3RhdnpqR293Ump4OXhjLWozaVlvMVE?oc=5",
-      "publishedAt": 1798094738000
-    },
-    {
-      "id": "art_a3c11512f477e0",
-      "channel": "web",
-      "title": "足底筋膜炎，九成患者免開刀！醫教一運動強化足底肌力",
-      "summary": "足底筋膜炎，九成患者免開刀！醫教一運動強化足底肌力 良醫健康網",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE83aFNWd29XOVBWOWgyMXI4a3lTblprUl80djVUUkpDZVRpSExtNlNUQ3M3MzYxX2QzeVUyRmxSSkRQdWZCX1FBejhiYnE0bHlwYWRsZ3N2RnpLS3p6STBJSHhQSEh3SFdCVVE?oc=5",
-      "publishedAt": 1798094640000
-    },
-    {
-      "id": "art_31acc591b263dc",
-      "channel": "web",
-      "title": "小一小二成績好，中高年級卻突然下滑？關鍵在讀懂「課本的語言」",
-      "summary": "小一小二成績好，中高年級卻突然下滑？關鍵在讀懂「課本的語言」 親子天下",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE55MXZuSlNPLXVsbnVtYkR0YU12WlN1X2pjTC1Tam5yOTBMVjkxNlBxRnhGWkxhSVN1QmNrNjZHcG9tdWhudjVsTUtIV19USXNBRFc1VjJzMA?oc=5",
-      "publishedAt": 1798094562000
-    },
-    {
-      "id": "art_510a8b5c12a35e",
-      "channel": "web",
-      "title": "美國晶片封鎖倒數！ASML拚最後遊說台廠供應鏈受牽動一次看- 證券",
-      "summary": "美國晶片封鎖倒數！ASML拚最後遊說台廠供應鏈受牽動一次看- 證券 工商時報",
-      "sourceName": "工商時報（產業）",
-      "sourceDomain": "ctee.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1UTUlMd21DSkE1VVd3LVg1SlBCam1vTS1pSGs0YU1iVUU2SHlBbk12ZUhaNlNocWludnV6UXc1WE5PZFJxMlJzN0JIRzAwNUp6R09qLThXaHFMbnhISklZ?oc=5",
-      "publishedAt": 1798094460000
-    },
-    {
-      "id": "art_ce989b6ecd7438",
-      "channel": "web",
-      "title": "116學年度高中完全免試入學135校辦理 1月15日公布招生資訊",
-      "summary": "116學年度高中完全免試入學135校辦理 1月15日公布招生資訊 親子天下",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOVXdGdDJTdjFHWGFjR2FKWEVXWmIybmRLYW1qNF9zX05ibjFoYkxBS1BkWEdnWDh3R3RJOXhKeUo1d0RnbklpQjVudFljVkFoVnRvMmg2VQ?oc=5",
-      "publishedAt": 1798094449000
-    },
-    {
-      "id": "art_b607cf02979c2d",
-      "channel": "web",
-      "title": "[上櫃重訊] 興采(4433)：公告本公司總經理退休事宜",
-      "summary": "符合條款：第6款｜1.董事會決議日期或發生變動日期:115/12/24 2.人員別（請輸入董事長或總經理）:總經理 3.舊任者姓名:黃松筠 4.舊任者簡歷:興采實業股份有限公司總經理 5.新任者姓名:不適用 6.新任者簡歷:不適用 7.異動情形（請輸入「辭職」、「解任」、「任期屆滿」、「職務調整」、「資遣」、 「退休」、「逝世」或「新任」）:退休 8.異動原因:退休。 9.新任生效日期:不適用 10.其他應敘明事項(若事件發生或決議之主體係屬公開發行以上公司， 本則重大訊息同時符合證券交易法施行細則第7條第6款所定",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798094174000
-    },
-    {
-      "id": "art_3bf68baa6f7b0d",
-      "channel": "web",
-      "title": "一份「從頭管到尾」的美國AI法案，為何恐掀全球「AI貿易大戰」？",
-      "summary": "一份「從頭管到尾」的美國AI法案，為何恐掀全球「AI貿易大戰」？ 商周",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1aLXljNXdhbjdrY043S1BIR1liZFp4anBYR3hEWDNiNmc1Sk5TOXBrWXNWOFFPRW1yS3BxMVRHOVN3a3lSZUlwZzdFS0pHaG0yMUFxSUMxcjJaaC1OSTgwSUtPLXFpQ0VLaGdsR3VJUzI?oc=5",
-      "publishedAt": 1798093935000
-    },
-    {
-      "id": "art_5350b384889add",
-      "channel": "web",
-      "title": "只有申論題的考試",
-      "summary": "只有申論題的考試 商周",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB2UnNHbVFZVk9GTmZZaWtOeEV1NFRrRTY0UnR3S2YzSmMwejhrMkx5NUMxd1lLQm03U3ExdkNLWkVaUXZYdHVpY2hkcllZYzdMR19wdzZ6Mk1ZeFZWdGdfUS1QY1E3OWxKRVlSdmZ1TVQ?oc=5",
-      "publishedAt": 1798093865000
-    },
-    {
-      "id": "art_0e3b7015435511",
-      "channel": "web",
-      "title": "東映動畫策略入股有你共創攜手打造全球IP生態系| 產業綜合| 產經",
-      "summary": "東映動畫策略入股有你共創攜手打造全球IP生態系| 產業綜合| 產經 UDN",
-      "sourceName": "聯合新聞網（產經）",
-      "sourceDomain": "udn.com",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBIaTRId0NjckV5WGRPcVp5WlNDV25mbGh0R0JJU21uLTVmV2ZlenFGRy00eTU4cEV3T3UwZXJ1X01kM3hDZ1pCR25aSEYzbmhW?oc=5",
-      "publishedAt": 1798093830000
-    },
-    {
-      "id": "art_9ed1eb4b0f0bc4",
-      "channel": "web",
-      "title": "[上櫃重訊] 精誠金融(7819)：本公司有價證券近期多次達公布注意交易資訊標準， 故公告相關訊息，以利投資人區別暸解",
-      "summary": "符合條款：第53款｜1.事實發生日:115/12/24 2.發生緣由:財團法人中華民國證券櫃檯買賣中心通知辦理。 3.公司每股面額(元):10 4.財務業務資訊（倘公司股票每股面額非10元，每股盈餘、每股淨值 及每股股利等，與其他每股面額10元之公司可能無法直接比較，建議 投資人參考公開資訊觀測站公佈之財務比率分析資料，包含股價淨值比 、股東權益報酬率、股利殖利率及本益比等，以保障自身權益）: 單月 115年11月 114年11月 與去年同期增減% ---------------------------------",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798093632000
-    },
-    {
-      "id": "art_85da973e4da14e",
-      "channel": "web",
-      "title": "[上櫃重訊] 昇達科(3491)：本公司有價證券近期有股價變動幅度較大情形，應櫃買中心要求 公告相關訊息，以利投資人區別暸解",
-      "summary": "符合條款：第53款｜1.事實發生日:115/12/24 2.發生緣由:依財團法人中華民國證券櫃檯買賣中心通知辦理 3.公司每股面額(元):10元 4.財務業務資訊（倘公司股票每股面額非10元，每股盈餘、每股淨值 及每股股利等，與其他每股面額10元之公司可能無法直接比較，建議 投資人參考公開資訊觀測站公佈之財務比率分析資料，包含股價淨值比 、股東權益報酬率、股利殖利率及本益比等，以保障自身權益）: (1)單月： 最近一個月單月 去年同月 與去年同期 115/11 114/11 增減％ 營業收入（百萬元） 347 28",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798093603000
-    },
-    {
-      "id": "art_37382c56a7ee59",
-      "channel": "web",
-      "title": "台中最新「羅布森圖書館」乘載愛書人的百年願景，一座水景綠意交織的森林系文化地標",
-      "summary": "台中第50間閱讀地標「羅布森圖書館」結合清水模建築、森林造景、生態庭園，一座可以用腳步翻閱的建築立體書。",
-      "sourceName": "Vogue Taiwan（美食）",
-      "sourceDomain": "vogue.com.tw",
-      "author": "Silvia Sun",
-      "url": "https://www.vogue.com.tw/article/台中-羅布森圖書館",
-      "publishedAt": 1798093543000
-    },
-    {
-      "id": "art_8147aa4e9162b5",
-      "channel": "web",
-      "title": "台中最新「羅布森圖書館」是愛書人的百年願景，一座水景綠意交織的森林系文化地標",
-      "summary": "台中第50間閱讀地標「羅布森圖書館」結合清水模建築、森林造景、生態庭園，一座可以用腳步翻閱的建築立體書。",
-      "sourceName": "Vogue Taiwan（美食）",
-      "sourceDomain": "vogue.com.tw",
-      "author": "Silvia Sun",
-      "url": "https://www.vogue.com.tw/article/台中-羅布森圖書館",
-      "publishedAt": 1798093543000
-    },
-    {
-      "id": "art_3fa2f6303999c3",
-      "channel": "web",
-      "title": "大亞集團電纜、綠能與創投黃金三角 精準布局未來",
-      "summary": "大亞集團電纜、綠能與創投黃金三角 精準布局未來 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOTh6XzhITWZETFpDMWFYVkhjX2NvdW9jYVMwT2RMRmhEbHoyM3VfSlZoVFZsS3FxNTF0SVVWYlk2SmE4RktXaVNXX0U4ZVZjc0dldEd5MHdSSk4xRkNtakxZUUh1NDV4cTdFYUFtOGFvNDEwRFl2WjZkY2xwWEgzaA?oc=5",
-      "publishedAt": 1798093500000
-    },
-    {
-      "id": "art_54ccd3a87358e9",
-      "channel": "web",
-      "title": "〈台股盤後〉反彈768點站回3萬8 連假前量能急凍創今年次低",
-      "summary": "台股今(24)日隨美國科技股反彈，終場上漲768.89點或2.06%，收38040.02點。不過，適逢國外聖誕假期以及國內連假前夕，市場交投相對清淡，成交量大幅縮減至5732億元，為近1個月新低、今年次低，加權指數仍下跌397.36點。 觀察今日權值股表現，台積電收2120元，上漲55元或2.66%，聯發科也收紅，台達電上漲4.5%，鴻海、日月光投控、廣達等均漲逾2%。PCB指標股同步走強，台光電、欣興均漲逾5%，華通、金像電、聯茂也上漲4%。 高價股方面，散熱族群表現最為強勢，奇鋐、健策雙雙漲停，緯穎也上漲8%，",
-      "sourceName": "鉅亨網 Anue（台股）",
-      "sourceDomain": "news.cnyes.com",
-      "author": "",
-      "url": "https://news.cnyes.com/news/id/6703844",
-      "publishedAt": 1798093459000
-    },
-    {
-      "id": "art_14596b6758a2ba",
-      "channel": "web",
-      "title": "致伸攜手鴻準推動台灣服務型機器人量產 目標2027進軍日本餐飲市場",
-      "summary": "致伸、鴻準宣布策略合作，結合AI多感融合、Edge AI與量產製造，加速機器人商業化。 首款服務型機器人預計2027年量產，鎖定日本餐旅市場，並規劃美國區域生產。 產品納入2D/3D視覺、聲學與自主導航等模組，可應用於配送、物流、接待與巡檢。",
-      "sourceName": "鉅亨網 Anue（台股）",
-      "sourceDomain": "news.cnyes.com",
-      "author": "",
-      "url": "https://news.cnyes.com/news/id/6703849",
-      "publishedAt": 1798093443000
-    },
-    {
-      "id": "art_d663ed5ac1c205",
-      "channel": "web",
-      "title": "[上櫃重訊] 映興(3597)：公告本公司新增對單一企業背書保證金額及餘額達「公開發行 公司資金貸與及背書保證處理準則」第二十五條第一項第三款 及第一項第四款之標準。",
-      "summary": "符合條款：第22款｜1.事實發生日:115/12/24 2.被背書保證之: (1)公司名稱:AVERTRONICS (THAILAND) CO.,LTD (2)與提供背書保證公司之關係: 100%持有之⼦公司 (3)背書保證之限額(仟元):491,801 (4)原背書保證之餘額(仟元):0 (5)本次新增背書保證之金額(仟元):98,110 (6)迄事實發生日止背書保證餘額(仟元):98,110 (7)被背書保證公司實際動支金額(仟元):50,390 (8)本次新增背書保證之原因: 因營運資⾦需求 3.被背書保證公",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798093429000
-    },
-    {
-      "id": "art_5dbcf9b57986a0",
-      "channel": "web",
-      "title": "《價值型投資 最新產業研究報告》緯穎 (6669-TW) 美國晶片管制案過關，AI機櫃出貨會受影響嗎",
-      "summary": "美國國會兩院通過AI晶片出口管制案，法案已送川普桌上，但截至12月24日尚未簽署生效。 法案將強化受管制晶片出口審查、通知國會與流向追查，部分晶片製造設備及維修服務也納入限制。 緯穎伺服器受影響與否，取決於機櫃買家、部署地點與最終使用者；其美系雲端客戶專案多在美國，直接衝擊較小。",
-      "sourceName": "鉅亨網 Anue（台股）",
-      "sourceDomain": "news.cnyes.com",
-      "author": "",
-      "url": "https://news.cnyes.com/news/id/6703847",
-      "publishedAt": 1798093339000
-    },
-    {
-      "id": "art_b509a5a2d9a075",
-      "channel": "web",
-      "title": "半夜、假日都在救火，連資安署長都喊「沒這麼累過」！直擊台灣資安攻防第一線，專家揭企業自救3步驟",
-      "summary": "半夜、假日都在救火，連資安署長都喊「沒這麼累過」！直擊台灣資安攻防第一線，專家揭企業自救3步驟 數位時代",
-      "sourceName": "數位時代（最新文章）",
-      "sourceDomain": "bnext.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZ05CQnRmN3dZaUhEcnhXdzJFQmhaZWpGbHExd25FNERpc3Z5aWppa1Q4TGxza1dFZGUySU0xTFJyLWM2WmsyLTdFc3ZvMzd3LTROaEJGNUtmYjZjdDVteTI5dl9oTlM4N29zTk5yS1V1RWFPRVhIWFNONUpsamtRSA?oc=5",
-      "publishedAt": 1798093298000
-    },
-    {
-      "id": "art_7fc7b85a90a2d0",
-      "channel": "web",
-      "title": "連明星都在學！「好好說話」成為新時代的核心競爭力，表達專家唐芯帶起表達學習新風潮",
-      "summary": "連明星都在學！「好好說話」成為新時代的核心競爭力，表達專家唐芯帶起表達學習新風潮 alive Taiwan",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ENGdPbjhTT1M3YWk2ZW92N0JUUl9qVm1KYTM1NzAtSUtvQ2ZjMHAyX1dwZW43TE1KTXZKMlExVWhvS3N0Yk5rUW11cGFXVy1uWVA4Z3JZN3VJX2hPS1R0VFBVbmZjakozMWJBVUZfUQ?oc=5",
-      "publishedAt": 1798093077000
-    },
-    {
-      "id": "art_b798919519f7c4",
-      "channel": "web",
-      "title": "達麗再奪左營眷村公辦都更案近3萬坪造鎮版圖成形| 產業綜合| 產經",
-      "summary": "達麗再奪左營眷村公辦都更案近3萬坪造鎮版圖成形| 產業綜合| 產經 UDN",
-      "sourceName": "聯合新聞網（產經）",
-      "sourceDomain": "udn.com",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FdmhKY3FGS2MxZ3lQRTl4WHRiOEt3NERXUnhGaWZ1cDFwa1lwdkZFUW5pWVU1V1BGenE5VEhybExXd25ZQnNpUWc0Q1o5UG9I?oc=5",
-      "publishedAt": 1798092985000
-    },
-    {
-      "id": "art_bc736537031b85",
-      "channel": "web",
-      "title": "發行永續債最高補助35萬元！櫃買中心擴大補貼對象，2027年新制有哪些變化？",
-      "summary": "發行永續債最高補助35萬元！櫃買中心擴大補貼對象，2027年新制有哪些變化？ ESG永續台灣",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiiARBVV95cUxPV04tSFhweTVOTzhhTjlRYmtNNGRCaTRLbUlWQTNuVGJaQ1JyakhiX2FFczJKYk50SlJuVVl0RWhjanNiTk9CaUUxcnNSRk82OTRKZGpFMUZCZk1ILXltNWt1dG5aWjBPMnR1MEZZc2RmQmVkUndORlE2b0FxTDZRNUxtTFZPLUF4S2sza2dBb0N4ZE0wSkdkQWxjdmlObWd3UV9ZbmdtWWd0ZjBzOVRybE9pM2YzSmQtV2JoeGVkZTRwV2s5WVJab2liRHhabFo0dTZSVllsMjlmbHc0Yi1qeHhySG9XNUVwUGJMTm14NzlGMTR1MVpGRDNIdGItZ0lXTE5IWEVVUjFDN19xNzViZ2plRllrZGRtWTZuank3S2RuT24tNE1JMFV4UnZTMlVIRXo2WkhEc0NzTnNmWmFsaTl2cW90bHFOUm42WTduUGdWb05tdHZkVUNib0dIdm93dTE5bkRqckFoSkFmQ3BOdmpkbzllbVJaNlhFN3VqcmtXUTA5RXJYbnZKQ2VfZ3hYMVRDR1llQ1Jlazc4T0lsMEZoLVZDSFBhamlUaUk5Q3RrZmpwbDJONWJkWDBHd19mZExXd1hWb2E4Z1VuV1M5djNIZHQycGpXNWc5eURTTjBUNTEyZlVMajFpOXpQWEFDcDF4SHRFQ0FXZ19adjBJUTEyc3hYNjgy?oc=5",
-      "publishedAt": 1798092860000
-    },
-    {
-      "id": "art_28710ff6970b9b",
-      "channel": "web",
-      "title": "[上櫃重訊] 敘豐(3485)：本公司受邀參加富邦證券所舉辦之法人說明會，說明本公司115年前3季營業成果及未來展望。",
-      "summary": "符合條款：第12款｜符合條款第四條第XX款：12 事實發生日：115/12/28 1.召開法人說明會之日期：115/12/28 2.召開法人說明會之時間：14 時 30 分 3.召開法人說明會之地點：台北市大安區仁愛路四段169號15樓(富邦金融中心) 4.法人說明會擇要訊息：本公司受邀參加富邦證券(股)公司所舉辦之法人說明會， 說明本公司2026年第3季營業成果及未來營運展望。 5.其他應敘明事項：法人說明會當日會將相關簡報資料輸入公開資訊觀測站。 完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798092553000
-    },
-    {
-      "id": "art_0a60cb7f9612e6",
-      "channel": "web",
-      "title": "台股耶誕行情量縮漲768點收復38K！機器人狂飆、矽光子兩樣情- 證券",
-      "summary": "台股耶誕行情量縮漲768點收復38K！機器人狂飆、矽光子兩樣情- 證券 工商時報",
-      "sourceName": "工商時報（產業）",
-      "sourceDomain": "ctee.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XSEtiXzVfbVVKaUpRWnlOaHdjX1Y1N1FEWW5CTlkzX3ZnbGtJYkpMUTcxN1ZSM0xjZjNub3FfSnVvaml6NzlUYUYySXRaejVsTnhZOF9OSVA1QzMzWnZV?oc=5",
-      "publishedAt": 1798092420000
-    },
-    {
-      "id": "art_cce146c860d43d",
-      "channel": "web",
-      "title": "[上櫃重訊] 千附精密(6829)：公告本公司公司治理主管異動事宜",
-      "summary": "符合條款：第8款｜1.人員變動別（請輸入發言人、代理發言人、重要營運主管 (如:執行長、營運長、行銷長及策略長等)、財務主管、會計 主管、公司治理主管、資訊安全長、研發主管、內部稽核主管或訴訟及非 訟代理人）:公司治理主管 2.發生變動日期:115/12/24 3.舊任者姓名、級職及簡歷:不適用 4.新任者姓名、級職及簡歷:徐書芬/本公司協理、公司治理主管 5.異動情形（請輸入「辭職」、「職務調整」、「資遣」、 「退休」、「死亡」、「新任」或「解任」）:職務調整 6.異動原因:職務調整 7.生效日期:115/12/",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798092348000
-    },
-    {
-      "id": "art_ee8d714811b428",
-      "channel": "web",
-      "title": "[上櫃重訊] 台星科(3265)：公告本公司董事會決議辦理現金增資發行新股 (補充公告現金增資認股價格、代收及存儲機構)",
-      "summary": "符合條款：第11款｜1.董事會決議或公司決定增資基準日期:115/12/16 2.是否採總括申報發行新股(是，請併敘明預定發行期間/否):否 3.主管機關申報生效日期:115/12/11 4.董事會決議(追補)發行日期:115/10/13 5.發行總金額及股數:總金額169,500,000元，發行總股數16,950,000股 6.採總括申報發行新股案件，本次發行金額及股數:不適用 7.採總括申報發行新股案件，本次發行後，剩餘之金額及股數餘額:不適用 8.每股面額:新台幣10元 9.發行價格:新台幣85元。 10.員",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798092190000
-    },
-    {
-      "id": "art_e1f5f87d61ce2b",
-      "channel": "web",
-      "title": "[上櫃重訊] 士開(5324)：公告本公司受邀參加台新證券舉辦之線上法人說明會",
-      "summary": "符合條款：第12款｜符合條款第四條第XX款：12 事實發生日：115/12/28 1.召開法人說明會之日期：115/12/28 2.召開法人說明會之時間：15 時 00 分 3.召開法人說明會之地點：Webex線上會議 4.法人說明會擇要訊息：受邀參加台新證券舉辦之線上法人說明會 5.其他應敘明事項：相關資訊將依規定揭露於公開資訊觀測站 完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下查閱。",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798092154000
-    },
-    {
-      "id": "art_2ccf7920b2b70a",
-      "channel": "web",
-      "title": "禮物 彩色拍鈴推薦",
-      "summary": "禮物 彩色拍鈴推薦 親子天下Shopping",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTXl0Tk43QVozNVVXZngwSzIyZG4xVWZkd1FqV0o2T3V2dUF2MnJCSlR4QTB2MkZqRm5weDRkWm9IMFFzSmxMQWt0Qmg1cl9EVUFWdmRQb1REVDRoNVVzZ2JwV294X1BGSl90aWV3Ykw5MG1GUWdZRExucUQ1T3ppMUR2N1lWdnRzbzBhV1AzdWRjWmxHOExyaEllOFY4QmRNY2dCTVpQcU11TXd6VjZyV295dGU?oc=5",
-      "publishedAt": 1798092111000
-    },
-    {
-      "id": "art_8750c4704f5c13",
-      "channel": "web",
-      "title": "機器人一年內可能會學會組裝IKEA家具，但為何還打掃不了Airbnb？大神學者稱「現場意外」才是大難關",
-      "summary": "機器人一年內可能會學會組裝IKEA家具，但為何還打掃不了Airbnb？大神學者稱「現場意外」才是大難關 數位時代",
-      "sourceName": "數位時代（最新文章）",
-      "sourceDomain": "bnext.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1SV0JOVmMtU1Z6a29vOEV6cEJfZmJPdTEyNDlzQ1AtQVBPR1J6Yldzbm1aSGFSYThJQmJnRFVsQ0IzLXRLRDVjazdlWC1mLUwxenp6WlRkRWh3TkVua180ZmUxQmUybDBkOUhnU2pXVzlseE5iTUk2cld5Yw?oc=5",
-      "publishedAt": 1798092000000
-    },
-    {
-      "id": "art_3df6a747e7219a",
-      "channel": "web",
-      "title": "《盤後解析》貿易戰暫休兵台股反攻3萬8 AI修正期操作心法曝- 證券",
-      "summary": "《盤後解析》貿易戰暫休兵台股反攻3萬8 AI修正期操作心法曝- 證券 工商時報",
-      "sourceName": "工商時報（產業）",
-      "sourceDomain": "ctee.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBaOFZBOGJ5VDdadUNOMUNaNjhERXpQNlhDbGNQNksyMUMwRXY2anNGMlhWcDRyZ09VeUFiUDNncnRON3FFQ2J0R2V2XzNhdzR1a2JDYUt3cHVjOHQ1SUxr?oc=5",
-      "publishedAt": 1798091580000
-    },
-    {
-      "id": "art_b9c8053ca547bf",
-      "channel": "web",
-      "title": "韓系皮膚管理必備！溫和不刺激，一滴注入水潤彈嫩光采～ 【D.Brauners】高效植萃PDRN賦活安瓶精華12月重磅登場iMeuu官網限定熱賣中",
-      "summary": "韓系皮膚管理必備！溫和不刺激，一滴注入水潤彈嫩光采～ 【D.Brauners】高效植萃PDRN賦活安瓶精華12月重磅登場iMeuu官網限定熱賣中 alive Taiwan",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9GaFZJOUowMjlmaWNtNWFVSGZBd3duemNfdTd6WUpOZHVoZkhzU01GWTQ2Vjc5MXZNbXB0dmlnVnFjYTA2bU5HNFpfZW9wWDVvamd1R0ZFcFNUSEw3cGQtZHRyNTl0T1NoNWkzQ3p3OA?oc=5",
-      "publishedAt": 1798091464000
-    },
-    {
-      "id": "art_154fdd6a1e9b8b",
-      "channel": "web",
-      "title": "外人眼中的好男人，回家只喊「我的飯呢」…孩子長大還要伺候20年？妻不忍了：等你退休我們就分居",
-      "summary": "外人眼中的好男人，回家只喊「我的飯呢」…孩子長大還要伺候20年？妻不忍了：等你退休我們就分居 幸福熟齡",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE55SVY3X0ppT3ItM3lEU09zQVNKVF9iVHloRTJRTWNSVlRvTUM4RDNPcFB1S1JuWk9FclBIYXNoT2huS1RSSHBKYXdPcmI0NDhxNlFKRVdOMTFJbXlXSlJScWZlak8zaVB6TW5Jci12eUp4UmdvaF92bi1xdw?oc=5",
-      "publishedAt": 1798091460000
-    },
-    {
-      "id": "art_f61ced7203ca6e",
-      "channel": "web",
-      "title": "立體 積木禮盒推薦",
-      "summary": "立體 積木禮盒推薦 親子天下Shopping",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOM2taV1JhemJMMkpaZ2pHd0tkV2IwSlQ5UVpFNkd2aEd6NTlVMWdQX0ZtVEdPdWlSSmVXRXdOdUQyVTRwV0l6cVJadFlzdE93UlR6aXdzdUlDblJxckc4bVo4Q29sMDhqbzJLaEhuSzRmNHgzY3o1SXdGZnRVTWoydkl4RlA1Q1hDZkNFenJnSG9LakQzLXNXZGVfdGFmT2U0VWdaR0JJZENkbzNKOEtsOXZ4QWc?oc=5",
-      "publishedAt": 1798091435000
-    },
-    {
-      "id": "art_e924996dbf8c38",
-      "channel": "web",
-      "title": "高中學習成果如何呈現？英語檢定成升學參考 延伸大學課程與海外交流｜熱門話題",
-      "summary": "高中學習成果如何呈現？英語檢定成升學參考 延伸大學課程與海外交流｜熱門話題 網路溫度計 DailyView",
-      "sourceName": "網路溫度計 DailyView（熱門）",
-      "sourceDomain": "dailyview.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0tZU5Pc3hET3pMYklUczhkNnJOdVRxRHczM0dxMzZ3bG9uUXN2aTA4blV0ZkktdDNJNFhmWjl0Z3VrUFVwODFEZjlHcEJ5b2pBbkdV?oc=5",
-      "publishedAt": 1798091280000
-    },
-    {
-      "id": "art_3413e06329f1ed",
-      "channel": "web",
-      "title": "[上櫃重訊] 祺驊(1593)：公告本公司公司治理主管異動",
-      "summary": "符合條款：第8款｜1.人員變動別（請輸入發言人、代理發言人、重要營運主管 (如:執行長、營運長、行銷長及策略長等)、財務主管、會計 主管、公司治理主管、資訊安全長、研發主管、內部稽核主管或訴訟及非 訟代理人）:公司治理主管 2.發生變動日期:115/12/24 3.舊任者姓名、級職及簡歷:李佳蓉/本公司總經理 4.新任者姓名、級職及簡歷:黃瓊慧/本公司財務協理 5.異動情形（請輸入「辭職」、「職務調整」、「資遣」、 「退休」、「死亡」、「新任」或「解任」）:職務調整 6.異動原因:職務調整 7.生效日期:115/1",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798091235000
-    },
-    {
-      "id": "art_47aea8cac631f1",
-      "channel": "web",
-      "title": "[上櫃重訊] 正德(2641)：代孫公司Franbo Navigation Limited公告授權董事長處分船舶一艘",
-      "summary": "符合條款：第20款｜1.標的物之名稱及性質（如坐落台中市北區ＸＸ段ＸＸ小段土地）: 載重噸位81,296公噸卡姆薩型散裝貨船一艘 2.事實發生日:115/12/24~115/12/24 3.董事會通過日期: 民國115年12月24日 4.其他核決日期: 不適用 5.交易單位數量（如ＸＸ平方公尺，折合ＸＸ坪）、每單位價格及交易總金額: 交易單位數量：卡姆薩型散裝貨船一艘 每單位價格：不低於美金23,000,000元 交易總金額：不低於美金23,000,000元 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798091222000
-    },
-    {
-      "id": "art_25e1de7c7b308f",
-      "channel": "web",
-      "title": "[上櫃重訊] 祺驊(1593)：公告本公司發言人及代理發言人異動",
-      "summary": "符合條款：第8款｜1.人員變動別（請輸入發言人、代理發言人、重要營運主管 (如:執行長、營運長、行銷長及策略長等)、財務主管、會計 主管、公司治理主管、資訊安全長、研發主管、內部稽核主管或訴訟及非 訟代理人）:發言人及代理發言人 2.發生變動日期:115/12/24 3.舊任者姓名、級職及簡歷: 發言人:連子瑞/本公司執行副總經理 代理發言人:黃瓊慧/本公司財務協理 4.新任者姓名、級職及簡歷: 發言人:黃瓊慧/本公司財務協理 代理發言人:連子瑞/本公司執行副總經理 5.異動情形（請輸入「辭職」、「職務調整」、「資",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798091194000
-    },
-    {
-      "id": "art_f5f5c96ac94d8d",
-      "channel": "web",
-      "title": "[上櫃重訊] 正德(2641)：代重要子公司NEW LUCKY LINES S.A.公告董事會決議通過 辦理減資案",
-      "summary": "符合條款：第11款｜1.董事會決議日期:115/12/24 2.減資緣由:集團整體財務規劃，提升資金運用效益 3.減資金額:美金4,000,000元 4.消除股份:4,000,000股 5.減資比率:6.67% 6.減資後股本:56,000,000股 7.預定股東會日期:115/12/24 8.預計減資新股上櫃後之上櫃普通股股數:不適用 9.預計減資新股上櫃後之上櫃普通股股數占已發行普通股比率 （減資後上櫃普通股股數/減資後已發行普通股):不適用 10.前二項預計減資後上櫃普通股股數未達500萬股且未達25%者，請",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798091169000
-    },
-    {
-      "id": "art_ddf21feed40a49",
-      "channel": "web",
-      "title": "天天被罵到哭，已婚主管竟說「跟我就照顧妳」！看清渣男套路：別在最好的年紀，對痛苦束手就擒",
-      "summary": "天天被罵到哭，已婚主管竟說「跟我就照顧妳」！看清渣男套路：別在最好的年紀，對痛苦束手就擒 幸福熟齡",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAtUkprVHVRY1k5M09BeWpLOTV5YV9JSUtSelFxZF80aTF3Tk5SSUJPVEJobm9FXzBxb0Q3YWFoR3pPNGV5cGpGRzBhT1lsc2ZiMXlQaF9oT1RHc2hoZThpNTVrTklSbXJoR0o4dWd2WHlKd0VzZEZrUFp2aw?oc=5",
-      "publishedAt": 1798091040000
-    },
-    {
-      "id": "art_59b1cd4cec2fd7",
-      "channel": "web",
-      "title": "[上櫃重訊] 馥鴻(5345)：公告本公司董事會決議通過授權董事長執行都市更新及 合建開發相關事宜",
-      "summary": "符合條款：第53款｜1.事實發生日:115/12/24 2.公司名稱:馥鴻建設股份有限公司 3.與公司關係(請輸入本公司或子公司):本公司 4.相互持股比例:無 5.發生緣由:本公司董事會決議通過授權董事長於新台幣 11 億元額度內， 全權處理都市更新及合建開發等相關簽約與執行事宜。 6.因應措施:無。 7.其他應敘明事項(若事件發生或決議之主體係屬公開發行以上公司， 本則重大訊息同時符合證券交易法施行細則第7條第9款所定 對股東權益或證券價格有重大影響之事項): 本案後續若實際簽約且達「公開發行公司取得或處分資產",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798090878000
-    },
-    {
-      "id": "art_7c355db1165e81",
-      "channel": "web",
-      "title": "因為珍惜每一刻的陪伴：從生命極限到14項前瞻產業，看見臺灣永續的「護國群山」",
-      "summary": "因為珍惜每一刻的陪伴：從生命極限到14項前瞻產業，看見臺灣永續的「護國群山」 遠見雜誌",
-      "sourceName": "遠見雜誌",
-      "sourceDomain": "gvm.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBfOXdhMVdxcmZ6cERMdnZ0RWNQdXhaWXRCQXdQUUdXUzRXeUtLWHp5OFNsaWNST3EtR2lJYmFVQmRBYTA2dG1DSU1PNFd5Zw?oc=5",
-      "publishedAt": 1798090800000
-    },
-    {
-      "id": "art_c71cc723e296c5",
-      "channel": "web",
-      "title": "愛從麥當勞點亮！三段麥胞故事 讓暖心從餐廳延伸到社區",
-      "summary": "愛從麥當勞點亮！三段麥胞故事 讓暖心從餐廳延伸到社區 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQWjJxNkZLTXA1ZTZLU0pDMVlUSHcwYkw0VGVmRW91akY5WFhiMDIwcEtuQV9BY3F3d1hZdllqUzY1bjE2anoxRUZzemxBeE9fbDBEem5adFVKd0s2NHlFMXJXOGk1Y3M5Q2drOTBYOEF6V1J4WTFvMTYwUXVyZmF1bQ?oc=5",
-      "publishedAt": 1798090740000
-    },
-    {
-      "id": "art_fce97529678de8",
-      "channel": "web",
-      "title": "失智媽漫遊6個半小時，我沒說「妳家就在這裡」，只陪她走：在她的世界裡，她沒有迷路",
-      "summary": "失智媽漫遊6個半小時，我沒說「妳家就在這裡」，只陪她走：在她的世界裡，她沒有迷路 幸福熟齡",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5zM1VCOEZpYk1IOEFvNFZWelFrNEZ6QVFldGJUWDhJSGpmNV84a2EwMllGdmE2MEY0ZWpQU2hWTXFUeE04RDRHbzVIaGxVOXBYRmRvTWxDTDQtMFRCM1BzOGF3MkctQUxCRzVhLUxaLWJRVWlBRVhuaDVEZw?oc=5",
-      "publishedAt": 1798090620000
-    },
-    {
-      "id": "art_3d26e256b3890a",
-      "channel": "web",
-      "title": "親子 綠邊推薦",
-      "summary": "親子 綠邊推薦 親子天下Shopping",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWl9qZDE1ZHlvYWJ0cGtudnRDbk81R3JtY2JKY1QzOXVldGJkRDVCM0R3MmRyY3hXbFlOWjZuaUZodC14YVVvOXQwQkxlZWZuc1c3eGhuR0k4T0FXZTdVcmpvR3F1elJXcklTN1BGdFB3V2RoV1NMU19wZlpENzVDeUE1MnYyMktIT21UT2ZnU2xNM3JEQ1RwNzdaUGo?oc=5",
-      "publishedAt": 1798090423000
-    },
-    {
-      "id": "art_12059fb2c47b74",
-      "channel": "web",
-      "title": "So easy 反覆擦寫推薦",
-      "summary": "So easy 反覆擦寫推薦 親子天下Shopping",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQXREZ3dvcUZUUW0yU3pKTGpBVXVNNlpIUlZCTmJBWV80Ukg2Tm4zMjEwUmVkWWxhV295b2xZbEpjdDhKS3g0dlJfSXprLTVHNk9aYUNsSS1ScUlYbDAyVURKaFYyc2xMYXRjWTU0dHpOMEQ3UDQwY1hPNnRDTlRRZkpFd1h5X1B5QUJLQjRSQ1BKcDlsZ2RMd0IwMUhvRlE4RTVaOWlNRFE?oc=5",
-      "publishedAt": 1798090402000
-    },
-    {
-      "id": "art_af176c1e4a7df5",
-      "channel": "web",
-      "title": "交棒後人生最新與熱門精選文章",
-      "summary": "交棒後人生最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNc1VyNXdfR3BlZk5EYzZvX3JWWG5sc2d3eHhuV0doVHFoYnpzbkNtQWdmMWZpRUdvNkdFX2ZGb19ZUTRVMnMzSHpYeGdkQlVYQzhudFlqM1NuY0JqY1VmSHVsdWxFUHd5QmV0NGNHOGQ3MEVSSmxZXzc4dkdPbjZHMTBEaTg2NWpLbzI2WHh5czI?oc=5",
-      "publishedAt": 1798090342000
-    },
-    {
-      "id": "art_aa187552d57641",
-      "channel": "web",
-      "title": "7-11福袋最新與熱門精選文章",
-      "summary": "7-11福袋最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5LdW9tVXZTSzdxN255NnRiQTZYS0JVQ1VRMUE0LWtfZjM3NnlESUlOeEVGVGF2Zi1VWnh4ckhsN2lQM0VYdVFwcm5pdk5MOGJzeU95bjE3eU9pLVJLNDVZUVhQRktPenF0Zk50NkpYaGxmUQ?oc=5",
-      "publishedAt": 1798090341000
-    },
-    {
-      "id": "art_18f5407e88c8c5",
-      "channel": "web",
-      "title": "預售解約最新與熱門精選文章",
-      "summary": "預售解約最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNXBqbzd2eFRfTmxBcklKWGNhRkpkQ09wWVZlSGxlODFtRmJNN3BVNmVfTFl3UUZwUi1NZUVQV19CM1NQdHo3R0Y3Sk1pY0lMTDgxMF9WZGl0d1NZUXVyX1VXZWNiQnJJUXk2Mk53OFE1dWhCcTlKSE9Ob2Q2U3JHT09BWW0?oc=5",
-      "publishedAt": 1798090341000
-    },
-    {
-      "id": "art_0d36a55f5cada6",
-      "channel": "web",
-      "title": "當沖真的能賺錢嗎最新與熱門精選文章",
-      "summary": "當沖真的能賺錢嗎最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONmN6V2VEems0YmgwSl93QVRUSFZjNmE4OHFUMEl0WURzQlZwX09sc2pqOENxU1lxdWwzMnNBR2kzWl9qeDF3dVlhbTF4em5VbjQzdFdhZnFCLXpSMlJpLXRHdzVtTkdsZ19VYTlzelEwZ3hlRjFidGY1TVR1YmZ6X0pIRXl0ZWhVYWdLaTVGSkg5RXJ1M2RzeGpMazFEel91aVhoQ3V4UlN0eXd5MERhUHdMTGk?oc=5",
-      "publishedAt": 1798090341000
-    },
-    {
-      "id": "art_b09a847c8bef9d",
-      "channel": "web",
-      "title": "當沖怎麼操作最新與熱門精選文章",
-      "summary": "當沖怎麼操作最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOajl0bVU5R25yV00yTmFaaEVwSWJCNmVtQU51QkQ3Tm1Ma2JyQUlJNC0zV1Zael9iSV9hOG4wcWM0T1BKZEFPNDU2SlJSaHVlSTFWSDBEdXhJS0s5Y3hIWG1JSDdfQ3lVMWZNTmF0SEhpR3l2QnktQ0VENEltQ3RsUUt2Q3I3bGM1N0tQNnZlUFRyYkJEbWNtUWJCTUE?oc=5",
-      "publishedAt": 1798090341000
-    },
-    {
-      "id": "art_99025a0704f34c",
-      "channel": "web",
-      "title": "保險大語言模型最新與熱門精選文章",
-      "summary": "保險大語言模型最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMVlPZ3ZFUTdPaUdQYUJkc0tBWWZrMmVqa1hfOEFOWjYzcGVMYmdEcmZGbXVHTEp0VWxNbnNldXFMUHNwOTFDVGVtaVVQN0VlS0Y1VzJ2YThVNE5CLXZ0TnRhTGQ4UHRndl9tQzd5dlZxS0tHNGwyLXBRRk9FTG93emxRTjYtYkhvS3M2cy1ROGoySGZVeFhxWU1OMWZzb2RsU08zdjFRM1A?oc=5",
-      "publishedAt": 1798090341000
-    },
-    {
-      "id": "art_79eb8abc16a76d",
-      "channel": "web",
-      "title": "訓練觀察力 童書推薦",
-      "summary": "訓練觀察力 童書推薦 親子天下Shopping",
-      "sourceName": "親子天下",
-      "sourceDomain": "parenting.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZ1FtdXFDakJxdGQ1cTVMWkxZVl9MSlRuVDhlUDJIQVdENElPMUFZa2pkRE5FN0Z3NEhJeDZPQnBONkpyVGJFLTZLNTdQSXJpMUVqVGp5T1ZnY3VvS0xuWU9ITVJ0ZHRSQVZtYWIyZW5VVHBWTGFjX0c1aFVCZnB5OGFuVDJfejRPZEhQR1dWX0JaVFpFaURySEZIeTZlSjN2TXVHYm1wOVFQcUFGdm9IS21n?oc=5",
-      "publishedAt": 1798089772000
-    },
-    {
-      "id": "art_a9469ac4294bb0",
-      "channel": "web",
-      "title": "油價下跌、客戶需求轉趨觀望 和益審慎看明年營運",
-      "summary": "油價下跌、客戶需求轉趨觀望 和益審慎看明年營運 UDN",
-      "sourceName": "聯合新聞網（產經）",
-      "sourceDomain": "udn.com",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1fUzJMQzA5dFJ2c3I0bURMSmdLUGhQVXFKVVFVYkRKYTRMLU85Z1RlTU5BMEJuX0RXQnVHR1p4NlFCRUFPbWx0LXNJZV9uQmtW0gFWQVVfeXFMTVlFTlFTbmVIVkk5ajFra3dKTGlQMERJenIxWGtTa0JPc2hqWEpILVJCdVUtUGl0a19nUk1xRDJHUm45S2JBNVhfM29McXNMcldSS2packE?oc=5",
-      "publishedAt": 1798089424000
-    },
-    {
-      "id": "art_91d0752a88b36b",
-      "channel": "web",
-      "title": "以色列還有機會挽回世界的心？新總理得先解巴勒斯坦難題",
-      "summary": "以色列還有機會挽回世界的心？新總理得先解巴勒斯坦難題 商周",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1nMjZlUFBYekJIYnFKTXZ0WEozaGUwMnByNEtxTDBfb2lOOTlZNlZKREVvVk4tZmVNNHlFdDUxTXR4c2cxSlViMVF4ajRMbHZOSWJhWmlsa3hSaXRjbUlvVFdpRWNYS3hncUg4MHhWeHc?oc=5",
-      "publishedAt": 1798088836000
-    },
-    {
-      "id": "art_e774f26fb87cf8",
-      "channel": "web",
-      "title": "大學生不輟學卻也不上課，AI讓職涯大戰提前開打",
-      "summary": "大學生不輟學卻也不上課，AI讓職涯大戰提前開打 商周",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PT2FJRkZIalExdE1PUW44ak1nY3c3NEQ3OFdZUFl5RmhyLXVOTEprSS12bUNLNDVycnY4dHpVYVNVOHpDRkMzUGVfWkNkYVltc0Z6dDV3LWRqTElqam0xMHFEX19FQTZsLS1oQ3RTOVU?oc=5",
-      "publishedAt": 1798088420000
-    },
-    {
-      "id": "art_b6ad303adfdb74",
-      "channel": "web",
-      "title": "大學生不輟學卻也不上課 AI讓職涯大戰提前開打",
-      "summary": "大學生不輟學卻也不上課 AI讓職涯大戰提前開打 商業周刊",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PT2FJRkZIalExdE1PUW44ak1nY3c3NEQ3OFdZUFl5RmhyLXVOTEprSS12bUNLNDVycnY4dHpVYVNVOHpDRkMzUGVfWkNkYVltc0Z6dDV3LWRqTElqam0xMHFEX19FQTZsLS1oQ3RTOVU?oc=5",
-      "publishedAt": 1798088420000
-    },
-    {
-      "id": "art_76a631cf0b771f",
-      "channel": "web",
-      "title": "甜點控必學！不想過完節就胖一圈？營養師5招無罪惡感享用甜品",
-      "summary": "歲月的聖誕趴、跨年趴一路到尾牙中國年，不間斷地吃吃喝喝，到底會讓你增加多少體重？營養師教你如何在及節慶聚餐期間，享用到美食，同時又不致發胖。",
-      "sourceName": "Vogue Taiwan（美食）",
-      "sourceDomain": "vogue.com.tw",
-      "author": "Anna Capelli, Yvonne Wang",
-      "url": "https://www.vogue.com.tw/article/甜點-如何吃甜點不胖-吃甜點時機",
-      "publishedAt": 1798087827000
-    },
-    {
-      "id": "art_43b015afce3c18",
-      "channel": "web",
-      "title": "付5%~7%買房後悔了！預售解約潮升溫、台中已達上千件…永慶總座：央行明年會續升息，房貸利率3%成常態",
-      "summary": "付5%~7%買房後悔了！預售解約潮升溫、台中已達上千件…永慶總座：央行明年會續升息，房貸利率3%成常態 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQRWRtaGpod0NzTkVZZmxfdVh0czd5bmNVWWpCVTlxYXhGaXB4R2p4VkI4RUJfSUxrOGlXMUQtZEVBNHlzR2xtZC1LNDNFWURhc0U1TjNWNGlpUFhXRnlZQXBQem01dWVWekhkQ20zX0NCTWJBNmk2RDZTbGc0YzJLNg?oc=5",
-      "publishedAt": 1798087620000
-    },
-    {
-      "id": "art_78f65c0f6b2fc0",
-      "channel": "web",
-      "title": "中風後能走路，手卻動不了？醫揭上肢復健黃金期，1輔助治療助改善肢體功能",
-      "summary": "中風後能走路，手卻動不了？醫揭上肢復健黃金期，1輔助治療助改善肢體功能 良醫健康網",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQaFJEOW43M2hnSDhwN2IxZTRoTTZvcTY5SDNxTHNid3NMdXVabU1udTlTMENIWFZ5UjBkdGdGeGRZTmliOVFsVGdWM3ZqU09hZllTV2N4OVFvTkxZZ3Y5WWlhRjBBYjI5VkE?oc=5",
-      "publishedAt": 1798087581000
-    },
-    {
-      "id": "art_cd3a35feaa71d6",
-      "channel": "web",
-      "title": "台化跨足半導體！直擊碳化矽晶圓研發基地，每年投資上億搶攻產業鏈",
-      "summary": "台化跨足半導體！直擊碳化矽晶圓研發基地，每年投資上億搶攻產業鏈 遠見雜誌",
-      "sourceName": "遠見雜誌",
-      "sourceDomain": "gvm.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4tS2Q1UEM5UWdGU0VZdGVyUkRYV1RuMEpiMENab3RUcVFld05GY0NLTU1lZmNZbmdmU2RGTkpwSHpnT0ZsQ2oxWDlBeVFDdw?oc=5",
-      "publishedAt": 1798087440000
-    },
-    {
-      "id": "art_b86ab037220bf1",
-      "channel": "web",
-      "title": "[上櫃重訊] 健椿(4561)：公告本公司獨立董事辭任功能性委員會職務",
-      "summary": "符合條款：第6款｜1.發生變動日期:115/12/24 2.功能性委員會名稱:審計委員會、薪資報酬委員會 3.舊任者姓名:賴博司 4.舊任者簡歷:中華民國工業區廠商聯合總會理事長 5.新任者姓名:不適用 6.新任者簡歷:不適用 7.異動情形（請輸入「辭職」、「解任」、「任期屆滿」、「逝世」或「新任」）:辭職 8.異動原因:茲因個人生涯規劃，將於民國115年12月25日起正式出任 彰化縣政府副縣長一職。 9.原任期（例xx/xx/xx ~ xx/xx/xx）:113/06/25~116/06/24 10.新任生效日期",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798087221000
-    },
-    {
-      "id": "art_4736df6e5066c7",
-      "channel": "web",
-      "title": "[上櫃重訊] 健椿(4561)：公告本公司獨立董事辭任",
-      "summary": "符合條款：第6款｜1.發生變動日期:115/12/24 2.選任或變動人員別（請輸入法人董事、法人監察人、獨立董事、 自然人董事或自然人監察人）:獨立董事 3.舊任者職稱及姓名:獨立董事/賴博司 4.舊任者簡歷:中華民國工業區廠商聯合總會理事長 5.新任者職稱及姓名:不適用 6.新任者簡歷:不適用 7.異動情形（請輸入「辭職」、「解任」、「任期屆滿」、「逝世」或「新任」）:辭職 8.異動原因:茲因個人生涯規劃，將於民國115年12月25日起正式出任 彰化縣政府副縣長一職。 9.新任者選任時持股數:不適用 10.原任",
-      "sourceName": "公開資訊觀測站（上櫃重大訊息）",
-      "sourceDomain": "tpex.org.tw",
-      "author": "",
-      "url": "https://www.tpex.org.tw/zh-tw/announce/market/mops.html",
-      "publishedAt": 1798087164000
-    },
-    {
-      "id": "art_a2ce169a6a4aed",
-      "channel": "web",
-      "title": "美國不給蓋AI資料中心「北漂」 科技巨頭搶進加拿大反彈聲也高- 國際",
-      "summary": "美國不給蓋AI資料中心「北漂」 科技巨頭搶進加拿大反彈聲也高- 國際 工商時報",
-      "sourceName": "工商時報（產業）",
-      "sourceDomain": "ctee.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90Q2ZYRzBZZmdOeUpyRkg0T0Z5SHhQN21MR2hRVVBiTENYT2NDbnNhZlBNcml5eHd4a1pacEowenQxbVhzV1czWk1RM1JjQ21XZXhYTWd6R2ozRWc3NXJV?oc=5",
-      "publishedAt": 1798086960000
-    },
-    {
-      "id": "art_8a6c8b178816d9",
-      "channel": "web",
-      "title": "禮物季VOGUE編輯選品｜視覺統籌總監Shock推薦：流行會退場，會陪跑的再留下來",
-      "summary": "科技變軟、工藝變慢、香氣與家居物件變成生活的蒙太奇，我從衣櫃一路挑到窗邊，挑一件東西，陪自己過日子，甚至越用越像自己。",
-      "sourceName": "Vogue Taiwan（美食）",
-      "sourceDomain": "vogue.com.tw",
-      "author": "Shock",
-      "url": "https://www.vogue.com.tw/article/2026giftseason-shock",
-      "publishedAt": 1798086407000
-    },
-    {
-      "id": "art_cfbda85bb9927b",
-      "channel": "web",
-      "title": "事業有成、自我要求高？中年男性也可能恐慌發作",
-      "summary": "事業有成、自我要求高？中年男性也可能恐慌發作 良醫健康網",
-      "sourceName": "商業周刊",
-      "sourceDomain": "businessweekly.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5PdlZ5aG91X3Qxek85cldUbXVROHROZ2FpVXFDSFdGenJnSUpmd0pKaC04T2R0NEdEbW9iSXc4V0ppOU1Nd2hpa0pERzluVWsydmpRdUJ0aWJUWE96bW5zem1LREMwbm1SSHc?oc=5",
-      "publishedAt": 1798086373000
-    },
-    {
-      "id": "art_95f406d07ae6c3",
-      "channel": "web",
-      "title": "美中休戰延長最新與熱門精選文章",
-      "summary": "美中休戰延長最新與熱門精選文章 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPX2hkU1dQN1pwNkJ6aENUZmNJN0tCU1Ztak9TYVFUYVNYeE0xNzVVclhWZzFFQU9HdUc2Zy1Cc1U3Z1NjZWJKMWV3ZlpBRUg2ZmstZkVGSzE2U3BwZWhId0ZZNkVIV2t2WmdvbGtqR2lscnpTWlAtcjR4Q01BSElqTHlFZ2dWWW1oX2pCOTBJM2kteW1UaEItVEFmQVE?oc=5",
-      "publishedAt": 1798086135000
-    },
-    {
-      "id": "art_f0ff23fe2404ce",
-      "channel": "web",
-      "title": "交棒者的第三人生：退場不是結束（自身）",
-      "summary": "交棒者的第三人生：退場不是結束（自身） 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9JeUpnZ3NhZUJObzN0VmhQRFppSllhckt3VEQ5YkpkVmR4TktmMVZsQ1NsajZ0TlV1VWR4Q0ZzYzdUNHlJQ1MyTXptY1BaUV94RlVCRzRQM2NKWDk3Rmw0Q0lHbkJlRTR5R0lzOFlGbkNlYWUwUFNqTFM5ODNENEk?oc=5",
-      "publishedAt": 1798086060000
-    },
-    {
-      "id": "art_251f18eb088a27",
-      "channel": "web",
-      "title": "融資2千萬買宏達電慘負債800萬！前券商經理被老婆沒收資金只留30萬，「當沖5大鐵律」買百坪豪宅、財富自由",
-      "summary": "融資2千萬買宏達電慘負債800萬！前券商經理被老婆沒收資金只留30萬，「當沖5大鐵律」買百坪豪宅、財富自由 今周刊",
-      "sourceName": "今周刊",
-      "sourceDomain": "businesstoday.com.tw",
-      "author": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOb2wyVGdZZVRxcVYxdmJWemRpMmM3eU1qUC1aT09uLVVqZHRRbU53LThVZkFzMVY1M3ZUZUJ2NjM3NmFoM3pCOFV1SVpIMDFJVk1lTUk2dW1sMFR3a2k3MXdkM09GZHZYaVNvQTJoX3RkRTRLNTNVZnFUMDBUQ3NGZA?oc=5",
-      "publishedAt": 1798086060000
     }
   ]
 }
