@@ -3361,6 +3361,16 @@
         }
       }
 
+      function withTimeout(promise, ms, label) {
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error(label || '連線逾時')), ms);
+          Promise.resolve(promise).then(
+            (val) => { clearTimeout(timer); resolve(val); },
+            (err) => { clearTimeout(timer); reject(err); }
+          );
+        });
+      }
+
       async function handleAuthenticatedGoogleUser(user) {
         cleanupCloudListeners();
         cloudSync.user = user || null;
@@ -3383,7 +3393,7 @@
         try {
           const { doc, getDoc } = cloudSync.sdk.fsMod;
           const userRef = doc(cloudSync.db, 'users', user.uid);
-          const snap = await getDoc(userRef);
+          const snap = await withTimeout(getDoc(userRef), 5000, 'Firestore 權限驗證逾時');
           const existing = snap.exists() ? snap.data() : null;
 
           if (existing && existing.disabled === true && !adminAccount) {
@@ -3397,9 +3407,10 @@
           }
 
           cloudSync.isDisabled = false;
-          await upsertOwnDirectoryDoc(user, !snap.exists());
+          // Non-blocking directory update so slow Firestore writes never stall login screen
+          upsertOwnDirectoryDoc(user, !snap.exists()).catch(() => {});
         } catch (err) {
-          // If Firestore rules are not deployed yet, avoid silently locking out the admin
+          // If Firestore is temporarily unreachable/slow, enter app & let onSnapshot enforce status once connected
           cloudSync.lastError = err?.message || '無法讀取使用者狀態';
           if (!adminAccount) {
             cloudSync.status = 'error';
@@ -3415,7 +3426,7 @@
           subscribeAdminUsersList();
         }
         renderUserIdentityUI();
-        await pullCloudConfig(true);
+        pullCloudConfig(true).catch(() => {});
       }
 
       async function ensureFirebaseInitialized() {
@@ -3429,15 +3440,25 @@
         if (cloudSync.auth && cloudSync.db) return true;
 
         try {
-          const [appMod, authMod, fsMod] = await Promise.all([
-            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
-            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
-            import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')
-          ]);
+          const [appMod, authMod, fsMod] = await withTimeout(
+            Promise.all([
+              import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+              import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
+              import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')
+            ]),
+            10000,
+            'Firebase 模組載入逾時'
+          );
           cloudSync.sdk = { appMod, authMod, fsMod };
           cloudSync.app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
           cloudSync.auth = authMod.getAuth(cloudSync.app);
-          cloudSync.db = fsMod.getFirestore(cloudSync.app);
+          try {
+            cloudSync.db = fsMod.initializeFirestore(cloudSync.app, {
+              experimentalAutoDetectLongPolling: true
+            });
+          } catch (_) {
+            cloudSync.db = fsMod.getFirestore(cloudSync.app);
+          }
           cloudSync.status = 'ready';
 
           authMod.onAuthStateChanged(cloudSync.auth, async (user) => {
@@ -9964,8 +9985,16 @@
         // Production environment: strictly remove dev preview toolbar & enforce Google login
         if (devToolbar) devToolbar.remove();
         setAuthGateState('loading');
+
+        const authWatchdog = setTimeout(() => {
+          if (!cloudSync.authResolved && !cloudSync.user) {
+            setAuthGateState('login', '驗證連線較慢，請直接點擊下方按鈕登入（或重新整理頁面）。');
+          }
+        }, 8000);
+
         const ok = await ensureFirebaseInitialized();
         if (!ok) {
+          clearTimeout(authWatchdog);
           setAuthGateState('login', '目前無法連線至 Google 登入服務，請確認網路後再試。');
         }
       }
