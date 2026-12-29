@@ -2894,7 +2894,10 @@
 
       // ---- Mandatory Google Auth, Hashed Admin Identity & Firestore Cloud Sync Engine ----
       const ADMIN_EMAIL_SALT = 'cw-radar-admin-2026::';
-      const ADMIN_EMAIL_HASH = '390f2c28da2c521edf2c26e520345ae8c446de44582e98caaa42c179d20f14c7';
+      const ADMIN_EMAIL_HASHES = new Set([
+        '390f2c28da2c521edf2c26e520345ae8c446de44582e98caaa42c179d20f14c7',
+        'c86a4bf2c50dc9b8af0d49d0a1176e8f9dd4fdc6e9f90b5e774c1e0f42fc6bf3'
+      ]);
       const DEV_PREVIEW_ADMIN_EMAIL = 'admin@cw-preview.local';
       const ONLINE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes = online indicator
 
@@ -8392,7 +8395,7 @@
         if (!isAdmin) return;
 
         if (subtitleEl) {
-          subtitleEl.textContent = `唯一管理者：${getAdminDisplayLabel()}`;
+          subtitleEl.textContent = `目前登入管理者：${getAdminDisplayLabel()}`;
         }
 
         const isPreview = !cloudSync.user && isDevPreviewEnvironment() && cloudSync.devPreviewRole === 'admin';
@@ -8424,8 +8427,10 @@
           return;
         }
 
+        const curSignedEmail = (cloudSync.user && cloudSync.user.email ? cloudSync.user.email : '').trim().toLowerCase();
         listEl.innerHTML = users.map((u, idx) => {
           const isSelfAdmin = isAdminEmail(u.email);
+          const isMe = curSignedEmail && String(u.email || '').trim().toLowerCase() === curSignedEmail;
           const isOnline = !u.disabled && u.lastActiveAt && (Date.now() - u.lastActiveAt) <= ONLINE_WINDOW_MS;
           const color = PROFILE_COLORS[idx % PROFILE_COLORS.length];
           const initial = getProfileInitial(u.displayName || u.email || 'U');
@@ -8439,7 +8444,7 @@
                     : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold cw-card cw-muted">使用中</span>`));
 
           const actionControl = isSelfAdmin
-            ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium cw-card cw-muted shrink-0">管理者本人</span>`
+            ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium cw-card cw-muted shrink-0">${isMe ? '管理者本人' : '網站管理者'}</span>`
             : (u.disabled
                 ? `<button type="button" data-admin-toggle-uid="${escapeHtml(u.uid)}" data-next-disabled="false" class="admin-toggle-user-btn cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0" style="color: var(--ok-text);">✓ 解除禁用</button>`
                 : `<button type="button" data-admin-toggle-uid="${escapeHtml(u.uid)}" data-next-disabled="true" class="admin-toggle-user-btn cw-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0" style="color: var(--err-text);">🚫 禁用</button>`);
@@ -8917,7 +8922,7 @@
         openModal('Firebase 系統連線設定（僅網站管理者）', `
           <div class="space-y-3">
             <p class="text-xs cw-muted leading-relaxed">
-              貼上免費 Firebase 專案的 Web App 設定，即可啟用全站 <strong>強制 Google 登入、大頭貼顯示與管理者名單禁用控管</strong>（唯一管理者：<code>${escapeHtml(getAdminDisplayLabel())}</code>）。正式部署時，直接寫入專案根目錄的 <code>firebase-config.js</code> 並於 Firestore 套用 <code>firestore.rules</code>，即可讓所有同事開啟網址直接用 Google 登入。
+              貼上免費 Firebase 專案的 Web App 設定，即可啟用全站 <strong>強制 Google 登入、大頭貼顯示與管理者名單禁用控管</strong>（網站管理者：<code>${escapeHtml(getAdminDisplayLabel())}</code>）。正式部署時，直接寫入專案根目錄的 <code>firebase-config.js</code> 並於 Firestore 套用 <code>firestore.rules</code>，即可讓所有同事開啟網址直接用 Google 登入。
             </p>
             <div class="space-y-1">
               <label class="text-xs cw-muted block">apiKey *</label>

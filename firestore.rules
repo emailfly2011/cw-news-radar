@@ -6,10 +6,13 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
-    // 唯一網站管理者（僅此 Google 信箱可檢視使用者清單與禁用／啟用使用者）
+    // 網站管理者名單（僅列於此處的 Google 信箱可檢視使用者清單與禁用／啟用使用者）
     function isAdmin() {
       return isSignedIn()
-        && request.auth.token.email.lower() == 'emailfly2011@gmail.com';
+        && request.auth.token.email.lower() in [
+          'emailfly2011@gmail.com',
+          'fionnachang83@gmail.com'
+        ];
     }
 
     // 確認該使用者未被管理者禁用
