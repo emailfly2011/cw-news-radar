@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cw-news-radar-shell-v2-23';
+const CACHE_NAME = 'cw-news-radar-shell-v2-24';
 const SHELL_ASSETS = [
   './',
   './index.html',
