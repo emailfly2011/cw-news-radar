@@ -1264,9 +1264,9 @@
               ></button>
               <span class="text-xs font-bold tracking-widest uppercase" style="color: #d1d5db;">新聞雷達 · NEWS RADAR</span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-mono tabular-nums border" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: #9ca3af;">
-                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.5.0</span>
+                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.5.1</span>
                 <span style="color: #4b5563;">|</span>
-                <span>2026/12/29</span>
+                <span>2026/12/30</span>
               </span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
@@ -3043,7 +3043,7 @@
         const clean = String(email || '').trim().toLowerCase();
         if (!clean) return false;
         if (isDevPreviewEnvironment() && clean === DEV_PREVIEW_ADMIN_EMAIL) return true;
-        return computeSaltedSha256(ADMIN_EMAIL_SALT + clean) === ADMIN_EMAIL_HASH;
+        return ADMIN_EMAIL_HASHES.has(computeSaltedSha256(ADMIN_EMAIL_SALT + clean));
       }
 
       function getAdminDisplayLabel() {
@@ -9243,9 +9243,9 @@
                 showToast(`「${groupName}」已達每組 ${MAX_KEYWORDS_PER_GROUP} 筆上限`);
                 return;
               }
-              const exists = state.keywords.some(k => normalizeText(k.term) === normalizeText(term));
-              if (exists) {
-                showToast('此關鍵字已存在');
+              const existingKw = state.keywords.find(k => normalizeText(k.term) === normalizeText(term));
+              if (existingKw) {
+                showToast(`此關鍵字已存在於「${existingKw.groupName || '未分類'}」`);
                 return;
               }
               state.keywords.push({ id: 'k_' + Date.now(), term, groupName, enabled: true });
