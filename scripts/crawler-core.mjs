@@ -182,6 +182,18 @@ function extractGNewsSource(block) {
   return { name, domain };
 }
 
+function isJunkGNewsTitle(title) {
+  const clean = String(title || '').trim();
+  if (clean.length < 6) return true;
+  if (/^(?:財經|產經|證券|股市|生活|美食|旅遊|政治|社會|兩岸|國際|首頁|新聞|最新|焦點|總覽|專欄|作者|記者|商周|商業周刊|今周刊|經濟日報|工商時報|聯合報|聯合新聞網|數位時代|天下雜誌|遠見雜誌|親子天下|自由財經|自由時報|鉅亨網|食力|名廚|民報)(?:\s*[-｜|].{0,24})?$/.test(clean)) {
+    return true;
+  }
+  if (/^(?:聯合報|經濟日報|工商時報|天下雜誌|商業周刊|今周刊|數位時代)[｜|]/.test(clean)) {
+    return true;
+  }
+  return false;
+}
+
 function parseRssOrAtom(xml, source, isGoogleNews = false) {
   const items = [];
   const now = Date.now();
@@ -195,7 +207,7 @@ function parseRssOrAtom(xml, source, isGoogleNews = false) {
     if (!title) continue;
     if (isGoogleNews) {
       title = title.replace(/\s+-\s+[^-]{2,24}$/, '').trim();
-      if (title.length < 6) continue;
+      if (isJunkGNewsTitle(title)) continue;
     }
     const rawLink = stripHtml(extractTag(block, ['link'])) || extractAtomLink(block);
     const link = rawLink.trim();
@@ -540,6 +552,38 @@ async function fetchAuthorPageHtml(reporter, timeoutMs, cutoff) {
   return out;
 }
 
+function buildReporterGnewsQuery(name, domain, explicitQuery = '') {
+  if (explicitQuery && String(explicitQuery).trim()) {
+    return String(explicitQuery).trim();
+  }
+  const cleanName = String(name || '').trim();
+  const cleanDomain = String(domain || '').trim().toLowerCase();
+  const quotedName = `"${cleanName}"`;
+
+  if (!cleanDomain) {
+    return quotedName;
+  }
+  if (cleanDomain === 'ctee.com.tw' || cleanDomain.endsWith('.ctee.com.tw')) {
+    return `site:${cleanDomain} "工商時報 ${cleanName}"`;
+  }
+  if (
+    cleanDomain === 'udn.com' ||
+    cleanDomain.endsWith('.udn.com') ||
+    cleanDomain === 'ltn.com.tw' ||
+    cleanDomain.endsWith('.ltn.com.tw') ||
+    cleanDomain === 'news.cnyes.com'
+  ) {
+    return `site:${cleanDomain} "記者${cleanName}"`;
+  }
+  if (cleanDomain === 'cna.com.tw' || cleanDomain.endsWith('.cna.com.tw')) {
+    return `site:${cleanDomain} "中央社記者${cleanName}"`;
+  }
+  if (cleanDomain === 'vogue.com.tw' || cleanDomain.endsWith('.vogue.com.tw')) {
+    return `site:${cleanDomain}/article ${quotedName}`;
+  }
+  return `site:${cleanDomain} ${quotedName}`;
+}
+
 export async function crawlReporter(reporter, timeoutMs = 6000, cutoff = 0) {
   const name = String(reporter?.name || '').trim();
   const domain = String(reporter?.siteDomain || '')
@@ -557,8 +601,7 @@ export async function crawlReporter(reporter, timeoutMs = 6000, cutoff = 0) {
 
   const collected = [];
   const errors = [];
-  const nameTerm = /\s/.test(name) ? `"${name}"` : name;
-  const gnewsQuery = reporter.gnewsQuery || (domain ? `site:${domain} ${nameTerm}` : nameTerm);
+  const gnewsQuery = buildReporterGnewsQuery(name, domain, reporter.gnewsQuery);
 
   const syntheticSource = {
     name: siteName && siteName !== '不限網站' ? siteName : domain || '公開媒體',
