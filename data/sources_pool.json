@@ -2,7 +2,7 @@
   "version": 1,
   "description": "共用爬蟲目標池（供 GitHub Actions 每 30 分鐘統一抓取公開媒體，輸出 data/articles.json；各使用者前端再依個人網站、關鍵字與記者清單進行獨立過濾）",
   "retentionDays": 7,
-  "maxArticles": 1200,
+  "maxArticles": 2000,
   "sources": [
     {
       "id": "s7",
@@ -334,5 +334,31 @@
       "gnewsQuery": "site:parenting.com.tw",
       "htmlFallback": false
     }
+  ],
+  "reporters": [
+    { "id": "rep_1", "name": "嚴雅芳", "siteName": "經濟日報", "siteDomain": "money.udn.com", "authorUrl": "", "rule": "all" },
+    { "id": "rep_2", "name": "黃淑惠", "siteName": "經濟日報", "siteDomain": "money.udn.com", "authorUrl": "", "rule": "all" },
+    { "id": "rep_3", "name": "姚舜", "siteName": "工商時報", "siteDomain": "ctee.com.tw", "authorUrl": "https://www.ctee.com.tw/reporter/60156", "rule": "all" },
+    { "id": "rep_4", "name": "李麗滿", "siteName": "工商時報", "siteDomain": "ctee.com.tw", "authorUrl": "https://www.ctee.com.tw/reporter/60161", "rule": "kw" },
+    { "id": "rep_5", "name": "楊雅民", "siteName": "自由財經", "siteDomain": "ec.ltn.com.tw", "authorUrl": "", "rule": "all" },
+    { "id": "rep_6", "name": "王莞甯", "siteName": "鉅亨網 Anue", "siteDomain": "news.cnyes.com", "authorUrl": "", "rule": "kw" },
+    { "id": "rep_7", "name": "張欽發", "siteName": "鉅亨網 Anue", "siteDomain": "news.cnyes.com", "authorUrl": "", "rule": "kw" },
+    { "id": "rep_18", "name": "蔡茹涵", "siteName": "商業周刊", "siteDomain": "businessweekly.com.tw", "authorUrl": "", "rule": "all" },
+    { "id": "rep_19", "name": "程倚華", "siteName": "商業周刊", "siteDomain": "businessweekly.com.tw", "authorUrl": "", "rule": "all" },
+    { "id": "rep_20", "name": "游羽棠", "siteName": "商業周刊", "siteDomain": "businessweekly.com.tw", "authorUrl": "", "rule": "all" },
+    { "id": "rep_21", "name": "徐采薇", "siteName": "今周刊", "siteDomain": "businesstoday.com.tw", "authorUrl": "", "rule": "all" },
+    { "id": "rep_8", "name": "李孟璇", "siteName": "民報", "siteDomain": "peoplenews.tw", "authorUrl": "https://www.peoplenews.tw/articles/author/hsuan", "rule": "all" },
+    { "id": "rep_9", "name": "林美欣", "siteName": "數位時代", "siteDomain": "bnext.com.tw", "authorUrl": "https://www.bnext.com.tw/author/3127", "rule": "all" },
+    { "id": "rep_10", "name": "商社男", "siteName": "數位時代專欄", "siteDomain": "bnext.com.tw", "authorUrl": "https://www.bnext.com.tw/author/3421", "rule": "all" },
+    { "id": "rep_11", "name": "林玉婷", "siteName": "食力 foodNEXT", "siteDomain": "foodnext.net", "authorUrl": "", "rule": "all" },
+    { "id": "rep_12", "name": "鍾雨璉", "siteName": "食力 foodNEXT", "siteDomain": "foodnext.net", "authorUrl": "", "rule": "all" },
+    { "id": "rep_13", "name": "洪卉琳", "siteName": "名廚 MINGCHU", "siteDomain": "mingchu.io", "authorUrl": "https://www.mingchu.io/author/index/11", "rule": "all" },
+    { "id": "rep_22", "name": "Silvia Sun", "siteName": "Vogue Taiwan", "siteDomain": "vogue.com.tw", "authorUrl": "", "rule": "all" },
+    { "id": "rep_23", "name": "Chara Yu", "siteName": "Vogue Taiwan", "siteDomain": "vogue.com.tw", "authorUrl": "", "rule": "kw" },
+    { "id": "rep_24", "name": "Alec Zhan", "siteName": "Tatler Asia", "siteDomain": "tatlerasia.com", "authorUrl": "https://www.tatlerasia.com/authors/alec-zhan-zh-hant", "rule": "all" },
+    { "id": "rep_14", "name": "林海", "siteName": "聯合報", "siteDomain": "udn.com", "authorUrl": "", "rule": "kw" },
+    { "id": "rep_15", "name": "高婉珮", "siteName": "聯合報", "siteDomain": "udn.com", "authorUrl": "", "rule": "kw" },
+    { "id": "rep_16", "name": "陳睿中", "siteName": "聯合報", "siteDomain": "udn.com", "authorUrl": "", "rule": "kw" },
+    { "id": "rep_17", "name": "江明晏", "siteName": "不限網站", "siteDomain": "", "authorUrl": "", "rule": "kw" }
   ]
 }

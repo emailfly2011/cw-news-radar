@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cw-news-radar-shell-v2-26';
+const CACHE_NAME = 'cw-news-radar-shell-v2-27';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -37,6 +37,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Custom reporter live query (/api/news?mode=reporters) -> pure network-first without overwriting main articles cache
+  if (url.pathname.startsWith('/api/news') && url.searchParams.get('mode') === 'reporters') {
+    event.respondWith(fetch(req));
+    return;
+  }
 
   // Live news API (/api/news) & backup JSON (/data/*.json) -> strictly network-first, cache fallback when offline
   if (url.pathname.startsWith('/api/news') || url.pathname.includes('/data/')) {

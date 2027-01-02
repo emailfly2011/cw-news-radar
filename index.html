@@ -1447,7 +1447,7 @@
               ></button>
               <span class="text-xs font-bold tracking-widest uppercase" style="color: #d1d5db;">新聞雷達 · NEWS RADAR</span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-mono tabular-nums border" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: #9ca3af;">
-                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.6.0</span>
+                <span class="font-bold" style="color: var(--cw-red-soft-text);">v2.7.0</span>
                 <span style="color: #4b5563;">|</span>
                 <span>2027/01/02</span>
               </span>
@@ -3694,6 +3694,10 @@
               cloudSync.lastSyncedAt = Date.now();
               cloudSync.status = 'signed_in';
               if (!silent) showToast('已從 Google 雲端同步個人設定');
+              const cloudCustomReps = getCustomReportersForLiveFetch();
+              if (cloudCustomReps.length > 0) {
+                syncCustomReportersOnly(cloudCustomReps, { silent: true, force: false }).catch(() => {});
+              }
             }
           } else {
             // First login for this Google user: seed cloud with full CommonWealth presets (33 sites, 125 keywords, 24 reporters)
@@ -4044,6 +4048,135 @@
         }
       }
 
+      const BUILTIN_REPORTER_KEY_SET = new Set(
+        defaultReporters().map(r => `${normalizeText(r.name)}::${normalizeText(r.siteDomain || '')}`)
+      );
+
+      function mergeAuthorStrings(a, b) {
+        const left = String(a || '').trim();
+        const right = String(b || '').trim();
+        if (!left) return right;
+        if (!right) return left;
+        const lNorm = normalizeText(left);
+        const rNorm = normalizeText(right);
+        if (lNorm.includes(rNorm)) return left;
+        if (rNorm.includes(lNorm)) return right;
+        return `${left}、${right}`;
+      }
+
+      function normalizeFeedArticle(a, idx) {
+        return {
+          id: a.id || ('web_' + idx),
+          channel: a.channel || 'web',
+          title: a.title || '',
+          summary: a.summary || '',
+          sourceName: a.sourceName || a.sourceDomain || '未知來源',
+          sourceDomain: (a.sourceDomain || '').toLowerCase(),
+          author: a.author || '',
+          url: a.url || '',
+          publishedAt: Number(a.publishedAt) || Date.now()
+        };
+      }
+
+      function mergeArticlesIntoList(baseList, extraList) {
+        const map = new Map();
+        for (const a of (baseList || [])) {
+          if (!a || !a.title || !a.url) continue;
+          const key = `${normalizeText(a.title)}::${(a.sourceDomain || '').toLowerCase()}`;
+          if (!map.has(key)) {
+            map.set(key, { ...a });
+          } else {
+            const cur = map.get(key);
+            cur.author = mergeAuthorStrings(cur.author, a.author);
+            if (!cur.summary && a.summary) cur.summary = a.summary;
+          }
+        }
+        for (const a of (extraList || [])) {
+          if (!a || !a.title || !a.url) continue;
+          const key = `${normalizeText(a.title)}::${(a.sourceDomain || '').toLowerCase()}`;
+          if (!map.has(key)) {
+            map.set(key, { ...a });
+          } else {
+            const cur = map.get(key);
+            cur.author = mergeAuthorStrings(cur.author, a.author);
+            if (!cur.summary && a.summary) cur.summary = a.summary;
+          }
+        }
+        return Array.from(map.values()).sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+      }
+
+      function getCustomReportersForLiveFetch() {
+        return (state.reporters || [])
+          .filter(r => r && r.enabled && r.name && !BUILTIN_REPORTER_KEY_SET.has(`${normalizeText(r.name)}::${normalizeText(r.siteDomain || '')}`))
+          .slice(0, 15)
+          .map(r => ({
+            id: r.id,
+            name: r.name,
+            siteName: r.siteName || '',
+            siteDomain: r.siteDomain || '',
+            authorUrl: r.authorUrl || ''
+          }));
+      }
+
+      async function fetchCustomReportersFeed(reportersList, forceRefresh) {
+        if (!location.protocol.startsWith('http')) return [];
+        const cleanList = (reportersList || [])
+          .filter(r => r && r.name)
+          .slice(0, 15)
+          .map(r => ({
+            id: r.id || '',
+            name: String(r.name).trim(),
+            siteName: String(r.siteName || '').trim(),
+            siteDomain: String(r.siteDomain || '').trim(),
+            authorUrl: String(r.authorUrl || '').trim()
+          }));
+        if (cleanList.length === 0) return [];
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 16000);
+        try {
+          const params = new URLSearchParams({
+            mode: 'reporters',
+            reporters: JSON.stringify(cleanList)
+          });
+          if (forceRefresh) {
+            params.set('force', '1');
+            params.set('t', String(Date.now()));
+          }
+          const res = await fetch(`./api/news?${params.toString()}`, {
+            cache: forceRefresh ? 'no-store' : 'default',
+            signal: controller.signal
+          });
+          if (!res.ok) return [];
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (!ct.includes('application/json')) return [];
+          const json = await res.json();
+          if (json && Array.isArray(json.articles)) {
+            return json.articles.map((a, idx) => normalizeFeedArticle({ ...a, channel: 'reporter' }, idx)).filter(a => a.title && a.url);
+          }
+          return [];
+        } catch (_) {
+          return [];
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function syncCustomReportersOnly(targetReporters, { silent = false, force = true } = {}) {
+        const list = (targetReporters || []).filter(r => r && r.enabled !== false && r.name);
+        if (list.length === 0) return 0;
+        const extraArticles = await fetchCustomReportersFeed(list, force);
+        if (extraArticles.length > 0) {
+          state.articles = mergeArticlesIntoList(state.articles, extraArticles);
+          renderAll();
+          if (!silent) {
+            const label = list.length === 1 ? `記者「${list[0].name}」` : `${list.length} 位自訂記者`;
+            showToast(`已為${label}即時抓取 ${extraArticles.length} 則近 7 天文章`);
+          }
+        }
+        return extraArticles.length;
+      }
+
       async function fetchSchemeAStaticFeed() {
         if (!location.protocol.startsWith('http')) return null;
         const controller = new AbortController();
@@ -4073,23 +4206,21 @@
 
         const enabledSources = state.sources.filter(s => s.enabled);
         const enabledKeywords = state.keywords.filter(k => k.enabled);
+        const customReporters = getCustomReportersForLiveFetch();
 
         // Priority 1: Vercel Live Serverless API (/api/news, 15-min CDN cache or ?force=1 on manual click)
         // Priority 2: GitHub Actions static backup pool (./data/articles.json)
-        const liveApiFeed = await fetchVercelLiveApiFeed(Boolean(forceRefresh));
+        // Plus parallel on-demand crawl for any custom user-added reporters
+        const [liveApiFeed, customRepArticles] = await Promise.all([
+          fetchVercelLiveApiFeed(Boolean(forceRefresh)),
+          customReporters.length > 0 ? fetchCustomReportersFeed(customReporters, Boolean(forceRefresh)) : Promise.resolve([])
+        ]);
         const feed = liveApiFeed || (await fetchSchemeAStaticFeed());
         if (feed) {
-          const normalized = feed.articles.map((a, idx) => ({
-            id: a.id || ('web_' + idx),
-            channel: a.channel || 'web',
-            title: a.title || '',
-            summary: a.summary || '',
-            sourceName: a.sourceName || a.sourceDomain || '未知來源',
-            sourceDomain: (a.sourceDomain || '').toLowerCase(),
-            author: a.author || '',
-            url: a.url || '',
-            publishedAt: Number(a.publishedAt) || Date.now()
-          })).filter(a => a.title && a.url);
+          const baseNormalized = feed.articles.map((a, idx) => normalizeFeedArticle(a, idx)).filter(a => a.title && a.url);
+          const normalized = customRepArticles.length > 0
+            ? mergeArticlesIntoList(baseNormalized, customRepArticles)
+            : baseNormalized;
 
           state.articles = normalized;
           state.dataMode = 'live';
@@ -4103,7 +4234,7 @@
             s.lastError = stat && !stat.ok && matchedCount === 0 ? '本次更新暫無新文章' : null;
           });
           state.syncMessage = liveApiFeed
-            ? `Vercel 即時 API 同步（${feed.okSources || enabledSources.length}/${feed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`
+            ? `Vercel 即時 API 同步（${feed.okSources || enabledSources.length}/${feed.totalSources || enabledSources.length} 站${feed.totalReporters ? `・${feed.okReporters || 0}/${feed.totalReporters} 記者專線` : ''}，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`
             : `自動排程備援同步（${feed.okSources || enabledSources.length}/${feed.totalSources || enabledSources.length} 站，共 ${normalized.length} 則公開新聞，前端依個人清單篩選）。`;
           state.isSyncing = false;
           persistState(true);
@@ -4229,21 +4360,24 @@
         const enabledReporters = (state.reporters || []).filter(r => r.enabled);
 
         return state.articles
-          .filter(a => enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain))
+          .filter(a => a.channel === 'reporter' || enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain))
           .map(a => {
+            const fromEnabledSource = enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain);
             const m = matchArticle(a, enabledKeywords);
             const matchedReporters = getMatchedReportersForArticle(a, enabledReporters, m.matchedTerms.length);
+            const keepKw = fromEnabledSource || matchedReporters.length > 0;
             return {
               ...a,
-              matchedTerms: m.matchedTerms,
-              matchedGroups: m.matchedGroups,
-              subjectTerms: m.subjectTerms || [],
-              topicTerms: m.topicTerms || [],
+              matchedTerms: keepKw ? m.matchedTerms : [],
+              matchedGroups: keepKw ? m.matchedGroups : [],
+              subjectTerms: keepKw ? (m.subjectTerms || []) : [],
+              topicTerms: keepKw ? (m.topicTerms || []) : [],
               matchedReporters,
-              isReporterExclusive: m.matchedTerms.length === 0 && matchedReporters.length > 0
+              isReporterExclusive: m.matchedTerms.length === 0 && matchedReporters.length > 0,
+              _fromEnabledSource: fromEnabledSource
             };
           })
-          .filter(a => a.matchedTerms.length > 0 || a.matchedReporters.length > 0);
+          .filter(a => (a._fromEnabledSource && a.matchedTerms.length > 0) || a.matchedReporters.length > 0);
       }
 
       function getFilteredArticles(enriched) {
@@ -4292,7 +4426,7 @@
         const allReporters = state.reporters || [];
 
         const repArticles = state.articles
-          .filter(a => enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain))
+          .filter(a => a.channel === 'reporter' || enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain))
           .filter(a => {
             const m = matchArticle(a, enabledKeywords);
             return allReporters.some(rep => matchReporterForArticle(a, rep, m.matchedTerms.length));
@@ -7349,6 +7483,9 @@
               renderAll();
               closeModal();
               showToast(`已更新記者「${name}」設定`);
+              if (rep.enabled) {
+                syncCustomReportersOnly([rep], { silent: false, force: true }).catch(() => {});
+              }
             }
           }
         ]);
@@ -7363,7 +7500,7 @@
         const enabledKeywords = state.keywords.filter(k => k.enabled);
 
         const candidateArticles = state.articles
-          .filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now) && (enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain)))
+          .filter(a => isArticleInRange(a.publishedAt, state.selectedRange, now) && (a.channel === 'reporter' || enabledSourceNames.has(a.sourceName) || enabledSourceDomains.has(a.sourceDomain)))
           .sort((a, b) => b.publishedAt - a.publishedAt)
           .map(a => {
             const m = matchArticle(a, enabledKeywords);
@@ -9871,7 +10008,7 @@
                 showToast('此媒體的同名記者已在名冊中');
                 return;
               }
-              state.reporters.push({
+              const newRep = {
                 id: 'rep_' + Date.now(),
                 name,
                 siteName: (siteName || '不限網站').trim(),
@@ -9881,12 +10018,14 @@
                 rule,
                 beatNote,
                 enabled: true
-              });
+              };
+              state.reporters.push(newRep);
               state.expandedReporterGroups.add(groupName);
               persistState();
               renderAll();
               closeModal();
-              showToast(`已新增追蹤記者「${name}」至「${groupName}」`);
+              showToast(`已新增追蹤記者「${name}」，正在即時抓取近 7 天文章...`);
+              syncCustomReportersOnly([newRep], { silent: false, force: true }).catch(() => {});
             }
           }
         ]);

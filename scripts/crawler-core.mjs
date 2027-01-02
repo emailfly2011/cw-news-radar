@@ -155,6 +155,33 @@ function extractAtomLink(block) {
   return m ? decodeEntities(m[1]).trim() : '';
 }
 
+function mergeAuthor(existing, incoming) {
+  const a = String(existing || '').trim();
+  const b = String(incoming || '').trim();
+  if (!a) return b;
+  if (!b) return a;
+  const aNorm = normalizeKey(a);
+  const bNorm = normalizeKey(b);
+  if (aNorm.includes(bNorm)) return a;
+  if (bNorm.includes(aNorm)) return b;
+  return `${a}、${b}`;
+}
+
+function extractGNewsSource(block) {
+  const m = block.match(/<source\b([^>]*)>([\s\S]*?)<\/source>/i);
+  if (!m) return { name: '', domain: '' };
+  const attrs = m[1] || '';
+  const name = stripHtml(m[2] || '').trim();
+  const urlMatch = attrs.match(/\burl=["']([^"']+)["']/i);
+  let domain = '';
+  if (urlMatch && urlMatch[1]) {
+    try {
+      domain = new URL(decodeEntities(urlMatch[1])).hostname.replace(/^www\./, '').toLowerCase();
+    } catch (_) {}
+  }
+  return { name, domain };
+}
+
 function parseRssOrAtom(xml, source, isGoogleNews = false) {
   const items = [];
   const now = Date.now();
@@ -168,6 +195,7 @@ function parseRssOrAtom(xml, source, isGoogleNews = false) {
     if (!title) continue;
     if (isGoogleNews) {
       title = title.replace(/\s+-\s+[^-]{2,24}$/, '').trim();
+      if (title.length < 6) continue;
     }
     const rawLink = stripHtml(extractTag(block, ['link'])) || extractAtomLink(block);
     const link = rawLink.trim();
@@ -181,15 +209,26 @@ function parseRssOrAtom(xml, source, isGoogleNews = false) {
     const rawDate = extractTag(block, ['pubDate', 'published', 'updated', 'dc:date']);
     const publishedAt = parseDateMs(rawDate, now);
     const rawCreator = extractTag(block, ['dc:creator', 'author', 'creator']);
-    const author = extractByline(rawCreator, `${title} ${summary}`, source.defaultAuthor || '');
+    let author = extractByline(rawCreator, `${title} ${summary}`, source.defaultAuthor || '');
+    if (source.forceAuthor && source.defaultAuthor) {
+      author = mergeAuthor(author, source.defaultAuthor);
+    }
+
+    let sourceName = source.name || '';
+    let sourceDomain = (source.domain || '').trim().toLowerCase();
+    if (isGoogleNews && (!sourceDomain || !sourceName || sourceName === '不限網站')) {
+      const gSrc = extractGNewsSource(block);
+      if (!sourceDomain && gSrc.domain) sourceDomain = gSrc.domain;
+      if ((!sourceName || sourceName === '不限網站') && gSrc.name) sourceName = gSrc.name;
+    }
 
     items.push({
       id: makeId(link, title),
-      channel: 'web',
+      channel: source.channel || 'web',
       title,
       summary,
-      sourceName: source.name,
-      sourceDomain: source.domain,
+      sourceName: sourceName || sourceDomain || '公開媒體',
+      sourceDomain,
       author,
       url: link,
       publishedAt
@@ -430,22 +469,217 @@ async function runPool(items, limit, worker) {
   return results;
 }
 
+function isSafePublicAuthorUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  try {
+    const u = new URL(rawUrl.trim());
+    if (u.protocol !== 'https:') return false;
+    const host = u.hostname.toLowerCase();
+    if (!host || !host.includes('.')) return false;
+    if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal') || host.endsWith('.lan')) {
+      return false;
+    }
+    if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':')) return false;
+    return /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host);
+  } catch (_) {
+    return false;
+  }
+}
+
+async function fetchAuthorPageHtml(reporter, timeoutMs, cutoff) {
+  if (!isSafePublicAuthorUrl(reporter.authorUrl)) return [];
+  const html = await fetchWithTimeout(reporter.authorUrl, 'text/html,application/xhtml+xml', timeoutMs);
+  const out = [];
+  const seen = new Set();
+  const anchorRe = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  const baseHost = new URL(reporter.authorUrl).hostname.replace(/^www\./, '').toLowerCase();
+  const targetDomain = (reporter.siteDomain || baseHost).trim().toLowerCase().replace(/^www\./, '');
+  const now = Date.now();
+  let m;
+
+  while ((m = anchorRe.exec(html)) !== null && out.length < 20) {
+    let href = decodeEntities(m[1]).trim();
+    const title = stripHtml(m[2]);
+    if (!href || title.length < 10 || title.length > 140) continue;
+    if (/^(javascript:|mailto:|tel:)/i.test(href)) continue;
+
+    try {
+      href = new URL(href, reporter.authorUrl).toString();
+    } catch (_) {
+      continue;
+    }
+
+    const host = new URL(href).hostname.replace(/^www\./, '').toLowerCase();
+    if (targetDomain && !host.endsWith(targetDomain)) continue;
+    if (/\/(login|register|member|privacy|about|contact|tag|search|category|author|authors|reporter|subscribe)\b/i.test(href)) {
+      continue;
+    }
+
+    const nearby = html.slice(Math.max(0, m.index - 280), Math.min(html.length, m.index + 380));
+    const dateMatch = nearby.match(/20\d{2}[./-]\d{1,2}[./-]\d{1,2}/);
+    if (!dateMatch) continue;
+    const publishedAt = parseDateMs(dateMatch[0], 0);
+    if (!publishedAt || publishedAt < cutoff || publishedAt > now + 24 * 60 * 60 * 1000) continue;
+
+    const dedup = normalizeKey(title);
+    if (seen.has(dedup)) continue;
+    seen.add(dedup);
+
+    out.push({
+      id: makeId(href, title),
+      channel: 'reporter',
+      title,
+      summary: '',
+      sourceName: reporter.siteName || targetDomain || '公開媒體',
+      sourceDomain: targetDomain,
+      author: reporter.name,
+      url: href,
+      publishedAt
+    });
+  }
+  return out;
+}
+
+export async function crawlReporter(reporter, timeoutMs = 6000, cutoff = 0) {
+  const name = String(reporter?.name || '').trim();
+  const domain = String(reporter?.siteDomain || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .split('/')[0];
+  const siteName = String(reporter?.siteName || '').trim();
+  const authorUrl = String(reporter?.authorUrl || '').trim();
+
+  if (!name) {
+    return { id: reporter?.id || '', name: '', domain, count: 0, ok: false, error: 'empty name', articles: [] };
+  }
+
+  const collected = [];
+  const errors = [];
+  const nameTerm = /\s/.test(name) ? `"${name}"` : name;
+  const gnewsQuery = reporter.gnewsQuery || (domain ? `site:${domain} ${nameTerm}` : nameTerm);
+
+  const syntheticSource = {
+    name: siteName && siteName !== '不限網站' ? siteName : domain || '公開媒體',
+    domain,
+    defaultAuthor: name,
+    forceAuthor: true,
+    channel: 'reporter'
+  };
+
+  try {
+    const gUrl =
+      `https://news.google.com/rss/search?q=${encodeURIComponent(gnewsQuery + ' when:7d')}` +
+      `&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`;
+    const xml = await fetchWithTimeout(gUrl, 'application/rss+xml, application/xml, text/xml', timeoutMs);
+    const rows = parseRssOrAtom(xml, syntheticSource, true);
+    collected.push(...rows);
+  } catch (err) {
+    errors.push(`gnews: ${err.message}`);
+  }
+
+  if (collected.length < 3 && authorUrl && isSafePublicAuthorUrl(authorUrl)) {
+    try {
+      const htmlRows = await fetchAuthorPageHtml(
+        { name, siteName, siteDomain: domain, authorUrl },
+        timeoutMs,
+        cutoff
+      );
+      collected.push(...htmlRows);
+    } catch (err) {
+      errors.push(`author-html: ${err.message}`);
+    }
+  }
+
+  const filtered = cutoff > 0 ? collected.filter((a) => (a.publishedAt || 0) >= cutoff) : collected;
+
+  return {
+    id: reporter.id || `rep_${normalizeKey(name)}`,
+    name,
+    domain,
+    count: filtered.length,
+    ok: filtered.length > 0,
+    error: filtered.length === 0 ? errors.join(' | ') || 'no items' : null,
+    articles: filtered
+  };
+}
+
+export async function crawlReportersList(
+  reporters,
+  { concurrency = 4, timeoutMs = 6000, retentionDays = 7 } = {}
+) {
+  const list = Array.isArray(reporters) ? reporters : [];
+  const now = Date.now();
+  const cutoff = now - retentionDays * 24 * 60 * 60 * 1000;
+  if (list.length === 0) {
+    return {
+      okReporters: 0,
+      totalReporters: 0,
+      reporterStats: [],
+      articles: []
+    };
+  }
+
+  const results = await runPool(list, concurrency, (rep) => crawlReporter(rep, timeoutMs, cutoff));
+  const dedupMap = new Map();
+  let okReporters = 0;
+
+  for (const res of results) {
+    if (res.ok) okReporters++;
+    for (const art of res.articles) {
+      if (!art.title || !art.url) continue;
+      if ((art.publishedAt || 0) < cutoff) continue;
+      const key = `${normalizeKey(art.title)}::${art.sourceDomain || ''}`;
+      if (!dedupMap.has(key)) {
+        dedupMap.set(key, art);
+      } else {
+        const cur = dedupMap.get(key);
+        cur.author = mergeAuthor(cur.author, art.author);
+        if (!cur.summary && art.summary) cur.summary = art.summary;
+      }
+    }
+  }
+
+  const articles = Array.from(dedupMap.values()).sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+  return {
+    okReporters,
+    totalReporters: list.length,
+    reporterStats: results.map((r) => ({
+      id: r.id,
+      name: r.name,
+      domain: r.domain,
+      count: r.count,
+      ok: r.ok,
+      error: r.error
+    })),
+    articles
+  };
+}
+
 export async function crawlAllSources({
   poolPath,
   baselinePath = null,
   previousArticles = [],
   concurrency = 8,
+  reporterConcurrency = 4,
   timeoutMs = 8000,
   sourceTag = 'vercel-api'
 }) {
   const pool = JSON.parse(await fs.readFile(poolPath, 'utf8'));
   const sources = pool.sources || [];
+  const reporters = pool.reporters || [];
   const retentionDays = pool.retentionDays || 7;
-  const maxArticles = pool.maxArticles || 1200;
+  const maxArticles = pool.maxArticles || 2000;
   const now = Date.now();
   const cutoff = now - retentionDays * 24 * 60 * 60 * 1000;
 
-  const results = await runPool(sources, concurrency, (src) => crawlSource(src, timeoutMs));
+  const [results, reporterResults] = await Promise.all([
+    runPool(sources, concurrency, (src) => crawlSource(src, timeoutMs)),
+    reporters.length > 0
+      ? runPool(reporters, reporterConcurrency, (rep) => crawlReporter(rep, Math.min(timeoutMs, 6500), cutoff))
+      : Promise.resolve([])
+  ]);
 
   let baseline = Array.isArray(previousArticles) ? previousArticles : [];
   if (baseline.length === 0 && baselinePath) {
@@ -460,6 +694,7 @@ export async function crawlAllSources({
   const dedupMap = new Map();
   let freshCount = 0;
   let okSources = 0;
+  let okReporters = 0;
 
   for (const res of results) {
     if (res.ok) okSources++;
@@ -472,7 +707,24 @@ export async function crawlAllSources({
         freshCount++;
       } else {
         const cur = dedupMap.get(key);
-        if (!cur.author && art.author) cur.author = art.author;
+        cur.author = mergeAuthor(cur.author, art.author);
+        if (!cur.summary && art.summary) cur.summary = art.summary;
+      }
+    }
+  }
+
+  for (const res of reporterResults) {
+    if (res.ok) okReporters++;
+    for (const art of res.articles) {
+      if (!art.title || !art.url) continue;
+      if (art.publishedAt < cutoff) continue;
+      const key = `${normalizeKey(art.title)}::${art.sourceDomain || ''}`;
+      if (!dedupMap.has(key)) {
+        dedupMap.set(key, art);
+        freshCount++;
+      } else {
+        const cur = dedupMap.get(key);
+        cur.author = mergeAuthor(cur.author, art.author);
         if (!cur.summary && art.summary) cur.summary = art.summary;
       }
     }
@@ -483,14 +735,29 @@ export async function crawlAllSources({
     const key = `${normalizeKey(oldArt.title)}::${oldArt.sourceDomain || ''}`;
     if (!dedupMap.has(key)) {
       dedupMap.set(key, oldArt);
+    } else {
+      const cur = dedupMap.get(key);
+      cur.author = mergeAuthor(cur.author, oldArt.author);
+      if (!cur.summary && oldArt.summary) cur.summary = oldArt.summary;
     }
   }
 
-  const finalArticles = Array.from(dedupMap.values())
-    .sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0))
-    .slice(0, maxArticles);
+  const allSorted = Array.from(dedupMap.values())
+    .sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+  let finalArticles;
+  if (allSorted.length <= maxArticles) {
+    finalArticles = allSorted;
+  } else {
+    const isAuthored = (a) => a.channel === 'reporter' || Boolean(a.author && a.author.trim());
+    const authored = allSorted.filter(isAuthored);
+    const general = allSorted.filter((a) => !isAuthored(a));
+    const keptAuthored = authored.slice(0, Math.min(authored.length, Math.floor(maxArticles * 0.5)));
+    const remainingSlots = Math.max(0, maxArticles - keptAuthored.length);
+    finalArticles = [...keptAuthored, ...general.slice(0, remainingSlots)]
+      .sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+  }
 
-  const isLive = okSources > 0 && finalArticles.length > 0;
+  const isLive = (okSources > 0 || okReporters > 0) && finalArticles.length > 0;
   return {
     version: 1,
     mode: isLive ? 'live' : 'seed',
@@ -499,9 +766,19 @@ export async function crawlAllSources({
     generatedAtIso: new Date(now).toISOString(),
     okSources,
     totalSources: sources.length,
+    okReporters,
+    totalReporters: reporters.length,
     freshCount,
     totalArticles: finalArticles.length,
     sourceStats: results.map((r) => ({
+      id: r.id,
+      name: r.name,
+      domain: r.domain,
+      count: r.count,
+      ok: r.ok,
+      error: r.error
+    })),
+    reporterStats: reporterResults.map((r) => ({
       id: r.id,
       name: r.name,
       domain: r.domain,

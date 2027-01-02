@@ -30,7 +30,7 @@ async function main() {
   await fs.writeFile(OUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
 
   console.log(
-    `[News Radar Crawler] Done: ${payload.okSources}/${payload.totalSources} sources OK, ${payload.freshCount} fresh, ${payload.totalArticles} total saved (mode=${payload.mode}).`
+    `[News Radar Crawler] Done: ${payload.okSources}/${payload.totalSources} sources OK, ${payload.okReporters || 0}/${payload.totalReporters || 0} reporters OK, ${payload.freshCount} fresh, ${payload.totalArticles} total saved (mode=${payload.mode}).`
   );
 }
 
